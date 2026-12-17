@@ -1,0 +1,596 @@
+import { useState, useMemo, useRef } from 'react';
+import { useVirtualizer } from '@tanstack/react-virtual';
+import {
+  Search,
+  Database,
+  Package,
+  FileText,
+  Hash,
+  Sword,
+  Shield,
+  Sparkles,
+  MapPin,
+  Skull,
+  ScrollText,
+  Store,
+  ArrowUpDown,
+} from 'lucide-react';
+import materialsData from './data/materials.json';
+import materialDetailsData from './data/materialDetails.json';
+import type { MaterialItem, MaterialDetail } from './types/material';
+
+const ALL_MATERIALS = materialsData as MaterialItem[];
+const DETAILS_MAP = materialDetailsData as Record<string, MaterialDetail>;
+
+const RARITY_FILTERS = ['すべて', 'R1-3', 'R4-6', 'R7-9', 'R10+'];
+
+function extractPercent(rateStr: string): number {
+  if (!rateStr) return -1;
+  const m = rateStr.match(/(\d+(?:\.\d+)?)%/);
+  return m ? parseFloat(m[1]) : -1;
+}
+
+export default function App() {
+  const [query, setQuery] = useState('');
+  const [rarityFilter, setRarityFilter] = useState('すべて');
+  const [onlyHasSource, setOnlyHasSource] = useState(false);
+  const [onlyHasUse, setOnlyHasUse] = useState(false);
+  const [selectedItem, setSelectedItem] = useState<MaterialItem | null>(ALL_MATERIALS[0] ?? null);
+  const [activeTab, setActiveTab] = useState<'sources' | 'weapons' | 'armors'>('sources');
+  const [sortByRate, setSortByRate] = useState(false);
+
+  const parentRef = useRef<HTMLDivElement>(null);
+
+  const filteredMaterials = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return ALL_MATERIALS.filter((item) => {
+      if (rarityFilter === 'R1-3' && item.rarity > 3) return false;
+      if (rarityFilter === 'R4-6' && (item.rarity < 4 || item.rarity > 6)) return false;
+      if (rarityFilter === 'R7-9' && (item.rarity < 7 || item.rarity > 9)) return false;
+      if (rarityFilter === 'R10+' && item.rarity < 10) return false;
+      if (onlyHasSource && !item.hasSource) return false;
+      if (onlyHasUse && item.useCount === 0) return false;
+
+      if (!q) return true;
+      return (
+        item.name.toLowerCase().includes(q) ||
+        item.description.toLowerCase().includes(q) ||
+        item.id.toLowerCase() === q
+      );
+    });
+  }, [query, rarityFilter, onlyHasSource, onlyHasUse]);
+
+  const rowVirtualizer = useVirtualizer({
+    count: filteredMaterials.length,
+    getScrollElement: () => parentRef.current,
+    estimateSize: () => 44,
+    overscan: 12,
+  });
+
+  const currentDetail: MaterialDetail | null = useMemo(() => {
+    if (!selectedItem) return null;
+    return DETAILS_MAP[selectedItem.id] ?? null;
+  }, [selectedItem]);
+
+  const totalSourceCount = useMemo(() => {
+    if (!currentDetail) return 0;
+    return (
+      currentDetail.monsters.length +
+      currentDetail.quests.length +
+      currentDetail.saisyu.length +
+      currentDetail.shops.length +
+      currentDetail.others.length
+    );
+  }, [currentDetail]);
+
+  const displayedMonsters = useMemo(() => {
+    if (!currentDetail) return [];
+    const list = [...currentDetail.monsters];
+    if (sortByRate) {
+      list.sort((a, b) => extractPercent(b.detail) - extractPercent(a.detail));
+    }
+    return list;
+  }, [currentDetail, sortByRate]);
+
+  const displayedQuests = useMemo(() => {
+    if (!currentDetail) return [];
+    const list = [...currentDetail.quests];
+    if (sortByRate) {
+      list.sort((a, b) => {
+        const aScore = a.fixed ? 999 : extractPercent(a.rate);
+        const bScore = b.fixed ? 999 : extractPercent(b.rate);
+        return bScore - aScore;
+      });
+    }
+    return list;
+  }, [currentDetail, sortByRate]);
+
+  const displayedSaisyu = useMemo(() => {
+    if (!currentDetail) return [];
+    const list = [...currentDetail.saisyu];
+    if (sortByRate) {
+      list.sort((a, b) => extractPercent(b.rate) - extractPercent(a.rate));
+    }
+    return list;
+  }, [currentDetail, sortByRate]);
+
+  return (
+    <div className="h-screen flex flex-col bg-slate-950 text-slate-100 overflow-hidden">
+      {/* ヘッダー */}
+      <header className="h-12 border-b border-slate-800 bg-slate-900 px-4 flex items-center justify-between shrink-0">
+        <div className="flex items-center gap-2 font-bold text-amber-400">
+          <Database className="w-5 h-5" />
+          <span>MHF Portal</span>
+          <span className="text-xs font-normal text-slate-400 ml-2">
+            素材データベース（全 {ALL_MATERIALS.length.toLocaleString()} 件）
+          </span>
+        </div>
+        <nav className="flex gap-2 text-xs">
+          <span className="px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">
+            素材検索
+          </span>
+          <span className="px-2.5 py-1 rounded text-slate-500 cursor-not-allowed">武器（予定）</span>
+          <span className="px-2.5 py-1 rounded text-slate-500 cursor-not-allowed">防具（予定）</span>
+          <span className="px-2.5 py-1 rounded text-slate-500 cursor-not-allowed">ダメージ計算（予定）</span>
+        </nav>
+      </header>
+
+      {/* 検索・フィルタバー */}
+      <div className="border-b border-slate-800 bg-slate-900/60 px-4 py-2 flex flex-wrap items-center gap-2.5 shrink-0">
+        <div className="relative w-72">
+          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="素材名・説明文・IDで検索..."
+            className="w-full bg-slate-950 border border-slate-700 rounded pl-9 pr-3 py-1 text-sm focus:outline-none focus:border-amber-400"
+          />
+        </div>
+
+        <div className="flex gap-1">
+          {RARITY_FILTERS.map((rf) => (
+            <button
+              key={rf}
+              onClick={() => setRarityFilter(rf)}
+              className={`px-2 py-1 rounded text-xs transition ${
+                rarityFilter === rf
+                  ? 'bg-amber-500 text-slate-950 font-bold'
+                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+              }`}
+            >
+              {rf}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex gap-1.5 border-l border-slate-700 pl-2.5">
+          <button
+            onClick={() => setOnlyHasSource((v) => !v)}
+            className={`px-2.5 py-1 rounded text-xs border transition ${
+              onlyHasSource
+                ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-300 font-bold'
+                : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            入手先あり
+          </button>
+          <button
+            onClick={() => setOnlyHasUse((v) => !v)}
+            className={`px-2.5 py-1 rounded text-xs border transition ${
+              onlyHasUse
+                ? 'bg-sky-500/20 border-sky-500/50 text-sky-300 font-bold'
+                : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            装備用途あり
+          </button>
+        </div>
+
+        <div className="ml-auto text-xs text-slate-400">
+          該当: <span className="text-amber-400 font-bold">{filteredMaterials.length.toLocaleString()}</span> 件
+        </div>
+      </div>
+
+      {/* メイン2ペインエリア */}
+      <main className="flex-1 flex overflow-hidden">
+        {/* 左ペイン：仮想スクロール素材リスト */}
+        <div ref={parentRef} className="w-5/12 border-r border-slate-800 overflow-y-auto">
+          <div
+            style={{ height: `${rowVirtualizer.getTotalSize()}px`, position: 'relative' }}
+            className="w-full"
+          >
+            {rowVirtualizer.getVirtualItems().map((virtualRow) => {
+              const item = filteredMaterials[virtualRow.index];
+              const isSelected = selectedItem?.id === item.id;
+              return (
+                <div
+                  key={item.id}
+                  onClick={() => setSelectedItem(item)}
+                  style={{
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                    width: '100%',
+                    height: `${virtualRow.size}px`,
+                    transform: `translateY(${virtualRow.start}px)`,
+                  }}
+                  className={`px-3.5 flex items-center justify-between border-b border-slate-800/60 cursor-pointer text-sm transition ${
+                    isSelected ? 'bg-amber-500/15 text-amber-300' : 'hover:bg-slate-900'
+                  }`}
+                >
+                  <div className="flex items-center gap-2 truncate">
+                    <span className="text-xs px-1.5 py-0.5 rounded bg-slate-800 text-amber-400/90 font-mono w-9 text-center shrink-0">
+                      R{item.rarity}
+                    </span>
+                    <span className="font-medium truncate">{item.name}</span>
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0 text-[11px]">
+                    {item.useCount > 0 && (
+                      <span className="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 font-mono">
+                        用途{item.useCount}
+                      </span>
+                    )}
+                    <span className="text-slate-500 font-mono">#{item.id}</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* 右ペイン：詳細パネル */}
+        <div className="w-7/12 p-5 overflow-y-auto bg-slate-950">
+          {selectedItem && currentDetail ? (
+            <div className="space-y-4">
+              {/* ヘッダー情報 */}
+              <div className="border-b border-slate-800 pb-3 flex items-start justify-between gap-4">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2 mb-1">
+                    <span className="px-2 py-0.5 text-xs rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-mono">
+                      RARE {selectedItem.rarity}
+                    </span>
+                    <span className="px-2 py-0.5 text-xs rounded bg-slate-800 text-slate-300 font-mono">
+                      {selectedItem.hrReq}
+                    </span>
+                    {selectedItem.boxNg && (
+                      <span className="px-2 py-0.5 text-xs rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                        宅配不可
+                      </span>
+                    )}
+                    <span className="text-xs text-slate-500 font-mono flex items-center gap-0.5">
+                      <Hash className="w-3 h-3" />
+                      {selectedItem.id}
+                    </span>
+                  </div>
+                  <h2 className="text-xl font-bold text-white flex items-center gap-2 truncate">
+                    <Package className="w-5 h-5 text-amber-400 shrink-0" />
+                    <span className="truncate">{selectedItem.name}</span>
+                  </h2>
+                </div>
+
+                <div className="flex gap-4 text-right text-xs text-slate-400 shrink-0 pr-1">
+                  <div>
+                    <div>最大所持</div>
+                    <div className="text-sm font-mono text-slate-200">{selectedItem.maxStack} 個</div>
+                  </div>
+                  <div>
+                    <div>売値</div>
+                    <div className="text-sm font-mono text-slate-200">
+                      {selectedItem.price.toLocaleString()} z
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* 説明文 */}
+              <div className="p-3 rounded bg-slate-900/80 border border-slate-800 text-xs text-slate-300 flex items-start gap-2">
+                <FileText className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                <span>{selectedItem.description || '説明文なし'}</span>
+              </div>
+
+              {/* サブタブ切り替え＆確率ソート */}
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+                <div className="flex gap-1.5">
+                  <button
+                    onClick={() => setActiveTab('sources')}
+                    className={`px-3 py-1.5 rounded text-xs font-bold flex items-center gap-1.5 transition ${
+                      activeTab === 'sources'
+                        ? 'bg-amber-500 text-slate-950'
+                        : 'bg-slate-900 text-slate-300 hover:bg-slate-800'
+                    }`}
+                  >
+                    <Sparkles className="w-3.5 h-3.5" />
+                    入手方法 ({totalSourceCount})
+                  </button>
+                  <button
+                    onClick={() => setActiveTab('weapons')}
+                    className={`px-3 py-1.5 rounded text-xs font-bold flex items-center gap-1.5 transition ${
+                      activeTab === 'weapons'
+                        ? 'bg-sky-500 text-slate-950'
+                        : 'bg-slate-900 text-slate-300 hover:bg-slate-800'
+                    }`}
+                  >
+                    <Sword className="w-3.5 h-3.5" />
+                    武器用途 ({currentDetail.weapons.length})
+                  </button>
+                  <button
+                    onClick={() => setActiveTab('armors')}
+                    className={`px-3 py-1.5 rounded text-xs font-bold flex items-center gap-1.5 transition ${
+                      activeTab === 'armors'
+                        ? 'bg-emerald-500 text-slate-950'
+                        : 'bg-slate-900 text-slate-300 hover:bg-slate-800'
+                    }`}
+                  >
+                    <Shield className="w-3.5 h-3.5" />
+                    防具・装飾品用途 ({currentDetail.armors.length})
+                  </button>
+                </div>
+
+                {activeTab === 'sources' && totalSourceCount > 0 && (
+                  <button
+                    onClick={() => setSortByRate((v) => !v)}
+                    className={`px-2.5 py-1.5 rounded text-xs border flex items-center gap-1.5 transition ${
+                      sortByRate
+                        ? 'bg-amber-500/20 border-amber-500/50 text-amber-300 font-bold'
+                        : 'bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800'
+                    }`}
+                  >
+                    <ArrowUpDown className="w-3.5 h-3.5" />
+                    {sortByRate ? '確率高い順: ON' : '確率高い順'}
+                  </button>
+                )}
+              </div>
+
+              {/* タブ1：入手方法 */}
+              {activeTab === 'sources' && (
+                <div className="space-y-4">
+                  {totalSourceCount === 0 && (
+                    <div className="text-center py-8 text-xs text-slate-500">
+                      登録されている入手方法はありません
+                    </div>
+                  )}
+
+                  {/* モンスター剥ぎ取り・部位破壊 */}
+                  {displayedMonsters.length > 0 && (
+                    <div>
+                      <h3 className="text-xs font-bold text-rose-300 mb-1.5 flex items-center gap-1.5">
+                        <Skull className="w-3.5 h-3.5" />
+                        モンスター剥ぎ取り・部位破壊・捕獲 ({displayedMonsters.length})
+                      </h3>
+                      <div className="border border-slate-800 rounded overflow-hidden">
+                        <table className="w-full text-xs">
+                          <thead className="bg-slate-900 text-slate-400">
+                            <tr>
+                              <th className="py-1.5 px-3 text-left w-16">ランク</th>
+                              <th className="py-1.5 px-3 text-left w-40">モンスター</th>
+                              <th className="py-1.5 px-3 text-left">部位・方法・確率</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-800/60">
+                            {displayedMonsters.map((m, i) => (
+                              <tr key={i} className="hover:bg-slate-900/40">
+                                <td className="py-1.5 px-3 text-slate-400">{m.rank}</td>
+                                <td className="py-1.5 px-3 font-medium text-slate-200">{m.target}</td>
+                                <td className="py-1.5 px-3 text-amber-300/90">{m.detail}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* クエスト報酬 */}
+                  {displayedQuests.length > 0 && (
+                    <div>
+                      <h3 className="text-xs font-bold text-sky-300 mb-1.5 flex items-center gap-1.5">
+                        <ScrollText className="w-3.5 h-3.5" />
+                        クエスト報酬 ({displayedQuests.length})
+                      </h3>
+                      <div className="border border-slate-800 rounded overflow-hidden">
+                        <table className="w-full text-xs">
+                          <thead className="bg-slate-900 text-slate-400">
+                            <tr>
+                              <th className="py-1.5 px-2.5 text-left w-14">ランク</th>
+                              <th className="py-1.5 px-2.5 text-left w-36">条件 / 場所</th>
+                              <th className="py-1.5 px-2.5 text-left">種別・クエスト名</th>
+                              <th className="py-1.5 px-2.5 text-left w-28">報酬枠</th>
+                              <th className="py-1.5 px-2.5 text-right w-28">個数・確率</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-800/60">
+                            {displayedQuests.map((q, i) => (
+                              <tr key={i} className="hover:bg-slate-900/40 align-top">
+                                <td className="py-2 px-2.5">
+                                  <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[11px] font-medium whitespace-nowrap">
+                                    {q.rank}
+                                  </span>
+                                </td>
+                                <td className="py-2 px-2.5 text-slate-300 space-y-0.5">
+                                  {q.condition && (
+                                    <div className="font-mono text-[11px] text-slate-200">
+                                      {q.condition}
+                                    </div>
+                                  )}
+                                  {q.field && (
+                                    <div className="text-[11px] text-slate-400">{q.field}</div>
+                                  )}
+                                </td>
+                                <td className="py-2 px-2.5">
+                                  <div className="flex flex-wrap items-center gap-1.5">
+                                    {q.category && (
+                                      <span className="px-1.5 py-0.5 rounded bg-slate-800 text-sky-300 border border-slate-700 text-[10px] shrink-0">
+                                        {q.category}
+                                      </span>
+                                    )}
+                                    <span className="text-slate-100 font-medium">{q.quest}</span>
+                                  </div>
+                                </td>
+                                <td className="py-2 px-2.5">
+                                  <span
+                                    className={`inline-block px-1.5 py-0.5 rounded text-[11px] ${
+                                      q.fixed
+                                        ? 'bg-pink-500/20 text-pink-300 border border-pink-500/40 font-bold'
+                                        : 'bg-slate-800/90 text-slate-300'
+                                    }`}
+                                  >
+                                    {q.slot}
+                                    {q.fixed ? '〈確定〉' : ''}
+                                  </span>
+                                </td>
+                                <td
+                                  className={`py-2 px-2.5 text-right font-mono whitespace-nowrap ${
+                                    q.fixed ? 'text-pink-300 font-bold' : 'text-amber-300'
+                                  }`}
+                                >
+                                  {q.rate || '-'}
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* 採取・採掘・虫・釣り */}
+                  {displayedSaisyu.length > 0 && (
+                    <div>
+                      <h3 className="text-xs font-bold text-emerald-300 mb-1.5 flex items-center gap-1.5">
+                        <MapPin className="w-3.5 h-3.5" />
+                        採取・採掘・虫網・釣り ({displayedSaisyu.length})
+                      </h3>
+                      <div className="border border-slate-800 rounded overflow-hidden">
+                        <table className="w-full text-xs">
+                          <thead className="bg-slate-900 text-slate-400">
+                            <tr>
+                              <th className="py-1.5 px-3 text-left w-16">ランク</th>
+                              <th className="py-1.5 px-3 text-left">フィールド・エリア</th>
+                              <th className="py-1.5 px-3 text-left w-24">方法</th>
+                              <th className="py-1.5 px-3 text-right w-16">確率</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-800/60">
+                            {displayedSaisyu.map((s, i) => (
+                              <tr key={i} className="hover:bg-slate-900/40">
+                                <td className="py-1.5 px-3 text-slate-400">{s.rank}</td>
+                                <td className="py-1.5 px-3 text-slate-200">{s.location}</td>
+                                <td className="py-1.5 px-3 text-slate-300">{s.method}</td>
+                                <td className="py-1.5 px-3 text-right font-mono text-emerald-300">
+                                  {s.rate || '-'}
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* ショップ・調合・その他 */}
+                  {(currentDetail.shops.length > 0 || currentDetail.others.length > 0) && (
+                    <div>
+                      <h3 className="text-xs font-bold text-amber-300 mb-1.5 flex items-center gap-1.5">
+                        <Store className="w-3.5 h-3.5" />
+                        ショップ・調合・交換・その他
+                      </h3>
+                      <div className="p-3 rounded bg-slate-900/60 border border-slate-800 space-y-1.5 text-xs">
+                        {currentDetail.shops.map((sp, i) => (
+                          <div key={`sp-${i}`} className="text-emerald-300">
+                            ・店売り: {sp}
+                          </div>
+                        ))}
+                        {currentDetail.others.map((ot, i) => (
+                          <div key={`ot-${i}`} className="text-slate-200">
+                            ・{ot}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* タブ2：武器用途 */}
+              {activeTab === 'weapons' && (
+                <div>
+                  {currentDetail.weapons.length === 0 ? (
+                    <div className="text-center py-8 text-xs text-slate-500">
+                      この素材を使用する武器はありません
+                    </div>
+                  ) : (
+                    <div className="border border-slate-800 rounded overflow-hidden">
+                      <table className="w-full text-xs">
+                        <thead className="bg-slate-900 text-slate-400">
+                          <tr>
+                            <th className="py-1.5 px-3 text-left w-32">武器種</th>
+                            <th className="py-1.5 px-3 text-left">武器名</th>
+                            <th className="py-1.5 px-3 text-left w-28">用途</th>
+                            <th className="py-1.5 px-3 text-right w-16">必要数</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-800/60">
+                          {currentDetail.weapons.map((w, i) => (
+                            <tr key={i} className="hover:bg-slate-900/40">
+                              <td className="py-1.5 px-3 text-slate-400">{w.type}</td>
+                              <td className="py-1.5 px-3 font-medium text-slate-200">{w.name}</td>
+                              <td className="py-1.5 px-3 text-sky-300">{w.craft}</td>
+                              <td className="py-1.5 px-3 text-right font-mono text-amber-300">
+                                {w.count} 個
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* タブ3：防具・装飾品用途 */}
+              {activeTab === 'armors' && (
+                <div>
+                  {currentDetail.armors.length === 0 ? (
+                    <div className="text-center py-8 text-xs text-slate-500">
+                      この素材を使用する防具・装飾品はありません
+                    </div>
+                  ) : (
+                    <div className="border border-slate-800 rounded overflow-hidden">
+                      <table className="w-full text-xs">
+                        <thead className="bg-slate-900 text-slate-400">
+                          <tr>
+                            <th className="py-1.5 px-3 text-left w-24">部位・種別</th>
+                            <th className="py-1.5 px-3 text-left">防具・装飾品名</th>
+                            <th className="py-1.5 px-3 text-left w-20">強化Lv</th>
+                            <th className="py-1.5 px-3 text-right w-16">必要数</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-800/60">
+                          {currentDetail.armors.map((a, i) => (
+                            <tr key={i} className="hover:bg-slate-900/40">
+                              <td className="py-1.5 px-3 text-slate-400">{a.part}</td>
+                              <td className="py-1.5 px-3 font-medium text-slate-200">{a.name}</td>
+                              <td className="py-1.5 px-3 text-emerald-300">Lv{a.lv}</td>
+                              <td className="py-1.5 px-3 text-right font-mono text-amber-300">
+                                {a.count} 個
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="h-full flex items-center justify-center text-slate-500 text-sm">
+              左のリストから素材を選択してください
+            </div>
+          )}
+        </div>
+      </main>
+    </div>
+  );
+}
