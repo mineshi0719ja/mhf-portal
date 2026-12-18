@@ -58,4 +58,6 @@ export interface MaterialItem {
   description: string;
   hasSource: boolean;
   useCount: number;
+  kouka?: string;
+  bomb?: string;
 }

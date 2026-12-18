@@ -227,6 +227,20 @@ export default function App() {
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0 text-[11px]">
                     {item.useCount > 0 && (
+                  <div className="flex items-center gap-1.5 shrink-0 text-[11px]">
+                    {item.kouka && (
+                      <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono">
+                        効果
+                      </span>
+                    )}
+                    {item.bomb && (
+                      <span className="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300 font-mono">
+                        威力
+                      </span>
+                    )}
+                    </div>
+                    )}
+                    {item.useCount > 0 && (
                       <span className="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 font-mono">
                         用途{item.useCount}
                       </span>
@@ -288,6 +302,30 @@ export default function App() {
                 <FileText className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                 <span>{selectedItem.description || '説明文なし'}</span>
               </div>
+              {/* 使用効果・アイテム威力 */}
+              {(selectedItem.kouka || selectedItem.bomb) && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {selectedItem.kouka && (
+                    <div className="p-3 rounded bg-emerald-950/40 border border-emerald-500/30 text-xs text-emerald-200">
+                      <div className="font-bold text-emerald-300 mb-1 flex items-center gap-1.5">
+                        <Sparkles className="w-3.5 h-3.5" />
+                        [使用効果]
+                      </div>
+                      <div>{selectedItem.kouka}</div>
+                    </div>
+                  )}
+                  {selectedItem.bomb && (
+                    <div className="p-3 rounded bg-rose-950/40 border border-rose-500/30 text-xs text-rose-200">
+                      <div className="font-bold text-rose-300 mb-1 flex items-center gap-1.5">
+                        <Sparkles className="w-3.5 h-3.5" />
+                        [アイテム威力]
+                      </div>
+                      <div>{selectedItem.bomb}</div>
+                    </div>
+                  )}
+                </div>
+              )}
+
 
               {/* サブタブ切り替え＆確率ソート */}
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">

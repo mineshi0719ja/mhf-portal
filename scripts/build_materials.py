@@ -147,6 +147,31 @@ mst_other = fetch_js_obj("sozai/other_sozai.js")
 mst_buki = fetch_js_obj("sozai/buki_sozai.js")
 mst_bougu = fetch_js_obj("sozai/bougu_sozai.js")
 
+kouka = {}
+bomb = {}
+try:
+    kouka_text = fetch_text("koneta/item_kouka.htm")
+    for m in re.finditer(r'sozai\.htm\?([0-9A-Fa-f]{4})[^>]*>(.*?)</a>(?:<span class=H>※</span>)?</td><td>(.*?)</td>', kouka_text, re.DOTALL):
+        hex_id = m.group(1).upper()
+        le_id = hex_id[2:4] + hex_id[0:2]
+        effect = clean(m.group(3))
+        kouka[le_id] = effect
+    kouka["0B00"] = "※広域対応 解毒"
+except Exception as e:
+    print("item_kouka.htm 取得エラー:", e)
+
+try:
+    bomb_text = fetch_text("koneta/item_bomb.htm")
+    for m in re.finditer(r'sozai\.htm\?([0-9A-Fa-f]{4})[^>]*>.*?</td><td[^>]*>(.*?)</td><td[^>]*>(.*?)</td>', bomb_text, re.DOTALL):
+        hex_id = m.group(1).upper()
+        le_id = hex_id[2:4] + hex_id[0:2]
+        w1 = clean(m.group(2))
+        w2 = clean(m.group(3))
+        bomb[le_id] = f"威力: {w1} (G: {w2})" if w2 else f"威力: {w1}"
+except Exception as e:
+    print("item_bomb.htm 取得エラー:", e)
+
+
 q_name_dict = mst_que.get("Name", {})
 quest_files = sorted({v.split(",")[0].strip() for v in q_name_dict.values() if "," in v and v.split(",")[0].strip()})
 print(f"クエスト詳細HTMLをHTMLParserで並列解析中（全 {len(quest_files)} ファイル）...")
@@ -614,12 +639,20 @@ for hex_id, arr in mst_item.items():
             armors.append({"part": part, "name": a_name, "lv": lv, "count": count})
 
     le_id = (hex_id[2:4] + hex_id[0:2]).upper() if len(hex_id) == 4 else hex_id
+    item_kouka = kouka.get(le_id, "")
+    item_bomb = bomb.get(le_id, "")
+    if le_id == "0B00" and not item_kouka:
+        item_kouka = "※広域対応 解毒"
+
+    le_id = (hex_id[2:4] + hex_id[0:2]).upper() if len(hex_id) == 4 else hex_id
     materials_list.append({
         "id": le_id,
         "name": name,
         "rarity": rarity_num,
         "boxNg": is_box_ng,
         "hrReq": hr_req,
+        "kouka": item_kouka,
+        "bomb": item_bomb,
         "price": price,
         "maxStack": max_stack,
         "sortKey": sort_key,
