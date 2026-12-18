@@ -474,6 +474,20 @@ def parse_quest(raw_str, rank_label, item_hex_id):
             "fixed": is_fixed,
             "rate": rate_str
         })
+
+    def extract_rate_val(item):
+        if item["fixed"]:
+            return 999.0
+        r_str = item["rate"]
+        m = re.search(r'(\d+(?:\.\d+)?)%', r_str)
+        if m:
+            return float(m.group(1))
+        m2 = re.search(r'^(\d+)', r_str)
+        if m2:
+            return float(m2.group(1)) / 1000.0
+        return -1.0
+
+    res.sort(key=extract_rate_val, reverse=True)
     return res
 
 def parse_cyougou(raw_str):
@@ -599,8 +613,9 @@ for hex_id, arr in mst_item.items():
             a_name = clean(bougu_names.get(code[0] + eq_id, eq_id))
             armors.append({"part": part, "name": a_name, "lv": lv, "count": count})
 
+    le_id = (hex_id[2:4] + hex_id[0:2]).upper() if len(hex_id) == 4 else hex_id
     materials_list.append({
-        "id": hex_id,
+        "id": le_id,
         "name": name,
         "rarity": rarity_num,
         "boxNg": is_box_ng,
@@ -613,7 +628,7 @@ for hex_id, arr in mst_item.items():
         "useCount": len(weapons) + len(armors),
     })
 
-    details_map[hex_id] = {
+    details_map[le_id] = {
         "saisyu": saisyu,
         "monsters": monsters,
         "quests": quests,
