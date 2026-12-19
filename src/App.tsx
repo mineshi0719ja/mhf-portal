@@ -44,6 +44,7 @@ export default function App() {
   // マップポップアップ用 state
   const [hoveredLocation, setHoveredLocation] = useState<string | null>(null);
   const [popupPos, setPopupPos] = useState<{ x: number; y: number } | null>(null);
+  const [pinnedLocation, setPinnedLocation] = useState<string | null>(null);
 
   const parentRef = useRef<HTMLDivElement>(null);
 
@@ -59,6 +60,14 @@ export default function App() {
   const handleMouseLeaveLocation = () => {
     setHoveredLocation(null);
     setPopupPos(null);
+  };
+
+  const handleClickLocation = (loc: string) => {
+    if (pinnedLocation === loc) {
+      setPinnedLocation(null);
+    } else {
+      setPinnedLocation(loc);
+    }
   };
 
 
@@ -535,10 +544,19 @@ export default function App() {
                                     <span
                                       onMouseEnter={(e) => handleMouseEnterLocation(e, s.location)}
                                       onMouseLeave={handleMouseLeaveLocation}
-                                      className="cursor-pointer hover:text-amber-400 hover:underline inline-flex items-center gap-1"
+                                      onClick={() => handleClickLocation(s.location)}
+                                      className={`cursor-pointer hover:text-amber-400 hover:underline inline-flex items-center gap-1 ${
+                                        pinnedLocation === s.location ? 'text-amber-400 font-bold underline' : ''
+                                      }`}
+                                      title="クリックしてマップを固定（ピン留め）"
                                     >
                                       <MapPin className="w-3 h-3 text-emerald-400 shrink-0" />
                                       {s.location}
+                                      {pinnedLocation === s.location && (
+                                        <span className="text-[10px] px-1 py-0.2 rounded bg-amber-500/20 text-amber-300 ml-1">
+                                          固定中
+                                        </span>
+                                      )}
                                     </span>
                                   </td>
                                   <td className="py-1.5 px-3 text-slate-300">{s.method}</td>
@@ -706,6 +724,62 @@ export default function App() {
           )}
         </div>
       </main>
+
+      {/* ピン留め（固定）マップカード（画面右下） */}
+      {pinnedLocation && (
+        <div className="fixed right-5 bottom-5 z-50 w-80 bg-slate-900 border-2 border-amber-500 rounded-lg shadow-2xl p-3.5 text-xs animate-in fade-in zoom-in-95 duration-150">
+          <div className="font-bold text-amber-300 mb-2 flex items-center justify-between border-b border-slate-800 pb-1.5">
+            <span className="flex items-center gap-1.5 truncate">
+              <MapPin className="w-4 h-4 text-amber-400 shrink-0" />
+              <span className="truncate">{pinnedLocation}</span>
+            </span>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-bold">
+                固定中（ピン留め）
+              </span>
+              <button
+                onClick={() => setPinnedLocation(null)}
+                className="w-5 h-5 rounded bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition"
+                title="閉じる"
+              >
+                ×
+              </button>
+            </div>
+          </div>
+          <div className="relative bg-slate-950 rounded border border-slate-800 overflow-hidden flex items-center justify-center p-1">
+            {(() => {
+              const mi = FIELD_MAPS[pinnedLocation];
+              const fi = mi?.fileId;
+              const ar = mi?.area;
+              const img = fi && ar ? `/maps/${fi}-${ar}.png` : (mi?.image || '');
+              return img ? (
+                <img
+                  src={img}
+                  alt={pinnedLocation}
+                  className="max-h-52 w-auto object-contain rounded"
+                  onError={(e) => {
+                    const t = e.target as HTMLImageElement;
+                    if (fi && ar && t.src.includes(`-${ar}.png`)) {
+                      t.src = `/maps/${fi}-${ar}d.png`;
+                    } else if (fi && ar && t.src.includes(`-${ar}d.png`)) {
+                      t.src = `/maps/${fi}-${ar}n.png`;
+                    } else if (fi && t.src.includes('-')) {
+                      t.src = `/maps/${fi}.png`;
+                    } else {
+                      t.style.display = 'none';
+                    }
+                  }}
+                />
+              ) : (
+                <div className="text-center py-6 text-slate-500">マップ画像がありません</div>
+              );
+            })()}
+          </div>
+          <div className="mt-2 text-[10px] text-slate-400 text-center font-medium">
+            白：採取　赤：採掘　/　黄：虫網　青：釣り
+          </div>
+        </div>
+      )}
     </div>
   );
 }
