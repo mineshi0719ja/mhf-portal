@@ -566,24 +566,39 @@ export default function App() {
                           {hoveredLocation}
                         </span>
                       </div>
-                      {FIELD_MAPS[hoveredLocation]?.image ? (
-                        <div className="relative bg-slate-950 rounded border border-slate-800 overflow-hidden flex items-center justify-center p-1">
-                          <img
-                            src={FIELD_MAPS[hoveredLocation].image}
-                            alt={hoveredLocation}
-                            className="max-h-48 w-auto object-contain rounded"
-                            onError={(e) => {
-                              (e.target as HTMLElement).style.display = 'none';
-                            }}
-                          />
-                        </div>
-                      ) : (
-                        <div className="text-center py-6 text-slate-500">
-                          マップ画像がありません
-                        </div>
-                      )}
-                      <div className="mt-1.5 text-[10px] text-slate-400 text-center">
-                        小部屋データ準拠マップ
+                      {(() => {
+                        const mapInfo = FIELD_MAPS[hoveredLocation];
+                        const fileId = mapInfo?.fileId;
+                        const area = mapInfo?.area;
+                        const imgPath = fileId && area ? `/maps/${fileId}-${area}.png` : (mapInfo?.image || '');
+                        return imgPath ? (
+                          <div className="relative bg-slate-950 rounded border border-slate-800 overflow-hidden flex items-center justify-center p-1">
+                            <img
+                              src={imgPath}
+                              alt={hoveredLocation}
+                              className="max-h-48 w-auto object-contain rounded"
+                              onError={(e) => {
+                                const target = e.target as HTMLImageElement;
+                                if (fileId && area && target.src.includes(`-${area}.png`)) {
+                                  target.src = `/maps/${fileId}-${area}d.png`;
+                                } else if (fileId && area && target.src.includes(`-${area}d.png`)) {
+                                  target.src = `/maps/${fileId}-${area}n.png`;
+                                } else if (fileId && target.src.includes('-')) {
+                                  target.src = `/maps/${fileId}.png`;
+                                } else {
+                                  target.style.display = 'none';
+                                }
+                              }}
+                            />
+                          </div>
+                        ) : (
+                          <div className="text-center py-6 text-slate-500">
+                            マップ画像がありません
+                          </div>
+                        );
+                      })()}
+                      <div className="mt-1.5 text-[10px] text-slate-400 text-center font-medium">
+                        白：採取　赤：採掘　/　黄：虫網　青：釣り
                       </div>
                     </div>
                   )}

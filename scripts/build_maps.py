@@ -60,11 +60,12 @@ for rank_key in sai_obj:
                 file_id = saisyu_ids[loc_idx] if loc_idx < len(saisyu_ids) else ""
                 area = w[1]
                 
-                if file_id:
-                    local_img_file = f"public/maps/{file_id}.png"
+                if file_id and area:
+                    # 個別エリアマップ画像: {file_id}-{area}.png (例: saba-9.png, mitu-bc.png)
+                    local_img_file = f"public/maps/{file_id}-{area}.png"
                     if not os.path.exists(local_img_file) or os.path.getsize(local_img_file) < 1000:
                         for ext in ['.png', '.jpg', '.gif']:
-                            img_url = f"https://ferias.life.coocan.jp/img/saisyu/{file_id}{ext}"
+                            img_url = f"https://ferias.life.coocan.jp/img/saisyu/{file_id}-{area}{ext}"
                             try:
                                 req = urllib.request.Request(img_url, headers={"User-Agent": "Mozilla/5.0"})
                                 with urllib.request.urlopen(req, context=ctx) as res:
@@ -80,12 +81,13 @@ for rank_key in sai_obj:
                     if code in w[3]:
                         for seas in ["温暖期", "繁殖期", "寒冷期"]:
                             k = f"{loc_name} エリア{area} ({seas}・{time_label})"
+                            img_path = f"/maps/{file_id}-{area}.png" if (file_id and area) else ""
                             field_maps[k] = {
                                 "field": loc_name,
                                 "area": area,
                                 "season": seas,
                                 "time": time_label,
-                                "image": f"/maps/{file_id}.png" if file_id else "",
+                                "image": img_path,
                                 "fileId": file_id
                             }
 
@@ -93,5 +95,6 @@ with open("src/data/fieldMaps.json", "w", encoding="utf-8") as f:
     json.dump(field_maps, f, ensure_ascii=False, indent=2)
 
 print(f"fieldMaps.json 生成完了: {len(field_maps)} 件のエントリ")
+
 
 
