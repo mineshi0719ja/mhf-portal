@@ -151,22 +151,29 @@ kouka = {}
 bomb = {}
 try:
     kouka_text = fetch_text("koneta/item_kouka.htm")
-    for m in re.finditer(r'sozai\.htm\?([0-9A-Fa-f]{4})[^>]*>(.*?)</a>(?:<span class=H>※</span>)?</td><td>(.*?)</td>', kouka_text, re.DOTALL):
-        hex_id = m.group(1).upper()
-        le_id = hex_id[2:4] + hex_id[0:2]
-        effect = clean(m.group(3))
-        kouka[le_id] = effect
+    for m in re.finditer(r'<tr><td>(.*?)</td><td>(.*?)</td></tr>', kouka_text, re.DOTALL):
+        td1 = m.group(1)
+        eff = clean(m.group(2))
+        is_hiroiki = "※" in td1 or "広域" in eff
+        for am in re.finditer(r'sozai\.htm\?([0-9A-Fa-f]{4})[^>]*>(.*?)</a>', td1, re.DOTALL):
+            hex_id = am.group(1).upper()
+            le_id = hex_id[2:4] + hex_id[0:2]
+            item_name = clean(am.group(2))
+            if item_name == "回復薬セット":
+                continue
+            final_eff = f"※広域対応 {eff}" if is_hiroiki and not eff.startswith("※") else eff
+            kouka[le_id] = final_eff
     kouka["0B00"] = "※広域対応 解毒"
 except Exception as e:
     print("item_kouka.htm 取得エラー:", e)
 
 try:
     bomb_text = fetch_text("koneta/item_bomb.htm")
-    for m in re.finditer(r'sozai\.htm\?([0-9A-Fa-f]{4})[^>]*>.*?</td><td[^>]*>(.*?)</td><td[^>]*>(.*?)</td>', bomb_text, re.DOTALL):
+    for m in re.finditer(r'<tr><td><a href="\.\./sozai/sozai\.htm\?([0-9A-Fa-f]{4})[^>]*>(.*?)</a></td><td[^>]*>(.*?)</td><td[^>]*>(.*?)</td></tr>', bomb_text, re.DOTALL):
         hex_id = m.group(1).upper()
         le_id = hex_id[2:4] + hex_id[0:2]
-        w1 = clean(m.group(2))
-        w2 = clean(m.group(3))
+        w1 = clean(m.group(3))
+        w2 = clean(m.group(4))
         bomb[le_id] = f"威力: {w1} (G: {w2})" if w2 else f"威力: {w1}"
 except Exception as e:
     print("item_bomb.htm 取得エラー:", e)
