@@ -687,11 +687,11 @@ for hex_id, arr in mst_item.items():
         parse_quest(mst_que.get("Kai", {}).get(hex_id, ""), "下位", hex_id) +
         parse_quest(mst_que.get("Zyoui", {}).get(hex_id, ""), "上位", hex_id) +
         parse_quest(mst_que.get("Sugo", {}).get(hex_id, ""), "凄腕", hex_id) +
-        parse_quest(mst_que.get("G", {}).get(hex_id, ""), "G級", hex_id) +
-        parse_quest(mst_que.get("Lot", {}).get(hex_id, ""), "くじ", hex_id)
+        parse_quest(mst_que.get("G", {}).get(hex_id, ""), "G級", hex_id)
     )
     shops = parse_shops(mst_other.get("Shop", {}).get(hex_id, ""))
-    others = parse_cyougou(mst_other.get("Cyougo", {}).get(hex_id, ""))
+    lot_quests = parse_quest(mst_que.get("Lot", {}).get(hex_id, ""), "くじ", hex_id)
+    others = parse_cyougou(mst_other.get("Cyougo", {}).get(hex_id, "")) + [f":くじ: {q['quest']} くじで {q['rate']}" for q in lot_quests]
 
     weapons = []
     b_raw = buki_sozai.get(hex_id, "")
