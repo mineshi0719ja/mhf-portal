@@ -383,11 +383,58 @@ def parse_shops(raw_str):
             s_name = SHOP_NAMES[idx] if 0 <= idx < len(SHOP_NAMES) else entry[:2]
             rest = entry[2:].strip()
             space = " " if rest and not rest.startswith("(") else ""
-            detail = f"{s_name}{space}{rest}で販売"
+            detail = normalize_rank_text(f"{s_name}{space}{rest}で販売")
             res.append(detail)
         else:
-            res.append(clean(replace_item_refs(entry)))
+            res.append(clean(normalize_rank_text(replace_item_refs(entry))))
     return [x for x in res if x]
+def normalize_rank_text(text):
+    if not isinstance(text, str):
+        return text
+    # Replace patterns like HR1〜HR10, HR１, SR1, etc. in text strings (such as condition or shops)
+    def replace_hr(m):
+        prefix = m.group(1).upper() # HR or SR or GR or GSR
+        num_str = m.group(2).translate(str.maketrans('１２３４５６７８９０', '1234567890'))
+        if not num_str.isdigit():
+            return m.group(0)
+        n = int(num_str)
+        if prefix == "GR" or prefix == "GSR":
+            return m.group(0)
+        if prefix == "HR":
+            if 1 <= n <= 10:
+                return "HR1"
+            elif 11 <= n <= 30:
+                return "HR2"
+            elif 31 <= n <= 50:
+                return "HR3"
+            elif 51 <= n <= 99:
+                return "HR4"
+            elif 100 <= n <= 299:
+                return "HR5"
+            elif 300 <= n <= 499:
+                return "HR6"
+            elif 500 <= n <= 998:
+                return "HR7"
+            elif n >= 999:
+                return "GR1"
+        elif prefix == "SR":
+            if 1 <= n <= 299:
+                return "HR5"
+            elif 300 <= n <= 499:
+                return "HR6"
+            elif 500 <= n <= 998:
+                return "HR7"
+            elif n >= 999:
+                return "GR1"
+        return m.group(0)
+
+    # Match patterns like HR1, HR１, HR1〜HR10, SR1 etc.
+    text = re.sub(r'\b(HR|SR|GR|GSR)([1-9０１２３４５６７８９0０]+)', replace_hr, text, flags=re.IGNORECASE)
+    # Also handle ranges like HR1〜10 or HR1〜HR10
+    text = re.sub(r'HR([1-9０１２３４５６７８９0０]+)\s*[〜～〜]\s*(?:HR)?([1-9０１２３４５６７８９0０]+)', lambda m: replace_hr(re.search(r'(HR)(.*)', 'HR' + m.group(1))), text, flags=re.IGNORECASE)
+    return text
+
+
 
 def parse_saisyu(raw_str, rank_label):
     res = []
@@ -489,7 +536,7 @@ def parse_quest(raw_str, rank_label, item_hex_id):
             "rank": rank_label,
             "quest": q_title,
             "category": q_cat,
-            "condition": q_cond,
+            "condition": normalize_rank_text(q_cond),
             "field": field_info,
             "slot": slot_name,
             "fixed": is_fixed,
@@ -591,9 +638,38 @@ for hex_id, arr in mst_item.items():
     elif hr_val >= 2000:
         hr_req = f"GR{hr_val - 2000}"
     elif hr_val >= 1000:
-        hr_req = f"SR{hr_val - 1000}"
+        sr_num = hr_val - 1000
+        if sr_num <= 299:
+            hr_req = "HR5"
+        elif sr_num <= 499:
+            hr_req = "HR6"
+        elif sr_num <= 998:
+            hr_req = "HR7"
+        elif sr_num == 999:
+            hr_req = "GR1"
+        else:
+            hr_req = "HR7"
     else:
-        hr_req = f"HR{hr_val}" if hr_val > 0 else "制限なし"
+        if hr_val == 0:
+            hr_req = "制限なし"
+        elif hr_val <= 10: # covers HR1〜HR10 and full-width HR１
+            hr_req = "HR1"
+        elif hr_val <= 30:
+            hr_req = "HR2"
+        elif hr_val <= 50:
+            hr_req = "HR3"
+        elif hr_val <= 99:
+            hr_req = "HR4"
+        elif hr_val <= 299:
+            hr_req = "HR5"
+        elif hr_val <= 499:
+            hr_req = "HR6"
+        elif hr_val <= 998:
+            hr_req = "HR7"
+        elif hr_val >= 999:
+            hr_req = "GR1"
+        else:
+            hr_req = f"HR{hr_val}"
 
     saisyu = (
         parse_saisyu(mst_sai.get("Kai", {}).get(hex_id, ""), "下位") +
