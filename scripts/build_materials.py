@@ -378,35 +378,12 @@ def parse_shops(raw_str):
         entry = clean(entry)
         if not entry:
             continue
-        if "|" in entry:
-            parts = [clean(p) for p in entry.split("|")]
-            s_code = parts[0]
-            s_name = s_code
-            try:
-                idx = int(s_code, 16)
-                if 0 <= idx < len(SHOP_NAMES):
-                    s_name = SHOP_NAMES[idx]
-            except ValueError:
-                pass
-            cond = parts[1] if len(parts) >= 2 and parts[1] else ""
-            price_str = parts[2] if len(parts) >= 3 and parts[2] else ""
-            detail = s_name
-            if cond:
-                detail += f" ({cond})"
-            if price_str:
-                detail += f" {price_str}で販売"
-            res.append(detail)
-        elif len(entry) >= 2 and all(c in "0123456789ABCDEFabcdef" for c in entry[:2]):
-            try:
-                idx = int(entry[:2], 16)
-            except ValueError:
-                idx = -1
+        if len(entry) >= 2 and entry[:2].isdigit():
+            idx = int(entry[:2], 10)
             s_name = SHOP_NAMES[idx] if 0 <= idx < len(SHOP_NAMES) else entry[:2]
             rest = entry[2:].strip()
-            if rest:
-                detail = f"{s_name} {rest}で販売" if rest.endswith(("z", "P", "G", "C", "N")) else f"{s_name} {rest}"
-            else:
-                detail = s_name
+            space = " " if rest and not rest.startswith("(") else ""
+            detail = f"{s_name}{space}{rest}で販売"
             res.append(detail)
         else:
             res.append(clean(replace_item_refs(entry)))
