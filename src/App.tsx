@@ -17,10 +17,12 @@ import {
 } from 'lucide-react';
 import materialsData from './data/materials.json';
 import materialDetailsData from './data/materialDetails.json';
+import fieldMapsData from './data/fieldMaps.json';
 import type { MaterialItem, MaterialDetail } from './types/material';
 
 const ALL_MATERIALS = materialsData as MaterialItem[];
 const DETAILS_MAP = materialDetailsData as Record<string, MaterialDetail>;
+const FIELD_MAPS = fieldMapsData as Record<string, { field: string; area: string; season: string; time: string; image: string; fileId: string }>;
 
 const RARITY_FILTERS = ['すべて', 'R1-3', 'R4-6', 'R7-9', 'R10+'];
 
@@ -39,7 +41,26 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<'sources' | 'weapons' | 'armors'>('sources');
   const [sortByRate, setSortByRate] = useState(false);
 
+  // マップポップアップ用 state
+  const [hoveredLocation, setHoveredLocation] = useState<string | null>(null);
+  const [popupPos, setPopupPos] = useState<{ x: number; y: number } | null>(null);
+
   const parentRef = useRef<HTMLDivElement>(null);
+
+  const handleMouseEnterLocation = (e: React.MouseEvent<HTMLElement>, loc: string) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    // 画面の右側・下側にはみ出さないよう調整しつつ位置を計算
+    const x = Math.min(rect.left, window.innerWidth - 340);
+    const y = rect.bottom + 8 > window.innerHeight - 300 ? rect.top - 280 : rect.bottom + 8;
+    setPopupPos({ x, y });
+    setHoveredLocation(loc);
+  };
+
+  const handleMouseLeaveLocation = () => {
+    setHoveredLocation(null);
+    setPopupPos(null);
+  };
+
 
   const filteredMaterials = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -506,18 +527,63 @@ export default function App() {
                             </tr>
                           </thead>
                           <tbody className="divide-y divide-slate-800/60">
-                            {displayedSaisyu.map((s, i) => (
-                              <tr key={i} className="hover:bg-slate-900/40">
-                                <td className="py-1.5 px-3 text-slate-400">{s.rank}</td>
-                                <td className="py-1.5 px-3 text-slate-200">{s.location}</td>
-                                <td className="py-1.5 px-3 text-slate-300">{s.method}</td>
-                                <td className="py-1.5 px-3 text-right font-mono text-emerald-300">
-                                  {s.rate || '-'}
-                                </td>
-                              </tr>
-                            ))}
+                            {displayedSaisyu.map((s, i) => {
+                              return (
+                                <tr key={i} className="hover:bg-slate-900/40">
+                                  <td className="py-1.5 px-3 text-slate-400">{s.rank}</td>
+                                  <td className="py-1.5 px-3 text-slate-200">
+                                    <span
+                                      onMouseEnter={(e) => handleMouseEnterLocation(e, s.location)}
+                                      onMouseLeave={handleMouseLeaveLocation}
+                                      className="cursor-pointer hover:text-amber-400 hover:underline inline-flex items-center gap-1"
+                                    >
+                                      <MapPin className="w-3 h-3 text-emerald-400 shrink-0" />
+                                      {s.location}
+                                    </span>
+                                  </td>
+                                  <td className="py-1.5 px-3 text-slate-300">{s.method}</td>
+                                  <td className="py-1.5 px-3 text-right font-mono text-emerald-300">
+                                    {s.rate || '-'}
+                                  </td>
+                                </tr>
+                              );
+                            })}
                           </tbody>
                         </table>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* マップホバーポップアップ */}
+                  {hoveredLocation && popupPos && (
+                    <div
+                      style={{ left: `${popupPos.x}px`, top: `${popupPos.y}px` }}
+                      className="fixed z-50 w-72 bg-slate-900 border border-amber-500/50 rounded-lg shadow-2xl p-3 text-xs pointer-events-none animate-in fade-in zoom-in-95 duration-150"
+                    >
+                      <div className="font-bold text-amber-300 mb-1.5 flex items-center justify-between border-b border-slate-800 pb-1">
+                        <span className="flex items-center gap-1 truncate">
+                          <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                          {hoveredLocation}
+                        </span>
+                      </div>
+                      {FIELD_MAPS[hoveredLocation]?.image ? (
+                        <div className="relative bg-slate-950 rounded border border-slate-800 overflow-hidden flex items-center justify-center p-1">
+                          <img
+                            src={FIELD_MAPS[hoveredLocation].image}
+                            alt={hoveredLocation}
+                            className="max-h-48 w-auto object-contain rounded"
+                            onError={(e) => {
+                              (e.target as HTMLElement).style.display = 'none';
+                            }}
+                          />
+                        </div>
+                      ) : (
+                        <div className="text-center py-6 text-slate-500">
+                          マップ画像がありません
+                        </div>
+                      )}
+                      <div className="mt-1.5 text-[10px] text-slate-400 text-center">
+                        小部屋データ準拠マップ
                       </div>
                     </div>
                   )}

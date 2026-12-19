@@ -1,0 +1,5426 @@
+{
+  "密林 エリア1 (温暖期・昼)": {
+    "field": "密林",
+    "area": "1",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア1 (繁殖期・昼)": {
+    "field": "密林",
+    "area": "1",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア1 (寒冷期・昼)": {
+    "field": "密林",
+    "area": "1",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア2d (温暖期・昼)": {
+    "field": "密林",
+    "area": "2d",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア2d (繁殖期・昼)": {
+    "field": "密林",
+    "area": "2d",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア2d (寒冷期・昼)": {
+    "field": "密林",
+    "area": "2d",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア5 (温暖期・昼)": {
+    "field": "密林",
+    "area": "5",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア5 (繁殖期・昼)": {
+    "field": "密林",
+    "area": "5",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア5 (寒冷期・昼)": {
+    "field": "密林",
+    "area": "5",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア6 (温暖期・昼)": {
+    "field": "密林",
+    "area": "6",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア6 (繁殖期・昼)": {
+    "field": "密林",
+    "area": "6",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア6 (寒冷期・昼)": {
+    "field": "密林",
+    "area": "6",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア9 (温暖期・昼)": {
+    "field": "密林",
+    "area": "9",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア9 (繁殖期・昼)": {
+    "field": "密林",
+    "area": "9",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア9 (寒冷期・昼)": {
+    "field": "密林",
+    "area": "9",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "沼地 エリア4 (温暖期・昼)": {
+    "field": "沼地",
+    "area": "4",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア4 (繁殖期・昼)": {
+    "field": "沼地",
+    "area": "4",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア4 (寒冷期・昼)": {
+    "field": "沼地",
+    "area": "4",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア5 (温暖期・昼)": {
+    "field": "沼地",
+    "area": "5",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア5 (繁殖期・昼)": {
+    "field": "沼地",
+    "area": "5",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア5 (寒冷期・昼)": {
+    "field": "沼地",
+    "area": "5",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "樹海 エリア5 (温暖期・昼)": {
+    "field": "樹海",
+    "area": "5",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "樹海 エリア5 (繁殖期・昼)": {
+    "field": "樹海",
+    "area": "5",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "樹海 エリア5 (寒冷期・昼)": {
+    "field": "樹海",
+    "area": "5",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "樹海 エリア7 (温暖期・昼)": {
+    "field": "樹海",
+    "area": "7",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "樹海 エリア7 (繁殖期・昼)": {
+    "field": "樹海",
+    "area": "7",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "樹海 エリア7 (寒冷期・昼)": {
+    "field": "樹海",
+    "area": "7",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "高地 エリア1 (温暖期・昼)": {
+    "field": "高地",
+    "area": "1",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア1 (繁殖期・昼)": {
+    "field": "高地",
+    "area": "1",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア1 (寒冷期・昼)": {
+    "field": "高地",
+    "area": "1",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア3 (温暖期・昼)": {
+    "field": "高地",
+    "area": "3",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア3 (繁殖期・昼)": {
+    "field": "高地",
+    "area": "3",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア3 (寒冷期・昼)": {
+    "field": "高地",
+    "area": "3",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア4 (温暖期・昼)": {
+    "field": "高地",
+    "area": "4",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア4 (繁殖期・昼)": {
+    "field": "高地",
+    "area": "4",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア4 (寒冷期・昼)": {
+    "field": "高地",
+    "area": "4",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア6 (温暖期・昼)": {
+    "field": "高地",
+    "area": "6",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア6 (繁殖期・昼)": {
+    "field": "高地",
+    "area": "6",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア6 (寒冷期・昼)": {
+    "field": "高地",
+    "area": "6",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "潮島 エリア1d (温暖期・昼)": {
+    "field": "潮島",
+    "area": "1d",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリア1d (繁殖期・昼)": {
+    "field": "潮島",
+    "area": "1d",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリア1d (寒冷期・昼)": {
+    "field": "潮島",
+    "area": "1d",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "彩の滝 エリア1 (温暖期・昼)": {
+    "field": "彩の滝",
+    "area": "1",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/sai.png",
+    "fileId": "sai"
+  },
+  "彩の滝 エリア1 (繁殖期・昼)": {
+    "field": "彩の滝",
+    "area": "1",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/sai.png",
+    "fileId": "sai"
+  },
+  "彩の滝 エリア1 (寒冷期・昼)": {
+    "field": "彩の滝",
+    "area": "1",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/sai.png",
+    "fileId": "sai"
+  },
+  "彩の滝 エリア4 (温暖期・昼)": {
+    "field": "彩の滝",
+    "area": "4",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/sai.png",
+    "fileId": "sai"
+  },
+  "彩の滝 エリア4 (繁殖期・昼)": {
+    "field": "彩の滝",
+    "area": "4",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/sai.png",
+    "fileId": "sai"
+  },
+  "彩の滝 エリア4 (寒冷期・昼)": {
+    "field": "彩の滝",
+    "area": "4",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/sai.png",
+    "fileId": "sai"
+  },
+  "高地 エリア2 (温暖期・昼)": {
+    "field": "高地",
+    "area": "2",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア2 (繁殖期・昼)": {
+    "field": "高地",
+    "area": "2",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア2 (寒冷期・昼)": {
+    "field": "高地",
+    "area": "2",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "沼地 エリア7 (温暖期・昼)": {
+    "field": "沼地",
+    "area": "7",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア7 (繁殖期・昼)": {
+    "field": "沼地",
+    "area": "7",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア7 (寒冷期・昼)": {
+    "field": "沼地",
+    "area": "7",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "潮島 エリア3d (温暖期・昼)": {
+    "field": "潮島",
+    "area": "3d",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリア3d (繁殖期・昼)": {
+    "field": "潮島",
+    "area": "3d",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリア3d (寒冷期・昼)": {
+    "field": "潮島",
+    "area": "3d",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "高地 エリア5 (温暖期・昼)": {
+    "field": "高地",
+    "area": "5",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア5 (繁殖期・昼)": {
+    "field": "高地",
+    "area": "5",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア5 (寒冷期・昼)": {
+    "field": "高地",
+    "area": "5",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア7 (温暖期・昼)": {
+    "field": "高地",
+    "area": "7",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア7 (繁殖期・昼)": {
+    "field": "高地",
+    "area": "7",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア7 (寒冷期・昼)": {
+    "field": "高地",
+    "area": "7",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "潮島 エリアbcd (温暖期・昼)": {
+    "field": "潮島",
+    "area": "bcd",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリアbcd (繁殖期・昼)": {
+    "field": "潮島",
+    "area": "bcd",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリアbcd (寒冷期・昼)": {
+    "field": "潮島",
+    "area": "bcd",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "樹海 エリア3 (温暖期・昼)": {
+    "field": "樹海",
+    "area": "3",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "樹海 エリア3 (繁殖期・昼)": {
+    "field": "樹海",
+    "area": "3",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "樹海 エリア3 (寒冷期・昼)": {
+    "field": "樹海",
+    "area": "3",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "雪山 エリア2 (温暖期・昼)": {
+    "field": "雪山",
+    "area": "2",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア2 (繁殖期・昼)": {
+    "field": "雪山",
+    "area": "2",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア2 (寒冷期・昼)": {
+    "field": "雪山",
+    "area": "2",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア6 (温暖期・昼)": {
+    "field": "雪山",
+    "area": "6",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア6 (繁殖期・昼)": {
+    "field": "雪山",
+    "area": "6",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア6 (寒冷期・昼)": {
+    "field": "雪山",
+    "area": "6",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "樹海 エリア4 (温暖期・昼)": {
+    "field": "樹海",
+    "area": "4",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "樹海 エリア4 (繁殖期・昼)": {
+    "field": "樹海",
+    "area": "4",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "樹海 エリア4 (寒冷期・昼)": {
+    "field": "樹海",
+    "area": "4",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "沼地 エリア3 (温暖期・夜)": {
+    "field": "沼地",
+    "area": "3",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア3 (繁殖期・夜)": {
+    "field": "沼地",
+    "area": "3",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア3 (寒冷期・夜)": {
+    "field": "沼地",
+    "area": "3",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリアbc (温暖期・昼)": {
+    "field": "沼地",
+    "area": "bc",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリアbc (繁殖期・昼)": {
+    "field": "沼地",
+    "area": "bc",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリアbc (寒冷期・昼)": {
+    "field": "沼地",
+    "area": "bc",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "塔 エリアbc (温暖期・昼)": {
+    "field": "塔",
+    "area": "bc",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/tou.png",
+    "fileId": "tou"
+  },
+  "塔 エリアbc (繁殖期・昼)": {
+    "field": "塔",
+    "area": "bc",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/tou.png",
+    "fileId": "tou"
+  },
+  "塔 エリアbc (寒冷期・昼)": {
+    "field": "塔",
+    "area": "bc",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/tou.png",
+    "fileId": "tou"
+  },
+  "沼地 エリアbc (温暖期・夜)": {
+    "field": "沼地",
+    "area": "bc",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリアbc (繁殖期・夜)": {
+    "field": "沼地",
+    "area": "bc",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリアbc (寒冷期・夜)": {
+    "field": "沼地",
+    "area": "bc",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア8 (温暖期・昼)": {
+    "field": "沼地",
+    "area": "8",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア8 (繁殖期・昼)": {
+    "field": "沼地",
+    "area": "8",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア8 (寒冷期・昼)": {
+    "field": "沼地",
+    "area": "8",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "火山 エリア1 (温暖期・昼)": {
+    "field": "火山",
+    "area": "1",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア1 (繁殖期・昼)": {
+    "field": "火山",
+    "area": "1",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア1 (寒冷期・昼)": {
+    "field": "火山",
+    "area": "1",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア7d (温暖期・昼)": {
+    "field": "火山",
+    "area": "7d",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア7d (繁殖期・昼)": {
+    "field": "火山",
+    "area": "7d",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア7d (寒冷期・昼)": {
+    "field": "火山",
+    "area": "7d",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア9 (温暖期・昼)": {
+    "field": "火山",
+    "area": "9",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア9 (繁殖期・昼)": {
+    "field": "火山",
+    "area": "9",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア9 (寒冷期・昼)": {
+    "field": "火山",
+    "area": "9",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "塔 エリア1 (温暖期・昼)": {
+    "field": "塔",
+    "area": "1",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/tou.png",
+    "fileId": "tou"
+  },
+  "塔 エリア1 (繁殖期・昼)": {
+    "field": "塔",
+    "area": "1",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/tou.png",
+    "fileId": "tou"
+  },
+  "塔 エリア1 (寒冷期・昼)": {
+    "field": "塔",
+    "area": "1",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/tou.png",
+    "fileId": "tou"
+  },
+  "塔 エリア2 (温暖期・昼)": {
+    "field": "塔",
+    "area": "2",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/tou.png",
+    "fileId": "tou"
+  },
+  "塔 エリア2 (繁殖期・昼)": {
+    "field": "塔",
+    "area": "2",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/tou.png",
+    "fileId": "tou"
+  },
+  "塔 エリア2 (寒冷期・昼)": {
+    "field": "塔",
+    "area": "2",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/tou.png",
+    "fileId": "tou"
+  },
+  "塔 エリア4 (温暖期・昼)": {
+    "field": "塔",
+    "area": "4",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/tou.png",
+    "fileId": "tou"
+  },
+  "塔 エリア4 (繁殖期・昼)": {
+    "field": "塔",
+    "area": "4",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/tou.png",
+    "fileId": "tou"
+  },
+  "塔 エリア4 (寒冷期・昼)": {
+    "field": "塔",
+    "area": "4",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/tou.png",
+    "fileId": "tou"
+  },
+  "塔 エリア5 (温暖期・昼)": {
+    "field": "塔",
+    "area": "5",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/tou.png",
+    "fileId": "tou"
+  },
+  "塔 エリア5 (繁殖期・昼)": {
+    "field": "塔",
+    "area": "5",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/tou.png",
+    "fileId": "tou"
+  },
+  "塔 エリア5 (寒冷期・昼)": {
+    "field": "塔",
+    "area": "5",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/tou.png",
+    "fileId": "tou"
+  },
+  "塔 エリア7 (温暖期・昼)": {
+    "field": "塔",
+    "area": "7",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/tou.png",
+    "fileId": "tou"
+  },
+  "塔 エリア7 (繁殖期・昼)": {
+    "field": "塔",
+    "area": "7",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/tou.png",
+    "fileId": "tou"
+  },
+  "塔 エリア7 (寒冷期・昼)": {
+    "field": "塔",
+    "area": "7",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/tou.png",
+    "fileId": "tou"
+  },
+  "樹海 エリア1 (温暖期・昼)": {
+    "field": "樹海",
+    "area": "1",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "樹海 エリア1 (繁殖期・昼)": {
+    "field": "樹海",
+    "area": "1",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "樹海 エリア1 (寒冷期・昼)": {
+    "field": "樹海",
+    "area": "1",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "砂漠 エリア1 (温暖期・昼)": {
+    "field": "砂漠",
+    "area": "1",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア1 (繁殖期・昼)": {
+    "field": "砂漠",
+    "area": "1",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア1 (寒冷期・昼)": {
+    "field": "砂漠",
+    "area": "1",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア2 (温暖期・昼)": {
+    "field": "砂漠",
+    "area": "2",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア2 (繁殖期・昼)": {
+    "field": "砂漠",
+    "area": "2",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア2 (寒冷期・昼)": {
+    "field": "砂漠",
+    "area": "2",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア3 (温暖期・昼)": {
+    "field": "砂漠",
+    "area": "3",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア3 (繁殖期・昼)": {
+    "field": "砂漠",
+    "area": "3",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア3 (寒冷期・昼)": {
+    "field": "砂漠",
+    "area": "3",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア7 (温暖期・昼)": {
+    "field": "砂漠",
+    "area": "7",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア7 (繁殖期・昼)": {
+    "field": "砂漠",
+    "area": "7",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア7 (寒冷期・昼)": {
+    "field": "砂漠",
+    "area": "7",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア9 (温暖期・昼)": {
+    "field": "砂漠",
+    "area": "9",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア9 (繁殖期・昼)": {
+    "field": "砂漠",
+    "area": "9",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア9 (寒冷期・昼)": {
+    "field": "砂漠",
+    "area": "9",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "沼地 エリア7 (温暖期・夜)": {
+    "field": "沼地",
+    "area": "7",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア7 (繁殖期・夜)": {
+    "field": "沼地",
+    "area": "7",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア7 (寒冷期・夜)": {
+    "field": "沼地",
+    "area": "7",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア8 (温暖期・夜)": {
+    "field": "沼地",
+    "area": "8",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア8 (繁殖期・夜)": {
+    "field": "沼地",
+    "area": "8",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア8 (寒冷期・夜)": {
+    "field": "沼地",
+    "area": "8",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "密林 エリア10 (温暖期・昼)": {
+    "field": "密林",
+    "area": "10",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア10 (繁殖期・昼)": {
+    "field": "密林",
+    "area": "10",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア10 (寒冷期・昼)": {
+    "field": "密林",
+    "area": "10",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア4 (温暖期・昼)": {
+    "field": "密林",
+    "area": "4",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア4 (繁殖期・昼)": {
+    "field": "密林",
+    "area": "4",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア4 (寒冷期・昼)": {
+    "field": "密林",
+    "area": "4",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリアbc (温暖期・昼)": {
+    "field": "密林",
+    "area": "bc",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリアbc (繁殖期・昼)": {
+    "field": "密林",
+    "area": "bc",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリアbc (寒冷期・昼)": {
+    "field": "密林",
+    "area": "bc",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "樹海 エリア2 (温暖期・昼)": {
+    "field": "樹海",
+    "area": "2",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "樹海 エリア2 (繁殖期・昼)": {
+    "field": "樹海",
+    "area": "2",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "樹海 エリア2 (寒冷期・昼)": {
+    "field": "樹海",
+    "area": "2",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "砂漠 エリア8 (温暖期・昼)": {
+    "field": "砂漠",
+    "area": "8",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア8 (繁殖期・昼)": {
+    "field": "砂漠",
+    "area": "8",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア8 (寒冷期・昼)": {
+    "field": "砂漠",
+    "area": "8",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "密林 エリア2n (温暖期・夜)": {
+    "field": "密林",
+    "area": "2n",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア2n (繁殖期・夜)": {
+    "field": "密林",
+    "area": "2n",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア2n (寒冷期・夜)": {
+    "field": "密林",
+    "area": "2n",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア4 (温暖期・夜)": {
+    "field": "密林",
+    "area": "4",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア4 (繁殖期・夜)": {
+    "field": "密林",
+    "area": "4",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア4 (寒冷期・夜)": {
+    "field": "密林",
+    "area": "4",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア5 (温暖期・夜)": {
+    "field": "密林",
+    "area": "5",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア5 (繁殖期・夜)": {
+    "field": "密林",
+    "area": "5",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア5 (寒冷期・夜)": {
+    "field": "密林",
+    "area": "5",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア6 (温暖期・夜)": {
+    "field": "密林",
+    "area": "6",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア6 (繁殖期・夜)": {
+    "field": "密林",
+    "area": "6",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア6 (寒冷期・夜)": {
+    "field": "密林",
+    "area": "6",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "雪山 エリア1 (温暖期・夜)": {
+    "field": "雪山",
+    "area": "1",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア1 (繁殖期・夜)": {
+    "field": "雪山",
+    "area": "1",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア1 (寒冷期・夜)": {
+    "field": "雪山",
+    "area": "1",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア1 (温暖期・昼)": {
+    "field": "雪山",
+    "area": "1",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア1 (繁殖期・昼)": {
+    "field": "雪山",
+    "area": "1",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア1 (寒冷期・昼)": {
+    "field": "雪山",
+    "area": "1",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア5 (温暖期・夜)": {
+    "field": "雪山",
+    "area": "5",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア5 (繁殖期・夜)": {
+    "field": "雪山",
+    "area": "5",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア5 (寒冷期・夜)": {
+    "field": "雪山",
+    "area": "5",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア6 (温暖期・夜)": {
+    "field": "雪山",
+    "area": "6",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア6 (繁殖期・夜)": {
+    "field": "雪山",
+    "area": "6",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア6 (寒冷期・夜)": {
+    "field": "雪山",
+    "area": "6",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "火山 エリア10 (温暖期・昼)": {
+    "field": "火山",
+    "area": "10",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア10 (繁殖期・昼)": {
+    "field": "火山",
+    "area": "10",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア10 (寒冷期・昼)": {
+    "field": "火山",
+    "area": "10",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア2 (温暖期・昼)": {
+    "field": "火山",
+    "area": "2",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア2 (繁殖期・昼)": {
+    "field": "火山",
+    "area": "2",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア2 (寒冷期・昼)": {
+    "field": "火山",
+    "area": "2",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア3d (温暖期・昼)": {
+    "field": "火山",
+    "area": "3d",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア3d (繁殖期・昼)": {
+    "field": "火山",
+    "area": "3d",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア3d (寒冷期・昼)": {
+    "field": "火山",
+    "area": "3d",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア4d (温暖期・昼)": {
+    "field": "火山",
+    "area": "4d",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア4d (繁殖期・昼)": {
+    "field": "火山",
+    "area": "4d",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア4d (寒冷期・昼)": {
+    "field": "火山",
+    "area": "4d",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア5d (温暖期・昼)": {
+    "field": "火山",
+    "area": "5d",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア5d (繁殖期・昼)": {
+    "field": "火山",
+    "area": "5d",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア5d (寒冷期・昼)": {
+    "field": "火山",
+    "area": "5d",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "潮島 エリア4 (温暖期・昼)": {
+    "field": "潮島",
+    "area": "4",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリア4 (繁殖期・昼)": {
+    "field": "潮島",
+    "area": "4",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリア4 (寒冷期・昼)": {
+    "field": "潮島",
+    "area": "4",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "彩の滝 エリア2 (温暖期・昼)": {
+    "field": "彩の滝",
+    "area": "2",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/sai.png",
+    "fileId": "sai"
+  },
+  "彩の滝 エリア2 (繁殖期・昼)": {
+    "field": "彩の滝",
+    "area": "2",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/sai.png",
+    "fileId": "sai"
+  },
+  "彩の滝 エリア2 (寒冷期・昼)": {
+    "field": "彩の滝",
+    "area": "2",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/sai.png",
+    "fileId": "sai"
+  },
+  "彩の滝 エリア3 (温暖期・昼)": {
+    "field": "彩の滝",
+    "area": "3",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/sai.png",
+    "fileId": "sai"
+  },
+  "彩の滝 エリア3 (繁殖期・昼)": {
+    "field": "彩の滝",
+    "area": "3",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/sai.png",
+    "fileId": "sai"
+  },
+  "彩の滝 エリア3 (寒冷期・昼)": {
+    "field": "彩の滝",
+    "area": "3",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/sai.png",
+    "fileId": "sai"
+  },
+  "彩の滝 エリア5 (温暖期・昼)": {
+    "field": "彩の滝",
+    "area": "5",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/sai.png",
+    "fileId": "sai"
+  },
+  "彩の滝 エリア5 (繁殖期・昼)": {
+    "field": "彩の滝",
+    "area": "5",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/sai.png",
+    "fileId": "sai"
+  },
+  "彩の滝 エリア5 (寒冷期・昼)": {
+    "field": "彩の滝",
+    "area": "5",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/sai.png",
+    "fileId": "sai"
+  },
+  "砂漠 エリア3 (温暖期・夜)": {
+    "field": "砂漠",
+    "area": "3",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア3 (繁殖期・夜)": {
+    "field": "砂漠",
+    "area": "3",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア3 (寒冷期・夜)": {
+    "field": "砂漠",
+    "area": "3",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア7 (温暖期・夜)": {
+    "field": "砂漠",
+    "area": "7",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア7 (繁殖期・夜)": {
+    "field": "砂漠",
+    "area": "7",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア7 (寒冷期・夜)": {
+    "field": "砂漠",
+    "area": "7",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア9 (温暖期・夜)": {
+    "field": "砂漠",
+    "area": "9",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア9 (繁殖期・夜)": {
+    "field": "砂漠",
+    "area": "9",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア9 (寒冷期・夜)": {
+    "field": "砂漠",
+    "area": "9",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "密林 エリア7 (温暖期・昼)": {
+    "field": "密林",
+    "area": "7",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア7 (繁殖期・昼)": {
+    "field": "密林",
+    "area": "7",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア7 (寒冷期・昼)": {
+    "field": "密林",
+    "area": "7",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア8 (温暖期・昼)": {
+    "field": "密林",
+    "area": "8",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア8 (繁殖期・昼)": {
+    "field": "密林",
+    "area": "8",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア8 (寒冷期・昼)": {
+    "field": "密林",
+    "area": "8",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "雪山 エリア3 (温暖期・昼)": {
+    "field": "雪山",
+    "area": "3",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア3 (繁殖期・昼)": {
+    "field": "雪山",
+    "area": "3",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア3 (寒冷期・昼)": {
+    "field": "雪山",
+    "area": "3",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア5 (温暖期・昼)": {
+    "field": "雪山",
+    "area": "5",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア5 (繁殖期・昼)": {
+    "field": "雪山",
+    "area": "5",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア5 (寒冷期・昼)": {
+    "field": "雪山",
+    "area": "5",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "潮島 エリア2d (温暖期・昼)": {
+    "field": "潮島",
+    "area": "2d",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリア2d (繁殖期・昼)": {
+    "field": "潮島",
+    "area": "2d",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリア2d (寒冷期・昼)": {
+    "field": "潮島",
+    "area": "2d",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "彩の滝 エリア6 (温暖期・昼)": {
+    "field": "彩の滝",
+    "area": "6",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/sai.png",
+    "fileId": "sai"
+  },
+  "彩の滝 エリア6 (繁殖期・昼)": {
+    "field": "彩の滝",
+    "area": "6",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/sai.png",
+    "fileId": "sai"
+  },
+  "彩の滝 エリア6 (寒冷期・昼)": {
+    "field": "彩の滝",
+    "area": "6",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/sai.png",
+    "fileId": "sai"
+  },
+  "砂漠 エリア10 (温暖期・昼)": {
+    "field": "砂漠",
+    "area": "10",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア10 (繁殖期・昼)": {
+    "field": "砂漠",
+    "area": "10",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア10 (寒冷期・昼)": {
+    "field": "砂漠",
+    "area": "10",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "塔 エリア3 (温暖期・昼)": {
+    "field": "塔",
+    "area": "3",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/tou.png",
+    "fileId": "tou"
+  },
+  "塔 エリア3 (繁殖期・昼)": {
+    "field": "塔",
+    "area": "3",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/tou.png",
+    "fileId": "tou"
+  },
+  "塔 エリア3 (寒冷期・昼)": {
+    "field": "塔",
+    "area": "3",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/tou.png",
+    "fileId": "tou"
+  },
+  "高地 エリア4 (温暖期・夜)": {
+    "field": "高地",
+    "area": "4",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア4 (繁殖期・夜)": {
+    "field": "高地",
+    "area": "4",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア4 (寒冷期・夜)": {
+    "field": "高地",
+    "area": "4",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア6 (温暖期・夜)": {
+    "field": "高地",
+    "area": "6",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア6 (繁殖期・夜)": {
+    "field": "高地",
+    "area": "6",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア6 (寒冷期・夜)": {
+    "field": "高地",
+    "area": "6",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア7 (温暖期・夜)": {
+    "field": "高地",
+    "area": "7",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア7 (繁殖期・夜)": {
+    "field": "高地",
+    "area": "7",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア7 (寒冷期・夜)": {
+    "field": "高地",
+    "area": "7",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "雪山 エリア7 (温暖期・昼)": {
+    "field": "雪山",
+    "area": "7",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア7 (繁殖期・昼)": {
+    "field": "雪山",
+    "area": "7",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア7 (寒冷期・昼)": {
+    "field": "雪山",
+    "area": "7",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "砂漠 エリア6d (温暖期・昼)": {
+    "field": "砂漠",
+    "area": "6d",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア6d (繁殖期・昼)": {
+    "field": "砂漠",
+    "area": "6d",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア6d (寒冷期・昼)": {
+    "field": "砂漠",
+    "area": "6d",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "沼地 エリア2 (温暖期・夜)": {
+    "field": "沼地",
+    "area": "2",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア2 (繁殖期・夜)": {
+    "field": "沼地",
+    "area": "2",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア2 (寒冷期・夜)": {
+    "field": "沼地",
+    "area": "2",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア4 (温暖期・夜)": {
+    "field": "沼地",
+    "area": "4",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア4 (繁殖期・夜)": {
+    "field": "沼地",
+    "area": "4",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア4 (寒冷期・夜)": {
+    "field": "沼地",
+    "area": "4",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア6 (温暖期・夜)": {
+    "field": "沼地",
+    "area": "6",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア6 (繁殖期・夜)": {
+    "field": "沼地",
+    "area": "6",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア6 (寒冷期・夜)": {
+    "field": "沼地",
+    "area": "6",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア1 (温暖期・昼)": {
+    "field": "沼地",
+    "area": "1",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア1 (繁殖期・昼)": {
+    "field": "沼地",
+    "area": "1",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア1 (寒冷期・昼)": {
+    "field": "沼地",
+    "area": "1",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア2 (温暖期・昼)": {
+    "field": "沼地",
+    "area": "2",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア2 (繁殖期・昼)": {
+    "field": "沼地",
+    "area": "2",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア2 (寒冷期・昼)": {
+    "field": "沼地",
+    "area": "2",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア5 (温暖期・夜)": {
+    "field": "沼地",
+    "area": "5",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア5 (繁殖期・夜)": {
+    "field": "沼地",
+    "area": "5",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア5 (寒冷期・夜)": {
+    "field": "沼地",
+    "area": "5",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア3 (温暖期・昼)": {
+    "field": "沼地",
+    "area": "3",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア3 (繁殖期・昼)": {
+    "field": "沼地",
+    "area": "3",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア3 (寒冷期・昼)": {
+    "field": "沼地",
+    "area": "3",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア6 (温暖期・昼)": {
+    "field": "沼地",
+    "area": "6",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア6 (繁殖期・昼)": {
+    "field": "沼地",
+    "area": "6",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア6 (寒冷期・昼)": {
+    "field": "沼地",
+    "area": "6",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア9 (温暖期・昼)": {
+    "field": "沼地",
+    "area": "9",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア9 (繁殖期・昼)": {
+    "field": "沼地",
+    "area": "9",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア9 (寒冷期・昼)": {
+    "field": "沼地",
+    "area": "9",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "雪山 エリア8 (温暖期・昼)": {
+    "field": "雪山",
+    "area": "8",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア8 (繁殖期・昼)": {
+    "field": "雪山",
+    "area": "8",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア8 (寒冷期・昼)": {
+    "field": "雪山",
+    "area": "8",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "火山 エリア6 (温暖期・昼)": {
+    "field": "火山",
+    "area": "6",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア6 (繁殖期・昼)": {
+    "field": "火山",
+    "area": "6",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア6 (寒冷期・昼)": {
+    "field": "火山",
+    "area": "6",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア8 (温暖期・昼)": {
+    "field": "火山",
+    "area": "8",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア8 (繁殖期・昼)": {
+    "field": "火山",
+    "area": "8",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア8 (寒冷期・昼)": {
+    "field": "火山",
+    "area": "8",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "砂漠 エリア4 (温暖期・昼)": {
+    "field": "砂漠",
+    "area": "4",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア4 (繁殖期・昼)": {
+    "field": "砂漠",
+    "area": "4",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア4 (寒冷期・昼)": {
+    "field": "砂漠",
+    "area": "4",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア5 (温暖期・昼)": {
+    "field": "砂漠",
+    "area": "5",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア5 (繁殖期・昼)": {
+    "field": "砂漠",
+    "area": "5",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア5 (寒冷期・昼)": {
+    "field": "砂漠",
+    "area": "5",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "彩の滝 エリア3 (温暖期・夜)": {
+    "field": "彩の滝",
+    "area": "3",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/sai.png",
+    "fileId": "sai"
+  },
+  "彩の滝 エリア3 (繁殖期・夜)": {
+    "field": "彩の滝",
+    "area": "3",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/sai.png",
+    "fileId": "sai"
+  },
+  "彩の滝 エリア3 (寒冷期・夜)": {
+    "field": "彩の滝",
+    "area": "3",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/sai.png",
+    "fileId": "sai"
+  },
+  "高地 エリア1 (温暖期・夜)": {
+    "field": "高地",
+    "area": "1",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア1 (繁殖期・夜)": {
+    "field": "高地",
+    "area": "1",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア1 (寒冷期・夜)": {
+    "field": "高地",
+    "area": "1",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア2 (温暖期・夜)": {
+    "field": "高地",
+    "area": "2",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア2 (繁殖期・夜)": {
+    "field": "高地",
+    "area": "2",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア2 (寒冷期・夜)": {
+    "field": "高地",
+    "area": "2",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア5 (温暖期・夜)": {
+    "field": "高地",
+    "area": "5",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア5 (繁殖期・夜)": {
+    "field": "高地",
+    "area": "5",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア5 (寒冷期・夜)": {
+    "field": "高地",
+    "area": "5",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "樹海 エリア6 (温暖期・昼)": {
+    "field": "樹海",
+    "area": "6",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "樹海 エリア6 (繁殖期・昼)": {
+    "field": "樹海",
+    "area": "6",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "樹海 エリア6 (寒冷期・昼)": {
+    "field": "樹海",
+    "area": "6",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "密林 エリア9 (温暖期・夜)": {
+    "field": "密林",
+    "area": "9",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア9 (繁殖期・夜)": {
+    "field": "密林",
+    "area": "9",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア9 (寒冷期・夜)": {
+    "field": "密林",
+    "area": "9",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリアbc (温暖期・夜)": {
+    "field": "密林",
+    "area": "bc",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリアbc (繁殖期・夜)": {
+    "field": "密林",
+    "area": "bc",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリアbc (寒冷期・夜)": {
+    "field": "密林",
+    "area": "bc",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "砂漠 エリア1 (温暖期・夜)": {
+    "field": "砂漠",
+    "area": "1",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア1 (繁殖期・夜)": {
+    "field": "砂漠",
+    "area": "1",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア1 (寒冷期・夜)": {
+    "field": "砂漠",
+    "area": "1",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "樹海 エリア8 (温暖期・昼)": {
+    "field": "樹海",
+    "area": "8",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "樹海 エリア8 (繁殖期・昼)": {
+    "field": "樹海",
+    "area": "8",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "樹海 エリア8 (寒冷期・昼)": {
+    "field": "樹海",
+    "area": "8",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "密林 エリア3d (温暖期・昼)": {
+    "field": "密林",
+    "area": "3d",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア3d (繁殖期・昼)": {
+    "field": "密林",
+    "area": "3d",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア3d (寒冷期・昼)": {
+    "field": "密林",
+    "area": "3d",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "雪山 エリア4 (温暖期・昼)": {
+    "field": "雪山",
+    "area": "4",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア4 (繁殖期・昼)": {
+    "field": "雪山",
+    "area": "4",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア4 (寒冷期・昼)": {
+    "field": "雪山",
+    "area": "4",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "塔 エリア9 (温暖期・昼)": {
+    "field": "塔",
+    "area": "9",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/tou.png",
+    "fileId": "tou"
+  },
+  "塔 エリア9 (繁殖期・昼)": {
+    "field": "塔",
+    "area": "9",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/tou.png",
+    "fileId": "tou"
+  },
+  "塔 エリア9 (寒冷期・昼)": {
+    "field": "塔",
+    "area": "9",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/tou.png",
+    "fileId": "tou"
+  },
+  "迎撃拠点 エリアbc (温暖期・昼)": {
+    "field": "迎撃拠点",
+    "area": "bc",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/def.png",
+    "fileId": "def"
+  },
+  "迎撃拠点 エリアbc (繁殖期・昼)": {
+    "field": "迎撃拠点",
+    "area": "bc",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/def.png",
+    "fileId": "def"
+  },
+  "迎撃拠点 エリアbc (寒冷期・昼)": {
+    "field": "迎撃拠点",
+    "area": "bc",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/def.png",
+    "fileId": "def"
+  },
+  "樹海 エリア1 (温暖期・夜)": {
+    "field": "樹海",
+    "area": "1",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "樹海 エリア1 (繁殖期・夜)": {
+    "field": "樹海",
+    "area": "1",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "樹海 エリア1 (寒冷期・夜)": {
+    "field": "樹海",
+    "area": "1",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "絶島 エリア2 (温暖期・昼)": {
+    "field": "絶島",
+    "area": "2",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/sima.png",
+    "fileId": "sima"
+  },
+  "絶島 エリア2 (繁殖期・昼)": {
+    "field": "絶島",
+    "area": "2",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/sima.png",
+    "fileId": "sima"
+  },
+  "絶島 エリア2 (寒冷期・昼)": {
+    "field": "絶島",
+    "area": "2",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/sima.png",
+    "fileId": "sima"
+  },
+  "火山 エリア5n (温暖期・夜)": {
+    "field": "火山",
+    "area": "5n",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア5n (繁殖期・夜)": {
+    "field": "火山",
+    "area": "5n",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア5n (寒冷期・夜)": {
+    "field": "火山",
+    "area": "5n",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "潮島 エリア5-B1 (温暖期・昼)": {
+    "field": "潮島",
+    "area": "5-B1",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリア5-B1 (繁殖期・昼)": {
+    "field": "潮島",
+    "area": "5-B1",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリア5-B1 (寒冷期・昼)": {
+    "field": "潮島",
+    "area": "5-B1",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリア5-B2 (温暖期・昼)": {
+    "field": "潮島",
+    "area": "5-B2",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリア5-B2 (繁殖期・昼)": {
+    "field": "潮島",
+    "area": "5-B2",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリア5-B2 (寒冷期・昼)": {
+    "field": "潮島",
+    "area": "5-B2",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリア5-B3 (温暖期・昼)": {
+    "field": "潮島",
+    "area": "5-B3",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリア5-B3 (繁殖期・昼)": {
+    "field": "潮島",
+    "area": "5-B3",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリア5-B3 (寒冷期・昼)": {
+    "field": "潮島",
+    "area": "5-B3",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "雪山 エリア2 (温暖期・夜)": {
+    "field": "雪山",
+    "area": "2",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア2 (繁殖期・夜)": {
+    "field": "雪山",
+    "area": "2",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア2 (寒冷期・夜)": {
+    "field": "雪山",
+    "area": "2",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "樹海 エリア2 (温暖期・夜)": {
+    "field": "樹海",
+    "area": "2",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "樹海 エリア2 (繁殖期・夜)": {
+    "field": "樹海",
+    "area": "2",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "樹海 エリア2 (寒冷期・夜)": {
+    "field": "樹海",
+    "area": "2",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "樹海 エリア4 (温暖期・夜)": {
+    "field": "樹海",
+    "area": "4",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "樹海 エリア4 (繁殖期・夜)": {
+    "field": "樹海",
+    "area": "4",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "樹海 エリア4 (寒冷期・夜)": {
+    "field": "樹海",
+    "area": "4",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "潮島 エリア2n (温暖期・夜)": {
+    "field": "潮島",
+    "area": "2n",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリア2n (繁殖期・夜)": {
+    "field": "潮島",
+    "area": "2n",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリア2n (寒冷期・夜)": {
+    "field": "潮島",
+    "area": "2n",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "砂漠 エリア8 (温暖期・夜)": {
+    "field": "砂漠",
+    "area": "8",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア8 (繁殖期・夜)": {
+    "field": "砂漠",
+    "area": "8",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア8 (寒冷期・夜)": {
+    "field": "砂漠",
+    "area": "8",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "樹海 エリア3 (温暖期・夜)": {
+    "field": "樹海",
+    "area": "3",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "樹海 エリア3 (繁殖期・夜)": {
+    "field": "樹海",
+    "area": "3",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "樹海 エリア3 (寒冷期・夜)": {
+    "field": "樹海",
+    "area": "3",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "迎撃拠点 エリア2 (温暖期・昼)": {
+    "field": "迎撃拠点",
+    "area": "2",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/def.png",
+    "fileId": "def"
+  },
+  "迎撃拠点 エリア2 (繁殖期・昼)": {
+    "field": "迎撃拠点",
+    "area": "2",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/def.png",
+    "fileId": "def"
+  },
+  "迎撃拠点 エリア2 (寒冷期・昼)": {
+    "field": "迎撃拠点",
+    "area": "2",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/def.png",
+    "fileId": "def"
+  },
+  "塔 エリアtocyu (温暖期・昼)": {
+    "field": "塔",
+    "area": "tocyu",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/tou.png",
+    "fileId": "tou"
+  },
+  "塔 エリアtocyu (繁殖期・昼)": {
+    "field": "塔",
+    "area": "tocyu",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/tou.png",
+    "fileId": "tou"
+  },
+  "塔 エリアtocyu (寒冷期・昼)": {
+    "field": "塔",
+    "area": "tocyu",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/tou.png",
+    "fileId": "tou"
+  },
+  "塔 エリアsai (温暖期・昼)": {
+    "field": "塔",
+    "area": "sai",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/tou.png",
+    "fileId": "tou"
+  },
+  "塔 エリアsai (繁殖期・昼)": {
+    "field": "塔",
+    "area": "sai",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/tou.png",
+    "fileId": "tou"
+  },
+  "塔 エリアsai (寒冷期・昼)": {
+    "field": "塔",
+    "area": "sai",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/tou.png",
+    "fileId": "tou"
+  },
+  "樹海 エリア7 (温暖期・夜)": {
+    "field": "樹海",
+    "area": "7",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "樹海 エリア7 (繁殖期・夜)": {
+    "field": "樹海",
+    "area": "7",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "樹海 エリア7 (寒冷期・夜)": {
+    "field": "樹海",
+    "area": "7",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "迎撃拠点 エリア1 (温暖期・昼)": {
+    "field": "迎撃拠点",
+    "area": "1",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/def.png",
+    "fileId": "def"
+  },
+  "迎撃拠点 エリア1 (繁殖期・昼)": {
+    "field": "迎撃拠点",
+    "area": "1",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/def.png",
+    "fileId": "def"
+  },
+  "迎撃拠点 エリア1 (寒冷期・昼)": {
+    "field": "迎撃拠点",
+    "area": "1",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/def.png",
+    "fileId": "def"
+  },
+  "密林 エリア7 (温暖期・夜)": {
+    "field": "密林",
+    "area": "7",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア7 (繁殖期・夜)": {
+    "field": "密林",
+    "area": "7",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア7 (寒冷期・夜)": {
+    "field": "密林",
+    "area": "7",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア8 (温暖期・夜)": {
+    "field": "密林",
+    "area": "8",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア8 (繁殖期・夜)": {
+    "field": "密林",
+    "area": "8",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア8 (寒冷期・夜)": {
+    "field": "密林",
+    "area": "8",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "沼地 エリア9 (温暖期・夜)": {
+    "field": "沼地",
+    "area": "9",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア9 (繁殖期・夜)": {
+    "field": "沼地",
+    "area": "9",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア9 (寒冷期・夜)": {
+    "field": "沼地",
+    "area": "9",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "雪山 エリア3 (温暖期・夜)": {
+    "field": "雪山",
+    "area": "3",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア3 (繁殖期・夜)": {
+    "field": "雪山",
+    "area": "3",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア3 (寒冷期・夜)": {
+    "field": "雪山",
+    "area": "3",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "潮島 エリア4 (温暖期・夜)": {
+    "field": "潮島",
+    "area": "4",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリア4 (繁殖期・夜)": {
+    "field": "潮島",
+    "area": "4",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリア4 (寒冷期・夜)": {
+    "field": "潮島",
+    "area": "4",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリア5-B1 (温暖期・夜)": {
+    "field": "潮島",
+    "area": "5-B1",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリア5-B1 (繁殖期・夜)": {
+    "field": "潮島",
+    "area": "5-B1",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリア5-B1 (寒冷期・夜)": {
+    "field": "潮島",
+    "area": "5-B1",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリア5-B2 (温暖期・夜)": {
+    "field": "潮島",
+    "area": "5-B2",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリア5-B2 (繁殖期・夜)": {
+    "field": "潮島",
+    "area": "5-B2",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリア5-B2 (寒冷期・夜)": {
+    "field": "潮島",
+    "area": "5-B2",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリア5-B3 (温暖期・夜)": {
+    "field": "潮島",
+    "area": "5-B3",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリア5-B3 (繁殖期・夜)": {
+    "field": "潮島",
+    "area": "5-B3",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリア5-B3 (寒冷期・夜)": {
+    "field": "潮島",
+    "area": "5-B3",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "砂漠 エリア10 (温暖期・夜)": {
+    "field": "砂漠",
+    "area": "10",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア10 (繁殖期・夜)": {
+    "field": "砂漠",
+    "area": "10",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア10 (寒冷期・夜)": {
+    "field": "砂漠",
+    "area": "10",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア4 (温暖期・夜)": {
+    "field": "砂漠",
+    "area": "4",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア4 (繁殖期・夜)": {
+    "field": "砂漠",
+    "area": "4",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリア4 (寒冷期・夜)": {
+    "field": "砂漠",
+    "area": "4",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "樹海 エリア5 (温暖期・夜)": {
+    "field": "樹海",
+    "area": "5",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "樹海 エリア5 (繁殖期・夜)": {
+    "field": "樹海",
+    "area": "5",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "樹海 エリア5 (寒冷期・夜)": {
+    "field": "樹海",
+    "area": "5",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "高地 エリア3 (温暖期・夜)": {
+    "field": "高地",
+    "area": "3",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア3 (繁殖期・夜)": {
+    "field": "高地",
+    "area": "3",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "高地 エリア3 (寒冷期・夜)": {
+    "field": "高地",
+    "area": "3",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/kou.png",
+    "fileId": "kou"
+  },
+  "火山 エリア3n (温暖期・夜)": {
+    "field": "火山",
+    "area": "3n",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア3n (繁殖期・夜)": {
+    "field": "火山",
+    "area": "3n",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア3n (寒冷期・夜)": {
+    "field": "火山",
+    "area": "3n",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア6 (温暖期・夜)": {
+    "field": "火山",
+    "area": "6",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア6 (繁殖期・夜)": {
+    "field": "火山",
+    "area": "6",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア6 (寒冷期・夜)": {
+    "field": "火山",
+    "area": "6",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア9 (温暖期・夜)": {
+    "field": "火山",
+    "area": "9",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア9 (繁殖期・夜)": {
+    "field": "火山",
+    "area": "9",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア9 (寒冷期・夜)": {
+    "field": "火山",
+    "area": "9",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "雪山 エリア4 (温暖期・夜)": {
+    "field": "雪山",
+    "area": "4",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア4 (繁殖期・夜)": {
+    "field": "雪山",
+    "area": "4",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア4 (寒冷期・夜)": {
+    "field": "雪山",
+    "area": "4",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア7 (温暖期・夜)": {
+    "field": "雪山",
+    "area": "7",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア7 (繁殖期・夜)": {
+    "field": "雪山",
+    "area": "7",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア7 (寒冷期・夜)": {
+    "field": "雪山",
+    "area": "7",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア8 (温暖期・夜)": {
+    "field": "雪山",
+    "area": "8",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア8 (繁殖期・夜)": {
+    "field": "雪山",
+    "area": "8",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリア8 (寒冷期・夜)": {
+    "field": "雪山",
+    "area": "8",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "樹海 エリア6 (温暖期・夜)": {
+    "field": "樹海",
+    "area": "6",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "樹海 エリア6 (繁殖期・夜)": {
+    "field": "樹海",
+    "area": "6",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "樹海 エリア6 (寒冷期・夜)": {
+    "field": "樹海",
+    "area": "6",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "潮島 エリア1n (温暖期・夜)": {
+    "field": "潮島",
+    "area": "1n",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリア1n (繁殖期・夜)": {
+    "field": "潮島",
+    "area": "1n",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリア1n (寒冷期・夜)": {
+    "field": "潮島",
+    "area": "1n",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリア3n (温暖期・夜)": {
+    "field": "潮島",
+    "area": "3n",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリア3n (繁殖期・夜)": {
+    "field": "潮島",
+    "area": "3n",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "潮島 エリア3n (寒冷期・夜)": {
+    "field": "潮島",
+    "area": "3n",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/shio.png",
+    "fileId": "shio"
+  },
+  "彩の滝 エリア2 (温暖期・夜)": {
+    "field": "彩の滝",
+    "area": "2",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/sai.png",
+    "fileId": "sai"
+  },
+  "彩の滝 エリア2 (繁殖期・夜)": {
+    "field": "彩の滝",
+    "area": "2",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/sai.png",
+    "fileId": "sai"
+  },
+  "彩の滝 エリア2 (寒冷期・夜)": {
+    "field": "彩の滝",
+    "area": "2",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/sai.png",
+    "fileId": "sai"
+  },
+  "彩の滝 エリア4 (温暖期・夜)": {
+    "field": "彩の滝",
+    "area": "4",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/sai.png",
+    "fileId": "sai"
+  },
+  "彩の滝 エリア4 (繁殖期・夜)": {
+    "field": "彩の滝",
+    "area": "4",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/sai.png",
+    "fileId": "sai"
+  },
+  "彩の滝 エリア4 (寒冷期・夜)": {
+    "field": "彩の滝",
+    "area": "4",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/sai.png",
+    "fileId": "sai"
+  },
+  "彩の滝 エリア5 (温暖期・夜)": {
+    "field": "彩の滝",
+    "area": "5",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/sai.png",
+    "fileId": "sai"
+  },
+  "彩の滝 エリア5 (繁殖期・夜)": {
+    "field": "彩の滝",
+    "area": "5",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/sai.png",
+    "fileId": "sai"
+  },
+  "彩の滝 エリア5 (寒冷期・夜)": {
+    "field": "彩の滝",
+    "area": "5",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/sai.png",
+    "fileId": "sai"
+  },
+  "森丘 エリア10 (温暖期・昼)": {
+    "field": "森丘",
+    "area": "10",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア10 (繁殖期・昼)": {
+    "field": "森丘",
+    "area": "10",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア10 (寒冷期・昼)": {
+    "field": "森丘",
+    "area": "10",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア4 (温暖期・昼)": {
+    "field": "森丘",
+    "area": "4",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア4 (繁殖期・昼)": {
+    "field": "森丘",
+    "area": "4",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア4 (寒冷期・昼)": {
+    "field": "森丘",
+    "area": "4",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア8 (温暖期・昼)": {
+    "field": "森丘",
+    "area": "8",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア8 (繁殖期・昼)": {
+    "field": "森丘",
+    "area": "8",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア8 (寒冷期・昼)": {
+    "field": "森丘",
+    "area": "8",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "峡谷 エリア1 (温暖期・昼)": {
+    "field": "峡谷",
+    "area": "1",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/kyou.png",
+    "fileId": "kyou"
+  },
+  "峡谷 エリア1 (繁殖期・昼)": {
+    "field": "峡谷",
+    "area": "1",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/kyou.png",
+    "fileId": "kyou"
+  },
+  "峡谷 エリア1 (寒冷期・昼)": {
+    "field": "峡谷",
+    "area": "1",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/kyou.png",
+    "fileId": "kyou"
+  },
+  "峡谷 エリア6 (温暖期・昼)": {
+    "field": "峡谷",
+    "area": "6",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/kyou.png",
+    "fileId": "kyou"
+  },
+  "峡谷 エリア6 (繁殖期・昼)": {
+    "field": "峡谷",
+    "area": "6",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/kyou.png",
+    "fileId": "kyou"
+  },
+  "峡谷 エリア6 (寒冷期・昼)": {
+    "field": "峡谷",
+    "area": "6",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/kyou.png",
+    "fileId": "kyou"
+  },
+  "樹海 エリア8 (温暖期・夜)": {
+    "field": "樹海",
+    "area": "8",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "樹海 エリア8 (繁殖期・夜)": {
+    "field": "樹海",
+    "area": "8",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "樹海 エリア8 (寒冷期・夜)": {
+    "field": "樹海",
+    "area": "8",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/zyu.png",
+    "fileId": "zyu"
+  },
+  "塔 エリアhikyo (温暖期・昼)": {
+    "field": "塔",
+    "area": "hikyo",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/tou.png",
+    "fileId": "tou"
+  },
+  "塔 エリアhikyo (繁殖期・昼)": {
+    "field": "塔",
+    "area": "hikyo",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/tou.png",
+    "fileId": "tou"
+  },
+  "塔 エリアhikyo (寒冷期・昼)": {
+    "field": "塔",
+    "area": "hikyo",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/tou.png",
+    "fileId": "tou"
+  },
+  "峡谷 エリア2 (温暖期・昼)": {
+    "field": "峡谷",
+    "area": "2",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/kyou.png",
+    "fileId": "kyou"
+  },
+  "峡谷 エリア2 (繁殖期・昼)": {
+    "field": "峡谷",
+    "area": "2",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/kyou.png",
+    "fileId": "kyou"
+  },
+  "峡谷 エリア2 (寒冷期・昼)": {
+    "field": "峡谷",
+    "area": "2",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/kyou.png",
+    "fileId": "kyou"
+  },
+  "峡谷 エリア5 (温暖期・昼)": {
+    "field": "峡谷",
+    "area": "5",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/kyou.png",
+    "fileId": "kyou"
+  },
+  "峡谷 エリア5 (繁殖期・昼)": {
+    "field": "峡谷",
+    "area": "5",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/kyou.png",
+    "fileId": "kyou"
+  },
+  "峡谷 エリア5 (寒冷期・昼)": {
+    "field": "峡谷",
+    "area": "5",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/kyou.png",
+    "fileId": "kyou"
+  },
+  "峡谷 エリア3 (温暖期・昼)": {
+    "field": "峡谷",
+    "area": "3",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/kyou.png",
+    "fileId": "kyou"
+  },
+  "峡谷 エリア3 (繁殖期・昼)": {
+    "field": "峡谷",
+    "area": "3",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/kyou.png",
+    "fileId": "kyou"
+  },
+  "峡谷 エリア3 (寒冷期・昼)": {
+    "field": "峡谷",
+    "area": "3",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/kyou.png",
+    "fileId": "kyou"
+  },
+  "峡谷 エリア4 (温暖期・昼)": {
+    "field": "峡谷",
+    "area": "4",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/kyou.png",
+    "fileId": "kyou"
+  },
+  "峡谷 エリア4 (繁殖期・昼)": {
+    "field": "峡谷",
+    "area": "4",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/kyou.png",
+    "fileId": "kyou"
+  },
+  "峡谷 エリア4 (寒冷期・昼)": {
+    "field": "峡谷",
+    "area": "4",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/kyou.png",
+    "fileId": "kyou"
+  },
+  "森丘 エリアbc (温暖期・昼)": {
+    "field": "森丘",
+    "area": "bc",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリアbc (繁殖期・昼)": {
+    "field": "森丘",
+    "area": "bc",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリアbc (寒冷期・昼)": {
+    "field": "森丘",
+    "area": "bc",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア1 (温暖期・昼)": {
+    "field": "森丘",
+    "area": "1",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア1 (繁殖期・昼)": {
+    "field": "森丘",
+    "area": "1",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア1 (寒冷期・昼)": {
+    "field": "森丘",
+    "area": "1",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア2 (温暖期・昼)": {
+    "field": "森丘",
+    "area": "2",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア2 (繁殖期・昼)": {
+    "field": "森丘",
+    "area": "2",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア2 (寒冷期・昼)": {
+    "field": "森丘",
+    "area": "2",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア3 (温暖期・昼)": {
+    "field": "森丘",
+    "area": "3",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア3 (繁殖期・昼)": {
+    "field": "森丘",
+    "area": "3",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア3 (寒冷期・昼)": {
+    "field": "森丘",
+    "area": "3",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "雪山 エリアk (温暖期・昼)": {
+    "field": "雪山",
+    "area": "k",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリアk (繁殖期・昼)": {
+    "field": "雪山",
+    "area": "k",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリアk (寒冷期・昼)": {
+    "field": "雪山",
+    "area": "k",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "森丘 エリア11 (温暖期・昼)": {
+    "field": "森丘",
+    "area": "11",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア11 (繁殖期・昼)": {
+    "field": "森丘",
+    "area": "11",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア11 (寒冷期・昼)": {
+    "field": "森丘",
+    "area": "11",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア12 (温暖期・昼)": {
+    "field": "森丘",
+    "area": "12",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア12 (繁殖期・昼)": {
+    "field": "森丘",
+    "area": "12",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア12 (寒冷期・昼)": {
+    "field": "森丘",
+    "area": "12",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア6 (温暖期・昼)": {
+    "field": "森丘",
+    "area": "6",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア6 (繁殖期・昼)": {
+    "field": "森丘",
+    "area": "6",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア6 (寒冷期・昼)": {
+    "field": "森丘",
+    "area": "6",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "沼地 エリアk (温暖期・昼)": {
+    "field": "沼地",
+    "area": "k",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリアk (繁殖期・昼)": {
+    "field": "沼地",
+    "area": "k",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリアk (寒冷期・昼)": {
+    "field": "沼地",
+    "area": "k",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "決戦場 エリア1 (温暖期・昼)": {
+    "field": "決戦場",
+    "area": "1",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/kessen.png",
+    "fileId": "kessen"
+  },
+  "決戦場 エリア1 (繁殖期・昼)": {
+    "field": "決戦場",
+    "area": "1",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/kessen.png",
+    "fileId": "kessen"
+  },
+  "決戦場 エリア1 (寒冷期・昼)": {
+    "field": "決戦場",
+    "area": "1",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/kessen.png",
+    "fileId": "kessen"
+  },
+  "森丘 エリア6 (温暖期・夜)": {
+    "field": "森丘",
+    "area": "6",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア6 (繁殖期・夜)": {
+    "field": "森丘",
+    "area": "6",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア6 (寒冷期・夜)": {
+    "field": "森丘",
+    "area": "6",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア11 (温暖期・夜)": {
+    "field": "森丘",
+    "area": "11",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア11 (繁殖期・夜)": {
+    "field": "森丘",
+    "area": "11",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア11 (寒冷期・夜)": {
+    "field": "森丘",
+    "area": "11",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア5 (温暖期・昼)": {
+    "field": "森丘",
+    "area": "5",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア5 (繁殖期・昼)": {
+    "field": "森丘",
+    "area": "5",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア5 (寒冷期・昼)": {
+    "field": "森丘",
+    "area": "5",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "峡谷 エリアbc (温暖期・昼)": {
+    "field": "峡谷",
+    "area": "bc",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/kyou.png",
+    "fileId": "kyou"
+  },
+  "峡谷 エリアbc (繁殖期・昼)": {
+    "field": "峡谷",
+    "area": "bc",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/kyou.png",
+    "fileId": "kyou"
+  },
+  "峡谷 エリアbc (寒冷期・昼)": {
+    "field": "峡谷",
+    "area": "bc",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/kyou.png",
+    "fileId": "kyou"
+  },
+  "砂漠 エリアk (温暖期・昼)": {
+    "field": "砂漠",
+    "area": "k",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリアk (繁殖期・昼)": {
+    "field": "砂漠",
+    "area": "k",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリアk (寒冷期・昼)": {
+    "field": "砂漠",
+    "area": "k",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "森丘 エリア7 (温暖期・昼)": {
+    "field": "森丘",
+    "area": "7",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア7 (繁殖期・昼)": {
+    "field": "森丘",
+    "area": "7",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア7 (寒冷期・昼)": {
+    "field": "森丘",
+    "area": "7",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア9 (温暖期・昼)": {
+    "field": "森丘",
+    "area": "9",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア9 (繁殖期・昼)": {
+    "field": "森丘",
+    "area": "9",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア9 (寒冷期・昼)": {
+    "field": "森丘",
+    "area": "9",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "火山 エリアk (温暖期・昼)": {
+    "field": "火山",
+    "area": "k",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリアk (繁殖期・昼)": {
+    "field": "火山",
+    "area": "k",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリアk (寒冷期・昼)": {
+    "field": "火山",
+    "area": "k",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア2 (温暖期・夜)": {
+    "field": "火山",
+    "area": "2",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア2 (繁殖期・夜)": {
+    "field": "火山",
+    "area": "2",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア2 (寒冷期・夜)": {
+    "field": "火山",
+    "area": "2",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "森丘 エリア5 (温暖期・夜)": {
+    "field": "森丘",
+    "area": "5",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア5 (繁殖期・夜)": {
+    "field": "森丘",
+    "area": "5",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア5 (寒冷期・夜)": {
+    "field": "森丘",
+    "area": "5",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリアbc (温暖期・夜)": {
+    "field": "森丘",
+    "area": "bc",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリアbc (繁殖期・夜)": {
+    "field": "森丘",
+    "area": "bc",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリアbc (寒冷期・夜)": {
+    "field": "森丘",
+    "area": "bc",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "沼地 エリア1 (温暖期・夜)": {
+    "field": "沼地",
+    "area": "1",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア1 (繁殖期・夜)": {
+    "field": "沼地",
+    "area": "1",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "沼地 エリア1 (寒冷期・夜)": {
+    "field": "沼地",
+    "area": "1",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/numa.png",
+    "fileId": "numa"
+  },
+  "雪山 エリアk (温暖期・夜)": {
+    "field": "雪山",
+    "area": "k",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリアk (繁殖期・夜)": {
+    "field": "雪山",
+    "area": "k",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "雪山 エリアk (寒冷期・夜)": {
+    "field": "雪山",
+    "area": "k",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/yuki.png",
+    "fileId": "yuki"
+  },
+  "森丘 エリア9 (温暖期・夜)": {
+    "field": "森丘",
+    "area": "9",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア9 (繁殖期・夜)": {
+    "field": "森丘",
+    "area": "9",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア9 (寒冷期・夜)": {
+    "field": "森丘",
+    "area": "9",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "砂漠 エリアk (温暖期・夜)": {
+    "field": "砂漠",
+    "area": "k",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリアk (繁殖期・夜)": {
+    "field": "砂漠",
+    "area": "k",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "砂漠 エリアk (寒冷期・夜)": {
+    "field": "砂漠",
+    "area": "k",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/saba.png",
+    "fileId": "saba"
+  },
+  "火山 エリアk (温暖期・夜)": {
+    "field": "火山",
+    "area": "k",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリアk (繁殖期・夜)": {
+    "field": "火山",
+    "area": "k",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリアk (寒冷期・夜)": {
+    "field": "火山",
+    "area": "k",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア10 (温暖期・夜)": {
+    "field": "火山",
+    "area": "10",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア10 (繁殖期・夜)": {
+    "field": "火山",
+    "area": "10",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "火山 エリア10 (寒冷期・夜)": {
+    "field": "火山",
+    "area": "10",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/kaza.png",
+    "fileId": "kaza"
+  },
+  "森丘 エリア12 (温暖期・夜)": {
+    "field": "森丘",
+    "area": "12",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア12 (繁殖期・夜)": {
+    "field": "森丘",
+    "area": "12",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア12 (寒冷期・夜)": {
+    "field": "森丘",
+    "area": "12",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア1 (温暖期・夜)": {
+    "field": "森丘",
+    "area": "1",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア1 (繁殖期・夜)": {
+    "field": "森丘",
+    "area": "1",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "森丘 エリア1 (寒冷期・夜)": {
+    "field": "森丘",
+    "area": "1",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/mori.png",
+    "fileId": "mori"
+  },
+  "峡谷 エリア2 (温暖期・夜)": {
+    "field": "峡谷",
+    "area": "2",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/kyou.png",
+    "fileId": "kyou"
+  },
+  "峡谷 エリア2 (繁殖期・夜)": {
+    "field": "峡谷",
+    "area": "2",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/kyou.png",
+    "fileId": "kyou"
+  },
+  "峡谷 エリア2 (寒冷期・夜)": {
+    "field": "峡谷",
+    "area": "2",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/kyou.png",
+    "fileId": "kyou"
+  },
+  "峡谷 エリア3 (温暖期・夜)": {
+    "field": "峡谷",
+    "area": "3",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/kyou.png",
+    "fileId": "kyou"
+  },
+  "峡谷 エリア3 (繁殖期・夜)": {
+    "field": "峡谷",
+    "area": "3",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/kyou.png",
+    "fileId": "kyou"
+  },
+  "峡谷 エリア3 (寒冷期・夜)": {
+    "field": "峡谷",
+    "area": "3",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/kyou.png",
+    "fileId": "kyou"
+  },
+  "峡谷 エリア4 (温暖期・夜)": {
+    "field": "峡谷",
+    "area": "4",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/kyou.png",
+    "fileId": "kyou"
+  },
+  "峡谷 エリア4 (繁殖期・夜)": {
+    "field": "峡谷",
+    "area": "4",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/kyou.png",
+    "fileId": "kyou"
+  },
+  "峡谷 エリア4 (寒冷期・夜)": {
+    "field": "峡谷",
+    "area": "4",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/kyou.png",
+    "fileId": "kyou"
+  },
+  "花畑 エリア4 (温暖期・昼)": {
+    "field": "花畑",
+    "area": "4",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/hana.png",
+    "fileId": "hana"
+  },
+  "花畑 エリア4 (繁殖期・昼)": {
+    "field": "花畑",
+    "area": "4",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/hana.png",
+    "fileId": "hana"
+  },
+  "花畑 エリア4 (寒冷期・昼)": {
+    "field": "花畑",
+    "area": "4",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/hana.png",
+    "fileId": "hana"
+  },
+  "白湖 エリア6d (温暖期・昼)": {
+    "field": "白湖",
+    "area": "6d",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "白湖 エリア6d (繁殖期・昼)": {
+    "field": "白湖",
+    "area": "6d",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "白湖 エリア6d (寒冷期・昼)": {
+    "field": "白湖",
+    "area": "6d",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "白湖 エリア1 (温暖期・昼)": {
+    "field": "白湖",
+    "area": "1",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "白湖 エリア1 (繁殖期・昼)": {
+    "field": "白湖",
+    "area": "1",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "白湖 エリア1 (寒冷期・昼)": {
+    "field": "白湖",
+    "area": "1",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "白湖 エリア2 (温暖期・昼)": {
+    "field": "白湖",
+    "area": "2",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "白湖 エリア2 (繁殖期・昼)": {
+    "field": "白湖",
+    "area": "2",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "白湖 エリア2 (寒冷期・昼)": {
+    "field": "白湖",
+    "area": "2",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "白湖 エリア3 (温暖期・昼)": {
+    "field": "白湖",
+    "area": "3",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "白湖 エリア3 (繁殖期・昼)": {
+    "field": "白湖",
+    "area": "3",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "白湖 エリア3 (寒冷期・昼)": {
+    "field": "白湖",
+    "area": "3",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "白湖 エリア4 (温暖期・昼)": {
+    "field": "白湖",
+    "area": "4",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "白湖 エリア4 (繁殖期・昼)": {
+    "field": "白湖",
+    "area": "4",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "白湖 エリア4 (寒冷期・昼)": {
+    "field": "白湖",
+    "area": "4",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "白湖 エリア5 (温暖期・昼)": {
+    "field": "白湖",
+    "area": "5",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "白湖 エリア5 (繁殖期・昼)": {
+    "field": "白湖",
+    "area": "5",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "白湖 エリア5 (寒冷期・昼)": {
+    "field": "白湖",
+    "area": "5",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "花畑 エリア1 (温暖期・昼)": {
+    "field": "花畑",
+    "area": "1",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/hana.png",
+    "fileId": "hana"
+  },
+  "花畑 エリア1 (繁殖期・昼)": {
+    "field": "花畑",
+    "area": "1",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/hana.png",
+    "fileId": "hana"
+  },
+  "花畑 エリア1 (寒冷期・昼)": {
+    "field": "花畑",
+    "area": "1",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/hana.png",
+    "fileId": "hana"
+  },
+  "花畑 エリア5 (温暖期・昼)": {
+    "field": "花畑",
+    "area": "5",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/hana.png",
+    "fileId": "hana"
+  },
+  "花畑 エリア5 (繁殖期・昼)": {
+    "field": "花畑",
+    "area": "5",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/hana.png",
+    "fileId": "hana"
+  },
+  "花畑 エリア5 (寒冷期・昼)": {
+    "field": "花畑",
+    "area": "5",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/hana.png",
+    "fileId": "hana"
+  },
+  "白湖 エリア6n (温暖期・夜)": {
+    "field": "白湖",
+    "area": "6n",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "白湖 エリア6n (繁殖期・夜)": {
+    "field": "白湖",
+    "area": "6n",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "白湖 エリア6n (寒冷期・夜)": {
+    "field": "白湖",
+    "area": "6n",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "花畑 エリア3 (温暖期・昼)": {
+    "field": "花畑",
+    "area": "3",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/hana.png",
+    "fileId": "hana"
+  },
+  "花畑 エリア3 (繁殖期・昼)": {
+    "field": "花畑",
+    "area": "3",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/hana.png",
+    "fileId": "hana"
+  },
+  "花畑 エリア3 (寒冷期・昼)": {
+    "field": "花畑",
+    "area": "3",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/hana.png",
+    "fileId": "hana"
+  },
+  "花畑 エリア2 (温暖期・昼)": {
+    "field": "花畑",
+    "area": "2",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/hana.png",
+    "fileId": "hana"
+  },
+  "花畑 エリア2 (繁殖期・昼)": {
+    "field": "花畑",
+    "area": "2",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/hana.png",
+    "fileId": "hana"
+  },
+  "花畑 エリア2 (寒冷期・昼)": {
+    "field": "花畑",
+    "area": "2",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/hana.png",
+    "fileId": "hana"
+  },
+  "花畑 エリア1 (温暖期・夜)": {
+    "field": "花畑",
+    "area": "1",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/hana.png",
+    "fileId": "hana"
+  },
+  "花畑 エリア1 (繁殖期・夜)": {
+    "field": "花畑",
+    "area": "1",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/hana.png",
+    "fileId": "hana"
+  },
+  "花畑 エリア1 (寒冷期・夜)": {
+    "field": "花畑",
+    "area": "1",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/hana.png",
+    "fileId": "hana"
+  },
+  "花畑 エリア2 (温暖期・夜)": {
+    "field": "花畑",
+    "area": "2",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/hana.png",
+    "fileId": "hana"
+  },
+  "花畑 エリア2 (繁殖期・夜)": {
+    "field": "花畑",
+    "area": "2",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/hana.png",
+    "fileId": "hana"
+  },
+  "花畑 エリア2 (寒冷期・夜)": {
+    "field": "花畑",
+    "area": "2",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/hana.png",
+    "fileId": "hana"
+  },
+  "白湖 エリア1 (温暖期・夜)": {
+    "field": "白湖",
+    "area": "1",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "白湖 エリア1 (繁殖期・夜)": {
+    "field": "白湖",
+    "area": "1",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "白湖 エリア1 (寒冷期・夜)": {
+    "field": "白湖",
+    "area": "1",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "白湖 エリア2 (温暖期・夜)": {
+    "field": "白湖",
+    "area": "2",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "白湖 エリア2 (繁殖期・夜)": {
+    "field": "白湖",
+    "area": "2",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "白湖 エリア2 (寒冷期・夜)": {
+    "field": "白湖",
+    "area": "2",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "白湖 エリア4 (温暖期・夜)": {
+    "field": "白湖",
+    "area": "4",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "白湖 エリア4 (繁殖期・夜)": {
+    "field": "白湖",
+    "area": "4",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "白湖 エリア4 (寒冷期・夜)": {
+    "field": "白湖",
+    "area": "4",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "白湖 エリア5 (温暖期・夜)": {
+    "field": "白湖",
+    "area": "5",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "白湖 エリア5 (繁殖期・夜)": {
+    "field": "白湖",
+    "area": "5",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "白湖 エリア5 (寒冷期・夜)": {
+    "field": "白湖",
+    "area": "5",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "花畑 エリア3 (温暖期・夜)": {
+    "field": "花畑",
+    "area": "3",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/hana.png",
+    "fileId": "hana"
+  },
+  "花畑 エリア3 (繁殖期・夜)": {
+    "field": "花畑",
+    "area": "3",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/hana.png",
+    "fileId": "hana"
+  },
+  "花畑 エリア3 (寒冷期・夜)": {
+    "field": "花畑",
+    "area": "3",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/hana.png",
+    "fileId": "hana"
+  },
+  "花畑 エリア4 (温暖期・夜)": {
+    "field": "花畑",
+    "area": "4",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/hana.png",
+    "fileId": "hana"
+  },
+  "花畑 エリア4 (繁殖期・夜)": {
+    "field": "花畑",
+    "area": "4",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/hana.png",
+    "fileId": "hana"
+  },
+  "花畑 エリア4 (寒冷期・夜)": {
+    "field": "花畑",
+    "area": "4",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/hana.png",
+    "fileId": "hana"
+  },
+  "白湖 エリア3 (温暖期・夜)": {
+    "field": "白湖",
+    "area": "3",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "白湖 エリア3 (繁殖期・夜)": {
+    "field": "白湖",
+    "area": "3",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "白湖 エリア3 (寒冷期・夜)": {
+    "field": "白湖",
+    "area": "3",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/bya.png",
+    "fileId": "bya"
+  },
+  "極海 エリア6 (温暖期・昼)": {
+    "field": "極海",
+    "area": "6",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/kyoku.png",
+    "fileId": "kyoku"
+  },
+  "極海 エリア6 (繁殖期・昼)": {
+    "field": "極海",
+    "area": "6",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/kyoku.png",
+    "fileId": "kyoku"
+  },
+  "極海 エリア6 (寒冷期・昼)": {
+    "field": "極海",
+    "area": "6",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/kyoku.png",
+    "fileId": "kyoku"
+  },
+  "極海 エリア1 (温暖期・昼)": {
+    "field": "極海",
+    "area": "1",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/kyoku.png",
+    "fileId": "kyoku"
+  },
+  "極海 エリア1 (繁殖期・昼)": {
+    "field": "極海",
+    "area": "1",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/kyoku.png",
+    "fileId": "kyoku"
+  },
+  "極海 エリア1 (寒冷期・昼)": {
+    "field": "極海",
+    "area": "1",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/kyoku.png",
+    "fileId": "kyoku"
+  },
+  "極海 エリア5 (温暖期・昼)": {
+    "field": "極海",
+    "area": "5",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/kyoku.png",
+    "fileId": "kyoku"
+  },
+  "極海 エリア5 (繁殖期・昼)": {
+    "field": "極海",
+    "area": "5",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/kyoku.png",
+    "fileId": "kyoku"
+  },
+  "極海 エリア5 (寒冷期・昼)": {
+    "field": "極海",
+    "area": "5",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/kyoku.png",
+    "fileId": "kyoku"
+  },
+  "極海 エリアbc (温暖期・昼)": {
+    "field": "極海",
+    "area": "bc",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/kyoku.png",
+    "fileId": "kyoku"
+  },
+  "極海 エリアbc (繁殖期・昼)": {
+    "field": "極海",
+    "area": "bc",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/kyoku.png",
+    "fileId": "kyoku"
+  },
+  "極海 エリアbc (寒冷期・昼)": {
+    "field": "極海",
+    "area": "bc",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/kyoku.png",
+    "fileId": "kyoku"
+  },
+  "極海 エリア2 (温暖期・昼)": {
+    "field": "極海",
+    "area": "2",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/kyoku.png",
+    "fileId": "kyoku"
+  },
+  "極海 エリア2 (繁殖期・昼)": {
+    "field": "極海",
+    "area": "2",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/kyoku.png",
+    "fileId": "kyoku"
+  },
+  "極海 エリア2 (寒冷期・昼)": {
+    "field": "極海",
+    "area": "2",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/kyoku.png",
+    "fileId": "kyoku"
+  },
+  "極海 エリア3 (温暖期・昼)": {
+    "field": "極海",
+    "area": "3",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/kyoku.png",
+    "fileId": "kyoku"
+  },
+  "極海 エリア3 (繁殖期・昼)": {
+    "field": "極海",
+    "area": "3",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/kyoku.png",
+    "fileId": "kyoku"
+  },
+  "極海 エリア3 (寒冷期・昼)": {
+    "field": "極海",
+    "area": "3",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/kyoku.png",
+    "fileId": "kyoku"
+  },
+  "極海 エリア4 (温暖期・昼)": {
+    "field": "極海",
+    "area": "4",
+    "season": "温暖期",
+    "time": "昼",
+    "image": "/maps/kyoku.png",
+    "fileId": "kyoku"
+  },
+  "極海 エリア4 (繁殖期・昼)": {
+    "field": "極海",
+    "area": "4",
+    "season": "繁殖期",
+    "time": "昼",
+    "image": "/maps/kyoku.png",
+    "fileId": "kyoku"
+  },
+  "極海 エリア4 (寒冷期・昼)": {
+    "field": "極海",
+    "area": "4",
+    "season": "寒冷期",
+    "time": "昼",
+    "image": "/maps/kyoku.png",
+    "fileId": "kyoku"
+  },
+  "密林 エリア3n (温暖期・夜)": {
+    "field": "密林",
+    "area": "3n",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア3n (繁殖期・夜)": {
+    "field": "密林",
+    "area": "3n",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "密林 エリア3n (寒冷期・夜)": {
+    "field": "密林",
+    "area": "3n",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/mitu.png",
+    "fileId": "mitu"
+  },
+  "極海 エリア5 (温暖期・夜)": {
+    "field": "極海",
+    "area": "5",
+    "season": "温暖期",
+    "time": "夜",
+    "image": "/maps/kyoku.png",
+    "fileId": "kyoku"
+  },
+  "極海 エリア5 (繁殖期・夜)": {
+    "field": "極海",
+    "area": "5",
+    "season": "繁殖期",
+    "time": "夜",
+    "image": "/maps/kyoku.png",
+    "fileId": "kyoku"
+  },
+  "極海 エリア5 (寒冷期・夜)": {
+    "field": "極海",
+    "area": "5",
+    "season": "寒冷期",
+    "time": "夜",
+    "image": "/maps/kyoku.png",
+    "fileId": "kyoku"
+  }
+}
