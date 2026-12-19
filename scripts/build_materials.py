@@ -287,17 +287,17 @@ SAISYU_NAMES = [
     "白湖", "彩の滝", "竹林奥部"
 ]
 SHOP_NAMES = [
-    "総合(基本)", "総合(書籍)", "総合(弾ビン)", "総合(道具)", "総合(大闘技会)",
-    "総合(雑貨)", "総合(ギルド貢献P交換)", "食材屋", "調合屋", "射的", "猟団ショップ",
-    "マイトレ雑貨屋", "マイトレ飲み屋", "キャラバン", "CP調合", "ネカフェ", "祭P交換", "その他"
+    "総合（基本）", "総合（書籍）", "総合（弾ビン）", "総合（道具）", "総合（大闘技会）",
+    "総合（雑貨）", "総合（ギルド貢献P交換）", "食材屋", "調合屋", "射的", "猟団ショップ",
+    "マイトレ雑貨屋", "ネットカフェショップ", "狩人祭", "気球内", "特殊アイテム屋", "猟団受付", "大討伐気球内", "天廊内", "歌姫(交換）", "歌姫(限定交換）", "総合(きんぴか)", "狩煉道内", "狩煉道(交換)", "ハリセンネコ", "猟団迎撃戦", "メゼフェス"
 ]
 CYOUGOU_TYPES = {
-    "0": "", "1": "", "2": "マカ漬けの壺: ", "3": "ニャカ漬けの壺: ",
-    "4": "マイガーデン: ", "5": "", "6": "マイトレ冒険屋: "
+    "0": "", "1": "", "2": "マカ漬けの壺・", "3": "ニャカ漬けの壷：",
+    "4": "マイガーデン：", "5": "", "6": "マイトレ冒険屋："
 }
 CYOUGOU_NAMES = {
-    "0": "調合: ", "1": "マイトレ調合: LV", "2": "CP調合: ", "3": "特別調合: ",
-    "4": "秘伝珠交換: ", "5": "魂綬勲交換: ", "6": "秘伝カフ素材交換: "
+    "0": "調合：", "1": "マイトレ調合：LV", "2": "CP調合：", "3": "貢献P調合：",
+    "4": "特別調合：", "5": "秘伝珠交換：", "6": "魂綬勲交換：", "7": "秘伝カフ素材交換："
 }
 JIJI_MEI = {
     "0": "密林/樹海爺: ", "1": "森丘爺: ", "2": "沼地爺: ", "3": "砂漠爺: ",
@@ -397,7 +397,10 @@ def parse_shops(raw_str):
                 detail += f" {price_str}で販売"
             res.append(detail)
         elif len(entry) >= 2 and all(c in "0123456789ABCDEFabcdef" for c in entry[:2]):
-            idx = int(entry[:2], 16)
+            try:
+                idx = int(entry[:2], 16)
+            except ValueError:
+                idx = -1
             s_name = SHOP_NAMES[idx] if 0 <= idx < len(SHOP_NAMES) else entry[:2]
             rest = entry[2:].strip()
             if rest:
@@ -542,7 +545,18 @@ def parse_cyougou(raw_str):
         prefix = CYOUGOU_TYPES.get(t, "")
         txt = ""
         if t == "0" and len(item) >= 2:
-            txt = CYOUGOU_NAMES.get(item[1], "") + item[2:]
+            # item[1] is c_type index
+            c_type = item[1]
+            body = item[2:]
+            # If body has plus, format with spaces around plus/equals as per typical notes or keep clean
+            # Wait, let's see how SozaiForm.js formats it or how we want it:
+            # "調合：太陽草 ＋ アオキノコ ＝1個 (95%)"
+            # In raw data like "00|0007+|0063=1K90%", item[1] is "0", item[2:] is "|0007+|0063=1K90%"
+            # Wait, item[0] is '0', item[1] is '0'. So item[2:] is "|0007+|0063=1K90%"
+            name_prefix = CYOUGOU_NAMES.get(c_type, "")
+            # Let's replace + with " ＋ " and = with " ＝ " if needed, or let replace_item_refs handle items.
+            body_formatted = body.replace("+", " ＋ ").replace("=", " ＝ ")
+            txt = name_prefix + body_formatted
         elif t == "1" and len(item) >= 3:
             body = item[2:-1]
             if body.startswith("|") and len(body) >= 5:
@@ -562,7 +576,11 @@ def parse_cyougou(raw_str):
             txt = f"冒険屋(Lv{item[1:3]})" + BOUKEN_DAN.get(item[3], "") + item[4:]
         else:
             txt = item[1:]
-        res.append(clean(replace_item_refs(prefix + txt)))
+        
+        formatted = replace_item_refs(prefix + txt)
+        formatted = re.sub(r'K(\d+)\%', r'個 (\1%)', formatted)
+        formatted = re.sub(r'K', '個', formatted)
+        res.append(clean(formatted))
     return [x for x in res if x]
 
 materials_list = []
