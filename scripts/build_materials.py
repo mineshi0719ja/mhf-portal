@@ -155,14 +155,23 @@ try:
         td1 = m.group(1)
         eff = clean(m.group(2))
         is_hiroiki = "※" in td1 or "広域" in eff
-        for am in re.finditer(r'sozai\.htm\?([0-9A-Fa-f]{4})[^>]*>(.*?)</a>', td1, re.DOTALL):
-            hex_id = am.group(1).upper()
-            le_id = hex_id[2:4] + hex_id[0:2]
-            item_name = clean(am.group(2))
-            if item_name == "回復薬セット":
+        # あわせて名前ベースのマップも作成
+        for am in re.finditer(r'(?:sozai\.htm\?([0-9A-Fa-f]{4})[^>]*>)?(.*?)(?:</a>|<br>|$)', td1, re.DOTALL):
+            hex_id = am.group(1)
+            raw_name = clean(am.group(2))
+            if not raw_name or raw_name == "※":
                 continue
+            norm_n = re.sub(r'[\(（].*?[\)）』]', '', raw_name).strip()
             final_eff = f"※広域対応 {eff}" if is_hiroiki and not eff.startswith("※") else eff
-            kouka[le_id] = final_eff
+            if hex_id:
+                le_id = (hex_id[2:4] + hex_id[0:2]).upper()
+                kouka[le_id] = final_eff
+            for item_hex, arr in mst_item.items():
+                if len(arr) >= 1:
+                    item_real_name = clean(arr[0])
+                    if item_real_name == norm_n or item_real_name == raw_name:
+                        le_item = (item_hex[2:4] + item_hex[0:2]).upper() if len(item_hex) == 4 else item_hex
+                        kouka[le_item] = final_eff
     kouka["0B00"] = "※広域対応 解毒"
 except Exception as e:
     print("item_kouka.htm 取得エラー:", e)
@@ -651,7 +660,6 @@ for hex_id, arr in mst_item.items():
     if le_id == "0B00" and not item_kouka:
         item_kouka = "※広域対応 解毒"
 
-    le_id = (hex_id[2:4] + hex_id[0:2]).upper() if len(hex_id) == 4 else hex_id
     materials_list.append({
         "id": le_id,
         "name": name,
@@ -674,6 +682,8 @@ for hex_id, arr in mst_item.items():
         "quests": quests,
         "shops": shops,
         "others": others,
+        "kouka": item_kouka,
+        "bomb": item_bomb,
         "weapons": weapons,
         "armors": armors,
     }
