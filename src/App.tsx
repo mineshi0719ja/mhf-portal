@@ -226,8 +226,6 @@ export default function App() {
                     <span className="font-medium truncate">{item.name}</span>
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0 text-[11px]">
-                    {item.useCount > 0 && (
-                  <div className="flex items-center gap-1.5 shrink-0 text-[11px]">
                     {item.kouka && (
                       <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono">
                         効果
@@ -237,8 +235,6 @@ export default function App() {
                       <span className="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300 font-mono">
                         威力
                       </span>
-                    )}
-                    </div>
                     )}
                     {item.useCount > 0 && (
                       <span className="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 font-mono">
