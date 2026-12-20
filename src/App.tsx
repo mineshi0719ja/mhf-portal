@@ -820,6 +820,17 @@ export default function App() {
           </div>
         </div>
       )}
+
+      {/* 出典・非公式表記フッター */}
+      <footer className="border-t border-slate-800 bg-slate-900/90 px-4 py-2 text-xs text-slate-400 shrink-0 flex flex-col sm:flex-row items-center justify-between gap-1.5 leading-relaxed">
+        <div className="space-y-0.5 text-center sm:text-left">
+          <div>※本サイトは個人制作の非公式ファンツールです。Rainサーバーおよび各データ提供元とは一切関係ありません。</div>
+          <div>データ参照元：MHF猟団FreeDomの小部屋 / Rain Frontier Community Sheet</div>
+        </div>
+        <div className="text-slate-500 text-[11px] text-center sm:text-right shrink-0">
+          ※Rainサーバーの24h Market価格・入手条件はデータ取得時点のものです。最新情報はRainサーバー公式Discordをご確認ください。
+        </div>
+      </footer>
     </div>
   );
 }
