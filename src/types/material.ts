@@ -44,7 +44,15 @@ export interface MaterialDetail {
   others: string[];
   weapons: WeaponUseEntry[];
   armors: ArmorUseEntry[];
+  rainInfo?: {
+    price?: string;
+    status?: string;
+    sources?: string[];
+    bounty?: string;
+    usedFor?: string;
+  };
 }
+
 
 export interface MaterialItem {
   id: string;

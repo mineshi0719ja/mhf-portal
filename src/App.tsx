@@ -642,6 +642,46 @@ export default function App() {
                       </div>
                     </div>
                   )}
+                  {/* Rainサーバー入手方法・24h Market価格 */}
+                  {currentDetail.rainInfo && (
+                    <div className="mt-3 p-3 rounded-lg bg-sky-950/40 border border-sky-800/60 space-y-2">
+                      <div className="text-xs font-bold text-sky-300 flex items-center justify-between">
+                        <span className="flex items-center gap-1.5">
+                          <Sparkles className="w-3.5 h-3.5 text-sky-400" />
+                          Rainサーバー入手方法・24h Market価格
+                        </span>
+                        {currentDetail.rainInfo.status && (
+                          <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-sky-900/80 text-sky-200 border border-sky-700">
+                            {currentDetail.rainInfo.status}
+                          </span>
+                        )}
+                      </div>
+                      <div className="space-y-1 text-xs">
+                        {currentDetail.rainInfo.price && (
+                          <div className="flex items-center justify-between text-slate-200">
+                            <span className="text-slate-400">価格 / Bounty:</span>
+                            <span className="font-mono font-bold text-amber-300">{currentDetail.rainInfo.price}</span>
+                          </div>
+                        )}
+                        {currentDetail.rainInfo.sources && currentDetail.rainInfo.sources.length > 0 && (
+                          <div className="text-slate-200">
+                            <span className="text-slate-400 block mb-0.5">入手先 (More Info):</span>
+                            {currentDetail.rainInfo.sources.map((src, i) => (
+                              <div key={`rain-src-${i}`} className="text-sky-300 pl-2">
+                                ・{src}
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                        {currentDetail.rainInfo.usedFor && (
+                          <div className="text-slate-300 text-[11px] border-t border-sky-900/60 pt-1 mt-1">
+                            <span className="text-slate-400">用途 / 備考:</span> {currentDetail.rainInfo.usedFor}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )}
+
                 </div>
               )}
 
