@@ -1,6 +1,6 @@
 import json
-import csv
 import os
+import re
 
 def parse_more_info(raw_info):
     if not raw_info:
@@ -9,7 +9,12 @@ def parse_more_info(raw_info):
     translated = []
     for line in lines:
         t = line
-        if t.startswith('Road Shop'):
+        m = re.match(r'^Road\s+Shop\s*\(Fl(\d+)[・\s]+Fat(\d+)\)$', t, re.IGNORECASE)
+        if m:
+            fl = m.group(1)
+            fat = m.group(2)
+            t = f'狩煉道ショップ（{fl}F到達・祖龍{fat}体討伐） ({line})'
+        elif t.startswith('Road Shop'):
             t = t.replace('Road Shop', '狩煉道ショップ')
         elif t.startswith('FP Exchange'):
             t = t.replace('FP Exchange', 'FP交換')
@@ -24,9 +29,36 @@ def parse_more_info(raw_info):
         translated.append(t)
     return translated
 
+def load_gviz_json(file_path):
+    with open(file_path, encoding='utf-8') as f:
+        txt = f.read()
+    txt = re.sub(r'^/\*O_o\*/\s*', '', txt)
+    txt = re.sub(r'^google\.visualization\.Query\.setResponse\s*\(', '', txt)
+    if txt.endswith(');'):
+        txt = txt[:-2]
+    elif txt.endswith(')'):
+        txt = txt[:-1]
+    return json.loads(txt)
+
+def cell_val(cell):
+    if not cell:
+        return ''
+    f = cell.get('f')
+    v = cell.get('v')
+    if f is not None and str(f).strip():
+        return str(f).strip()
+    if v is not None:
+        return str(v).strip()
+    return ''
+
 def normalize_id(raw_id):
     if not raw_id:
         return ''
+    if '.' in raw_id:
+        try:
+            raw_id = str(int(float(raw_id)))
+        except ValueError:
+            pass
     cleaned = ''.join(c for c in raw_id if c.isalnum()).strip().upper()
     if not cleaned:
         return ''
@@ -34,78 +66,70 @@ def normalize_id(raw_id):
 
 def main():
     rain_dir = 'scripts/rain_data'
-    market_csv = os.path.join(rain_dir, '24hmarket.csv')
-    item_csv = os.path.join(rain_dir, 'itemlist.csv')
+    market_json_path = os.path.join(rain_dir, '24hmarket.json')
+    item_json_path = os.path.join(rain_dir, 'itemlist.json')
 
     market_data = {}
-    with open(market_csv, encoding='utf-8-sig') as f:
-        reader = csv.reader(f)
-        for row in reader:
-            if not row or not row[0]:
-                continue
-            id_field = row[0].strip()
-            if id_field.startswith('ID'):
-                ids = id_field.replace('ID', '').strip().split()
-                olds = row[2].replace('OLD PRICE', '').strip().split(' BC ') if len(row) > 2 else []
-                news = row[3].replace('NEW PRICE', '').strip().split() if len(row) > 3 else []
-                statuses = row[4].replace('STATUS', '').strip().split() if len(row) > 4 else []
-                for idx, rawId in enumerate(ids):
-                    itemId = normalize_id(rawId)
-                    if not itemId:
-                        continue
-                    old_p = olds[idx].strip() if idx < len(olds) else '-'
-                    new_p = news[idx].strip() if idx < len(news) else '-'
-                    status = statuses[idx].strip() if idx < len(statuses) else 'Unchanged'
-                    market_data[itemId] = {
-                        'oldPrice': old_p,
-                        'newPrice': new_p,
-                        'status': status
-                    }
-            else:
-                itemId = normalize_id(id_field)
-                if not itemId:
-                    continue
-                itemName = row[1].strip() if len(row) > 1 else ''
-                old_p = row[2].strip() if len(row) > 2 else '-'
-                new_p = row[3].strip() if len(row) > 3 else '-'
-                status = row[4].strip() if len(row) > 4 else 'Unchanged'
-                market_data[itemId] = {
-                    'itemName': itemName,
-                    'oldPrice': old_p,
-                    'newPrice': new_p,
-                    'status': status
-                }
+    market_gviz = load_gviz_json(market_json_path)
+    for row in market_gviz.get('table', {}).get('rows', []):
+        c = row.get('c', [])
+        if not c or not c[0]:
+            continue
+        itemId = normalize_id(cell_val(c[0]))
+        if not itemId:
+            continue
+        itemName = cell_val(c[1]) if len(c) > 1 else ''
+        old_p = cell_val(c[2]) if len(c) > 2 else '-'
+        new_p = cell_val(c[3]) if len(c) > 3 else '-'
+        status = cell_val(c[4]) if len(c) > 4 else 'Unchanged'
+        market_data[itemId] = {
+            'itemName': itemName,
+            'oldPrice': old_p if old_p else '-',
+            'newPrice': new_p if new_p else '-',
+            'status': status if status else 'Unchanged'
+        }
 
     item_rain_data = {}
-    with open(item_csv, encoding='utf-8-sig') as f:
-        reader = csv.reader(f)
-        header = next(reader, None)
-        for row in reader:
-            if not row or not row[0]:
-                continue
-            raw_id = row[0].strip()
-            if 'ID' in raw_id or 'Item Name' in raw_id:
-                continue
-            itemId = normalize_id(raw_id)
-            if not itemId:
-                continue
-            name_en = row[1].strip() if len(row) > 1 else ''
-            name_jp = row[2].strip() if len(row) > 2 else ''
-            price_bounty = row[4].strip() if len(row) > 4 else ''
-            used_for = row[5].strip() if len(row) > 5 else ''
-            more_info_raw = row[7].strip() if len(row) > 7 else ''
-            
-            if price_bounty == '-' or not price_bounty:
-                price_bounty = ''
-
-            item_rain_data[itemId] = {
-                'nameEn': name_en,
-                'nameJp': name_jp,
-                'priceBounty': price_bounty,
-                'usedFor': used_for,
-                'moreInfoRaw': more_info_raw,
-                'moreInfo': parse_more_info(more_info_raw)
+    item_gviz = load_gviz_json(item_json_path)
+    
+    cols = item_gviz.get('table', {}).get('cols', [])
+    if cols and len(cols) > 0:
+        col0_lbl = cols[0].get('label', '')
+        ids = re.findall(r'\b[0-9A-Fa-f]{4}\b', col0_lbl)
+        if ids and '6400' in ids:
+            item_rain_data['6400'] = {
+                'nameEn': '',
+                'nameJp': 'カラ骨【小】',
+                'priceBounty': '',
+                'usedFor': '',
+                'moreInfoRaw': 'Road Shop(Fl9・Fat1)',
+                'moreInfo': parse_more_info('Road Shop(Fl9・Fat1)')
             }
+
+    for row in item_gviz.get('table', {}).get('rows', []):
+        c = row.get('c', [])
+        if not c or not c[0]:
+            continue
+        itemId = normalize_id(cell_val(c[0]))
+        if not itemId:
+            continue
+        name_en = cell_val(c[1]) if len(c) > 1 else ''
+        name_jp = cell_val(c[2]) if len(c) > 2 else ''
+        price_bounty = cell_val(c[4]) if len(c) > 4 else ''
+        used_for = cell_val(c[5]) if len(c) > 5 else ''
+        more_info_raw = cell_val(c[7]) if len(c) > 7 else ''
+
+        if price_bounty == '-' or not price_bounty:
+            price_bounty = ''
+
+        item_rain_data[itemId] = {
+            'nameEn': name_en,
+            'nameJp': name_jp,
+            'priceBounty': price_bounty,
+            'usedFor': used_for,
+            'moreInfoRaw': more_info_raw,
+            'moreInfo': parse_more_info(more_info_raw)
+        }
 
     details_path = 'src/data/materialDetails.json'
     with open(details_path, encoding='utf-8') as f:
@@ -171,7 +195,8 @@ def main():
             elif old_p and old_p != '-':
                 price_display = old_p
 
-        if m_info or i_info or price_display or sources_list or status_display:
+        has_i_info_valid = i_info and (i_info.get('priceBounty') or i_info.get('usedFor') or i_info.get('moreInfo'))
+        if m_info or has_i_info_valid or price_display or sources_list or status_display:
             rain_info_obj = {
                 'price': price_display,
                 'status': status_display,
@@ -195,13 +220,18 @@ def main():
                 details_map[itemId]['rainInfo'] = rain_info_obj
                 merged_count += 1
 
-    with open(details_path, 'w', encoding='utf-8') as f:
-        json.dump(details_map, f, ensure_ascii=False, separators=(',', ':'))
+    temp_path = details_path + '.tmp'
+    with open(temp_path, 'w', encoding='utf-8') as f:
+        json.dump(details_map, f, ensure_ascii=False)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(temp_path, details_path)
 
     print(f'Successfully merged Rain server data into {merged_count} items in materialDetails.json!')
-    print('Verifying 0106:', json.dumps(details_map.get('0106', {}).get('rainInfo'), ensure_ascii=False))
+    print('Verifying 6400:', json.dumps(details_map.get('6400', {}).get('rainInfo'), ensure_ascii=False))
+    print('Verifying ED00:', json.dumps(details_map.get('ED00', {}).get('rainInfo'), ensure_ascii=False))
     print('Verifying 4200:', json.dumps(details_map.get('4200', {}).get('rainInfo'), ensure_ascii=False))
-    print('Verifying 3034:', json.dumps(details_map.get('3034', {}).get('rainInfo'), ensure_ascii=False))
+    print('Verifying 0106:', json.dumps(details_map.get('0106', {}).get('rainInfo'), ensure_ascii=False))
 
 if __name__ == '__main__':
     main()
