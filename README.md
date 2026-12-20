@@ -1,32 +1,38 @@
-# React + TypeScript + Vite
+# MHF-ZZ 素材・アイテム検索ポータル
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+モンスターハンターフロンティア（MHF-ZZ）の膨大な素材データを快適に検索・確認するための個人制作の非公式Webアプリケーションです。
 
-Currently, two official plugins are available:
+🌐 **ポータル公開URL**: [https://mineshi0719ja.github.io/mhf-portal/](https://mineshi0719ja.github.io/mhf-portal/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 🌟 主な機能
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **全15,713件の素材・アイテム横断検索**: 素材名、詳細な説明文、アイテムIDによる高速なインクリメンタル検索。入手先あり・装備用途ありのフィルタリング機能も搭載。
+- **入手方法の確率順ソート**: クエスト報酬や採取・モンスター剥ぎ取りなどの入手確率を高い順に一発ソート（MHF-ZZ 準拠のランク表記対応）。
+- **個別エリアマップのホバー＆ピン留め表示**: 採取・採掘・虫網・釣りの位置を示す丸数字入り個別エリアマップを、マウスホバーまたはクリックによるピン留め（固定）で詳細に確認可能。
+- **使用効果・アイテム威力の独立表示**: 回復薬や鬼人薬などの使用効果（広域対応表記含む）やボム等のアイテム威力をわかりやすく個別表示。
+- **Rainサーバーデータ統合**: Rainサーバーにおける入手方法・24h Market価格・Bounty情報を網羅。
+- **関連ツールへのクイックリンク**: ヘッダーからMHFの各種便利ツールへスムーズにアクセス可能。
 
-## Expanding the Oxlint configuration
+---
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## 🔗 関連ツール一覧
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+| ツール名 | 概要 | リンク |
+| :--- | :--- | :--- |
+| **MHF ポータルサイト** | 本アプリ（素材・アイテムデータベース） | [アクセス](https://mineshi0719ja.github.io/mhf-portal/) |
+| **ダメージシミュレーター** | MHFの武器・防具・スキル構成のダメージ計算 | [アクセス](https://mineshi0719ja.github.io/mhf-damage-sim/) |
+| **シジルビューア** | シジルの性能や組み合わせ確認ツール | [アクセス](https://mineshi0719ja.github.io/sigil-viewer/) |
+| **マルチタイマー** | クエストや狩猟用マルチタイマー | [GitHubリポジトリ](https://github.com/mineshi0719ja/mhf-multi-timer) |
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+---
+
+## ⚠️ 注意事項・データ参照元
+
+- **非公式ファンツール**: 本サイトは個人制作の非公式ファンツールです。Rainサーバーおよび各データ提供元とは一切関係ありません。
+- **データ参照元**:
+  - [MHF猟団FreeDomの小部屋](http://www.mhf-freedom.jp/)
+  - Rain Frontier Community Sheet
+- **価格・入手条件について**: Rainサーバーの24h Market価格・入手条件はデータ取得時点のものです。最新情報は [Rainサーバー公式Discord](https://discord.gg/rain-server) をご確認ください。
+

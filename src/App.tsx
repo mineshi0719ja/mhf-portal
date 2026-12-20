@@ -26,6 +26,13 @@ const FIELD_MAPS = fieldMapsData as Record<string, { field: string; area: string
 
 const RARITY_FILTERS = ['すべて', 'R1-3', 'R4-6', 'R7-9', 'R10+'];
 
+// 外部ツールリンク設定
+const EXTERNAL_LINKS = {
+  damageSim: 'https://mineshi0719ja.github.io/mhf-damage-sim/',
+  sigilViewer: 'https://mineshi0719ja.github.io/sigil-viewer/',
+  multiTimer: 'https://github.com/mineshi0719ja/mhf-multi-timer',
+};
+
 function extractPercent(rateStr: string): number {
   if (!rateStr) return -1;
   const m = rateStr.match(/(\d+(?:\.\d+)?)%/);
@@ -147,22 +154,57 @@ export default function App() {
   return (
     <div className="h-screen flex flex-col bg-slate-950 text-slate-100 overflow-hidden">
       {/* ヘッダー */}
-      <header className="h-12 border-b border-slate-800 bg-slate-900 px-4 flex items-center justify-between shrink-0">
-        <div className="flex items-center gap-2 font-bold text-amber-400">
+      <header className="h-12 border-b border-slate-800 bg-slate-900 px-4 flex items-center justify-between shrink-0 gap-4">
+        <div className="flex items-center gap-2 font-bold text-amber-400 shrink-0">
           <Database className="w-5 h-5" />
           <span>MHF Portal</span>
-          <span className="text-xs font-normal text-slate-400 ml-2">
+          <span className="text-xs font-normal text-slate-400 ml-2 hidden sm:inline">
             素材データベース（全 {ALL_MATERIALS.length.toLocaleString()} 件）
           </span>
         </div>
-        <nav className="flex gap-2 text-xs">
-          <span className="px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">
-            素材検索
-          </span>
-          <span className="px-2.5 py-1 rounded text-slate-500 cursor-not-allowed">武器（予定）</span>
-          <span className="px-2.5 py-1 rounded text-slate-500 cursor-not-allowed">防具（予定）</span>
-          <span className="px-2.5 py-1 rounded text-slate-500 cursor-not-allowed">ダメージ計算（予定）</span>
-        </nav>
+        
+        <div className="flex items-center gap-3 overflow-x-auto no-scrollbar py-1">
+          <nav className="flex gap-2 text-xs shrink-0">
+            <span className="px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">
+              素材検索
+            </span>
+            <span className="px-2.5 py-1 rounded text-slate-500 cursor-not-allowed hidden md:inline">武器（予定）</span>
+            <span className="px-2.5 py-1 rounded text-slate-500 cursor-not-allowed hidden md:inline">防具（予定）</span>
+          </nav>
+
+          <div className="flex items-center gap-1.5 border-l border-slate-800 pl-3 shrink-0 text-xs">
+            <a
+              href={EXTERNAL_LINKS.damageSim}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-2.5 py-1 rounded bg-sky-950/60 hover:bg-sky-900/80 text-sky-300 border border-sky-800/80 transition flex items-center gap-1 whitespace-nowrap shadow-sm"
+              title="ダメージシミュレーターを開く"
+            >
+              <span>⚔️</span>
+              <span>ダメージシミュレーター</span>
+            </a>
+            <a
+              href={EXTERNAL_LINKS.sigilViewer}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-2.5 py-1 rounded bg-sky-950/60 hover:bg-sky-900/80 text-sky-300 border border-sky-800/80 transition flex items-center gap-1 whitespace-nowrap shadow-sm"
+              title="シジルビューアを開く"
+            >
+              <span>🔮</span>
+              <span>シジルビューア</span>
+            </a>
+            <a
+              href={EXTERNAL_LINKS.multiTimer}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-2.5 py-1 rounded bg-sky-950/60 hover:bg-sky-900/80 text-sky-300 border border-sky-800/80 transition flex items-center gap-1 whitespace-nowrap shadow-sm"
+              title="マルチタイマーを開く"
+            >
+              <span>⏱️</span>
+              <span>マルチタイマー</span>
+            </a>
+          </div>
+        </div>
       </header>
 
       {/* 検索・フィルタバー */}
