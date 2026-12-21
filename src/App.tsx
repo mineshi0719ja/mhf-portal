@@ -26,6 +26,14 @@ const FIELD_MAPS = fieldMapsData as Record<string, { field: string; area: string
 
 const RARITY_FILTERS = ['すべて', 'R1-3', 'R4-6', 'R7-9', 'R10+'];
 
+// マップ画像パスをサブディレクトリ（GitHub Pages等）対応に解決するヘルパー
+const getMapAssetPath = (path: string) => {
+  if (!path) return '';
+  const clean = path.replace(/^\//, '');
+  const base = import.meta.env.BASE_URL || './';
+  return `${base.endsWith('/') ? base : base + '/'}${clean}`;
+};
+
 // 外部ツールリンク設定
 const EXTERNAL_LINKS = {
   damageSim: 'https://mineshi0719ja.github.io/mhf-damage-sim/',
@@ -630,7 +638,8 @@ export default function App() {
                         const mapInfo = FIELD_MAPS[hoveredLocation];
                         const fileId = mapInfo?.fileId;
                         const area = mapInfo?.area;
-                        const imgPath = fileId && area ? `/maps/${fileId}-${area}.png` : (mapInfo?.image || '');
+                        const rawImgPath = fileId && area ? `/maps/${fileId}-${area}.png` : (mapInfo?.image || '');
+                        const imgPath = getMapAssetPath(rawImgPath);
                         return imgPath ? (
                           <div className="relative bg-slate-950 rounded border border-slate-800 overflow-hidden flex items-center justify-center p-1">
                             <img
@@ -640,11 +649,11 @@ export default function App() {
                               onError={(e) => {
                                 const target = e.target as HTMLImageElement;
                                 if (fileId && area && target.src.includes(`-${area}.png`)) {
-                                  target.src = `/maps/${fileId}-${area}d.png`;
+                                  target.src = getMapAssetPath(`/maps/${fileId}-${area}d.png`);
                                 } else if (fileId && area && target.src.includes(`-${area}d.png`)) {
-                                  target.src = `/maps/${fileId}-${area}n.png`;
+                                  target.src = getMapAssetPath(`/maps/${fileId}-${area}n.png`);
                                 } else if (fileId && target.src.includes('-')) {
-                                  target.src = `/maps/${fileId}.png`;
+                                  target.src = getMapAssetPath(`/maps/${fileId}.png`);
                                 } else {
                                   target.style.display = 'none';
                                 }
@@ -833,7 +842,8 @@ export default function App() {
               const mi = FIELD_MAPS[pinnedLocation];
               const fi = mi?.fileId;
               const ar = mi?.area;
-              const img = fi && ar ? `/maps/${fi}-${ar}.png` : (mi?.image || '');
+              const rawImg = fi && ar ? `/maps/${fi}-${ar}.png` : (mi?.image || '');
+              const img = getMapAssetPath(rawImg);
               return img ? (
                 <img
                   src={img}
@@ -842,11 +852,11 @@ export default function App() {
                   onError={(e) => {
                     const t = e.target as HTMLImageElement;
                     if (fi && ar && t.src.includes(`-${ar}.png`)) {
-                      t.src = `/maps/${fi}-${ar}d.png`;
+                      t.src = getMapAssetPath(`/maps/${fi}-${ar}d.png`);
                     } else if (fi && ar && t.src.includes(`-${ar}d.png`)) {
-                      t.src = `/maps/${fi}-${ar}n.png`;
+                      t.src = getMapAssetPath(`/maps/${fi}-${ar}n.png`);
                     } else if (fi && t.src.includes('-')) {
-                      t.src = `/maps/${fi}.png`;
+                      t.src = getMapAssetPath(`/maps/${fi}.png`);
                     } else {
                       t.style.display = 'none';
                     }
