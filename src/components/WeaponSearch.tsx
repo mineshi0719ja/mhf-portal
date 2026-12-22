@@ -77,7 +77,7 @@ const RARITY_FILTERS = ['すべて', 'R1-3', 'R4-6', 'R7-9', 'R10+'];
 
 const SHARPNESS_COLORS = [
   'bg-red-600', 'bg-orange-500', 'bg-yellow-400', 'bg-green-500',
-  'bg-blue-600', 'bg-slate-100', 'bg-purple-600', 'bg-sky-300'
+  'bg-blue-600', 'bg-slate-100', 'bg-fuchsia-400', 'bg-sky-400'
 ];
 
 const SHARPNESS_LABELS = ['赤', '橙', '黄', '緑', '青', '白', '紫', '空'];
@@ -92,20 +92,106 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
   const [selectedWeaponType, setSelectedWeaponType] = useState<string>('片手剣');
   const [query, setQuery] = useState<string>('');
   const [rarityFilter, setRarityFilter] = useState<string>('すべて');
+  const [categoryFilter, setCategoryFilter] = useState<string>('すべて'); 
+  // 'すべて' | '辿異武器' | '辿異進化武器' | 'G級進化武器' | '進化武器' | '始種武器' | '烈種武器' | '覇種武器' | '天嵐武器' | '剛種武器' | '遷悠武器' | 'G級技巧武器' | '祈歌武器' | 'G級武器' | '通常武器' | '生産可能' | '最終強化'
   const [elementFilter, setElementFilter] = useState<string>('すべて');
+  const [statusFilter, setStatusFilter] = useState<string>('すべて'); // 'すべて' | '毒' | '麻痺' | '睡眠' | '爆破'
+  void setStatusFilter;
+  const [sourceFilters, setSourceFilters] = useState<Record<string, boolean>>({
+    通常: false,
+    猟団: false,
+    祭: false,
+    狩衛戦: false,
+    パローネ: false,
+    韋駄天: false,
+    イベント: false,
+    カフェ: false,
+    ガチャ: false,
+    キット: false,
+    パッケ: false,
+    特典: false,
+  });
+  void setSourceFilters;
+  const [reachFilter, setReachFilter] = useState<string>('すべて');
+  const [slotsFilter, setSlotsFilter] = useState<string>('すべて');
+  const [targetSpecialSkill, setTargetSpecialSkill] = useState<string>('すべて');
+  const [targetFounderSkill, setTargetFounderSkill] = useState<string>('すべて');
   const [sortBy, setSortBy] = useState<string>('default'); // 'default' | 'attackDesc' | 'attackAsc' | 'attackRateDesc'
 
   // 素材詳細ポップアップモーダル用 state
   const [modalMaterialId, setModalMaterialId] = useState<string | null>(null);
   const [modalMaterialName, setModalMaterialName] = useState<string>('');
 
-  const renderSlotsView = (slotsCount: number) => {
-    const s = Math.max(0, Math.min(3, slotsCount));
-    const filled = '◎'.repeat(s);
-    const empty = '-'.repeat(3 - s);
+  const renderSlotsView = (w: WeaponItem & { category?: string }) => {
+    const s = Math.max(0, Math.min(3, w.slots));
+    const cat = w.category || '';
+    const r = w.rank || '';
+
+    // ① 辿異武器・辿異進化武器
+    const isTaïou = cat.includes('辿異') || /GR[2-9]\d{2}/.test(r) || w.rarity >= 100;
+    
+    // ② 遷悠武器のみ
+    const isSenyū = cat.includes('遷悠') || r === 'GR100';
+
+    // ③ G級武器・G級進化武器・祈歌武器
+    const isGClass = cat.includes('G級') || cat.includes('Ｇ級') || cat.includes('祈歌') || r === 'GR';
+
+    // 1. 辿異・辿異進化
+    if (isTaïou) {
+      if (s === 0) return <span className="text-slate-500 font-mono">-</span>;
+      return (
+        <span className="inline-flex items-center gap-1 font-mono text-xs" title="辿異スロット">
+          <span className="text-slate-400 font-sans text-[11px] mr-0.5">スロ:</span>
+          {Array.from({ length: s }).map((_, i) => {
+            const colorClass = i === 0 ? 'text-[#fb7185]' : 'text-[#38bdf8]';
+            return (
+              <svg key={i} className={`w-3.5 h-3.5 inline-block ${colorClass}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 5 L19 12 L12 19 L5 12 Z" fill="currentColor" stroke="currentColor" strokeWidth="1" />
+              </svg>
+            );
+          })}
+        </span>
+      );
+    }
+
+    // 2. 遷悠武器のみ（ユニバーサルスロット）
+    if (isSenyū) {
+      if (s === 0) return <span className="text-slate-500 font-mono">-</span>;
+      return (
+        <span className="inline-flex items-center gap-1 font-mono text-xs" title="遷悠スロット">
+          <span className="text-slate-400 font-sans text-[11px] mr-0.5">スロ:</span>
+          {Array.from({ length: s }).map((_, i) => (
+            <svg key={i} className="w-3.5 h-3.5 inline-block text-[#38bdf8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 5 L19 12 L12 19 L5 12 Z" fill="currentColor" stroke="currentColor" strokeWidth="1" />
+            </svg>
+          ))}
+        </span>
+      );
+    }
+
+    // 3. G級武器・G級進化武器・祈歌武器（シジル専用）
+    if (isGClass) {
+      if (s === 0) return <span className="text-slate-500 font-mono">-</span>;
+      return (
+        <span className="inline-flex items-center gap-1 font-mono text-xs text-[#e2e8f0]" title="シジル枠">
+          <span className="text-slate-400 font-sans text-[11px] mr-0.5">シジル:</span>
+          {Array.from({ length: s }).map((_, i) => (
+            <span key={i} className="text-[#e2e8f0] font-sans">◇</span>
+          ))}
+        </span>
+      );
+    }
+
+    // 4. その他（始種・烈種・覇種・天嵐・剛種・通常・無印進化など）
+    if (s === 0) return <span className="text-slate-500 font-mono">-</span>;
     return (
-      <span className="font-mono text-amber-300 tracking-wider">
-        {filled}{empty}
+      <span className="inline-flex items-center gap-1 font-mono text-xs text-[#e2e8f0]" title="装飾品スロット">
+        <span className="text-slate-400 font-sans text-[11px] mr-0.5">スロ:</span>
+        {Array.from({ length: s }).map((_, i) => (
+          <span key={i} className="text-[#e2e8f0] font-sans">○</span>
+        ))}
       </span>
     );
   };
@@ -298,14 +384,56 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
 
   const parentRef = useRef<HTMLDivElement>(null);
 
+  // 1. 属性のリスト（ダメージシミュレーター完全準拠：単属性＋複属性の割合表記付き）
   const elementOptions = useMemo(() => {
+    return [
+      'すべて',
+      '無属性',
+      '火',
+      '水',
+      '雷',
+      '氷',
+      '龍',
+      '炎 (火70%+龍70%)',
+      '雷極 (雷70%+龍70%)',
+      '光 (火70%+雷70%)',
+      '天翔 (火30%+水100%+雷70%)',
+      '熾凍 (火80%+氷80%+龍40%)',
+      '黒焔 (火50%+龍150%)',
+      '奏 (水100%+氷100%)',
+      '闇 (氷80%+龍80%)',
+      '風 (雷80%+氷80%)',
+      '響 (水100%+龍100%)',
+      '紅魔 (火150%+龍50%)',
+      '灼零 (火125%+氷125%)',
+      '皇鳴 (雷150%+龍50%)',
+    ];
+  }, []);
+
+  const specialSkillOptions = useMemo(() => {
     const set = new Set<string>();
     ALL_WEAPONS.forEach(w => {
-      if (w.element && w.element.trim()) {
-        set.add(w.element.trim());
+      if (w.specialSkill && w.specialSkill.trim()) {
+        set.add(w.specialSkill.trim());
       }
     });
-    return ['すべて', ...Array.from(set).slice(0, 30)];
+    return ['すべて', '辿異スキルあり', ...Array.from(set).sort()];
+  }, []);
+
+  const founderSkillOptions = useMemo(() => {
+    const set = new Set<string>();
+    ALL_WEAPONS.forEach(w => {
+      const text = `${w.specialSkill || ''} ${w.description || ''} ${w.ammoInfo || ''}`;
+      if (text.includes('始種')) {
+        const matches = text.match(/≪始種[^＞]*≫/g);
+        if (matches) {
+          matches.forEach(m => set.add(m));
+        } else if (w.rank === '始種' || w.specialSkill?.includes('始種')) {
+          if (w.specialSkill) set.add(w.specialSkill.trim());
+        }
+      }
+    });
+    return ['すべて', '始種スキルあり', ...Array.from(set).sort()];
   }, []);
 
   const getWeaponAttackRate = (w: WeaponItem) => {
@@ -323,7 +451,93 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
       if (rarityFilter === 'R7-9' && (w.rarity < 7 || w.rarity > 9)) return false;
       if (rarityFilter === 'R10+' && w.rarity < 10) return false;
 
-      if (elementFilter !== 'すべて' && w.element !== elementFilter) return false;
+      // 属性フィルタ（ダメージシミュレーター準拠の単属性・複属性判定）
+      if (elementFilter !== 'すべて') {
+        if (!w.element) return false;
+        const elemStr = w.element.trim();
+        const baseElemName = elementFilter.split(' ')[0]; // 例: '炎 (火70%+龍70%)' -> '炎'
+        const cleanedElem = elemStr.replace(/[\d\s\(\)\.\+\-]+/g, '').trim();
+
+        if (baseElemName === '無属性') {
+          if (elemStr && !elemStr.includes('無') && cleanedElem !== '') return false;
+        } else {
+          if (cleanedElem !== baseElemName && !elemStr.includes(baseElemName)) return false;
+        }
+      }
+
+      // 状態異常フィルタ
+      if (statusFilter !== 'すべて') {
+        if (!w.element || !w.element.includes(statusFilter)) return false;
+      }
+
+      // 入手区分（複数選択可）フィルタ
+      const activeSources = Object.keys(sourceFilters).filter(k => sourceFilters[k]);
+      if (activeSources.length > 0) {
+        const textToCheck = `${w.description || ''} ${w.rank || ''} ${w.specialSkill || ''}`;
+        const matchedAnySource = activeSources.some(src => {
+          if (src === '通常') return !textToCheck.includes('ガチャ') && !textToCheck.includes('キット') && !textToCheck.includes('パッケ') && !textToCheck.includes('イベント') && !textToCheck.includes('猟団');
+          return textToCheck.includes(src);
+        });
+        if (!matchedAnySource) return false;
+      }
+
+      // 種類（旧：区分）フィルタ
+      if (categoryFilter === '生産可能') {
+        const hasCraft = w.craftMaterials && w.craftMaterials.length > 0;
+        const isRootOrCraftable = hasCraft || (!parentMap.has(`${w.weaponType}:${w.id}`) || parentMap.get(`${w.weaponType}:${w.id}`)?.length === 0);
+        if (!isRootOrCraftable) return false;
+      } else if (categoryFilter === '最終強化') {
+        const children = childrenMap.get(`${w.weaponType}:${w.id}`) || [];
+        const isTerminal = children.length === 0;
+        if (!isTerminal) return false;
+      } else if (categoryFilter !== 'すべて') {
+        const textToMatch = `${w.rank || ''} ${w.description || ''} ${w.specialSkill || ''}`;
+        if (!textToMatch.includes(categoryFilter)) {
+          // 個別の例外的なレア度やランクによるフォールバック判定
+          if (categoryFilter === '辿異武器' && !(w.rarity >= 100 || w.rank?.includes('辿異'))) return false;
+          if (categoryFilter === '始種武器' && !(w.rank?.includes('始種'))) return false;
+          if (categoryFilter === '烈種武器' && !(w.rank?.includes('烈種'))) return false;
+          if (categoryFilter === '覇種武器' && !(w.rank?.includes('覇種'))) return false;
+          if (categoryFilter === '天嵐武器' && !(w.rank?.includes('天嵐'))) return false;
+          if (categoryFilter === '剛種武器' && !(w.rank?.includes('剛種'))) return false;
+          if (categoryFilter === '遷悠武器' && !(w.rank?.includes('遷悠'))) return false;
+          if (categoryFilter === 'G級武器' && !(w.rank?.includes('Ｇ') || w.rank?.includes('G') || w.rarity >= 20)) return false;
+          if (categoryFilter === '通常武器' && (w.rank?.includes('辿異') || w.rank?.includes('始種') || w.rank?.includes('G'))) return false;
+        }
+      }
+
+      // リーチフィルタ
+      if (reachFilter !== 'すべて') {
+        if (!w.reach || !w.reach.includes(reachFilter)) return false;
+      }
+
+      // スロットフィルタ
+      if (slotsFilter === 'スロ1以上') {
+        if (w.slots < 1) return false;
+      } else if (slotsFilter === 'スロ2以上') {
+        if (w.slots < 2) return false;
+      } else if (slotsFilter === 'スロ3') {
+        if (w.slots !== 3) return false;
+      }
+
+      // 辿異スキルフィルタ
+      if (targetSpecialSkill !== 'すべて') {
+        if (targetSpecialSkill === '辿異スキルあり') {
+          if (!w.specialSkill || !w.specialSkill.trim()) return false;
+        } else {
+          if (!w.specialSkill || !w.specialSkill.includes(targetSpecialSkill)) return false;
+        }
+      }
+
+      // 始種スキルフィルタ
+      if (targetFounderSkill !== 'すべて') {
+        const text = `${w.specialSkill || ''} ${w.description || ''} ${w.ammoInfo || ''}`;
+        if (targetFounderSkill === '始種スキルあり') {
+          if (!text.includes('始種')) return false;
+        } else {
+          if (!text.includes(targetFounderSkill)) return false;
+        }
+      }
 
       if (!q) return true;
 
@@ -346,7 +560,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
     }
 
     return list;
-  }, [selectedWeaponType, query, rarityFilter, elementFilter, sortBy]);
+  }, [selectedWeaponType, query, rarityFilter, elementFilter, categoryFilter, reachFilter, slotsFilter, targetSpecialSkill, targetFounderSkill, sortBy, parentMap, childrenMap]);
 
   // リストの項目（武器 or 境界バー）を構築する配列
   const virtualListItems = useMemo(() => {
@@ -450,8 +664,8 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
         })}
       </div>
 
-      <div className="border-b border-slate-800 bg-slate-900/60 px-4 py-2.5 flex flex-wrap items-center gap-3 shrink-0">
-        <div className="relative w-72">
+      <div className="border-b border-slate-800 bg-slate-900/60 px-4 py-2.5 flex flex-wrap items-center gap-2.5 shrink-0">
+        <div className="relative w-60">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
@@ -467,7 +681,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
             <button
               key={rf}
               onClick={() => setRarityFilter(rf)}
-              className={`px-2.5 py-1 rounded text-xs transition ${
+              className={`px-2 py-1 rounded text-xs transition ${
                 rarityFilter === rf
                   ? 'bg-amber-500 text-slate-950 font-bold'
                   : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
@@ -476,6 +690,33 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
               {rf}
             </button>
           ))}
+        </div>
+
+        <div className="flex items-center gap-1.5 text-xs">
+          <span className="text-slate-400">種類:</span>
+          <select
+            value={categoryFilter}
+            onChange={(e) => setCategoryFilter(e.target.value)}
+            className="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-400"
+          >
+            <option value="すべて">すべて</option>
+            <option value="辿異武器">辿異武器</option>
+            <option value="辿異進化武器">辿異進化武器</option>
+            <option value="G級進化武器">G級進化武器</option>
+            <option value="進化武器">進化武器</option>
+            <option value="始種武器">始種武器</option>
+            <option value="烈種武器">烈種武器</option>
+            <option value="覇種武器">覇種武器</option>
+            <option value="天嵐武器">天嵐武器</option>
+            <option value="剛種武器">剛種武器</option>
+            <option value="遷悠武器">遷悠武器</option>
+            <option value="G級技巧武器">G級技巧武器</option>
+            <option value="祈歌武器">祈歌武器</option>
+            <option value="G級武器">G級武器</option>
+            <option value="通常武器">通常武器</option>
+            <option value="生産可能">生産可能</option>
+            <option value="最終強化">最終強化</option>
+          </select>
         </div>
 
         <div className="flex items-center gap-1.5 text-xs">
@@ -488,6 +729,66 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
             {elementOptions.map((elem) => (
               <option key={elem} value={elem}>
                 {elem}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="flex items-center gap-1.5 text-xs">
+          <span className="text-slate-400">リーチ:</span>
+          <select
+            value={reachFilter}
+            onChange={(e) => setReachFilter(e.target.value)}
+            className="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-400"
+          >
+            <option value="すべて">すべて</option>
+            <option value="極短">極短</option>
+            <option value="短">短</option>
+            <option value="中">中</option>
+            <option value="長">長</option>
+            <option value="極長">極長</option>
+          </select>
+        </div>
+
+        <div className="flex items-center gap-1.5 text-xs">
+          <span className="text-slate-400">スロ:</span>
+          <select
+            value={slotsFilter}
+            onChange={(e) => setSlotsFilter(e.target.value)}
+            className="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-400"
+          >
+            <option value="すべて">すべて</option>
+            <option value="スロ1以上">スロ1以上</option>
+            <option value="スロ2以上">スロ2以上</option>
+            <option value="スロ3">スロ3</option>
+          </select>
+        </div>
+
+        <div className="flex items-center gap-1.5 text-xs">
+          <span className="text-slate-400">辿異スキル:</span>
+          <select
+            value={targetSpecialSkill}
+            onChange={(e) => setTargetSpecialSkill(e.target.value)}
+            className="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-400 max-w-[140px] truncate"
+          >
+            {specialSkillOptions.map((skill) => (
+              <option key={skill} value={skill}>
+                {skill}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="flex items-center gap-1.5 text-xs">
+          <span className="text-slate-400">始種スキル:</span>
+          <select
+            value={targetFounderSkill}
+            onChange={(e) => setTargetFounderSkill(e.target.value)}
+            className="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-400 max-w-[140px] truncate"
+          >
+            {founderSkillOptions.map((fSkill) => (
+              <option key={fSkill} value={fSkill}>
+                {fSkill}
               </option>
             ))}
           </select>
@@ -599,9 +900,17 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                     <span className="px-2 py-0.5 text-xs rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-mono">
                       RARE {selectedWeapon.rarity}
                     </span>
-                    <span className="px-2 py-0.5 text-xs rounded bg-slate-800 text-slate-300 font-mono">
-                      {selectedWeapon.rank}
-                    </span>
+                    {(() => {
+                      const r = selectedWeapon.rank || '';
+                      const isG = r.includes('Ｇ') || r.includes('G') || r.includes('GR') || selectedWeapon.rarity >= 20 || r.includes('辿異');
+                      const displayRank = r ? r : (isG ? `GR${Math.min(999, Math.max(1, selectedWeapon.rarity * 10))}` : 'HR');
+                      const badgeClass = isG ? 'bg-amber-500/20 text-amber-300 border-amber-500/30' : 'bg-slate-800 text-slate-300 border-slate-700';
+                      return (
+                        <span className={`px-2 py-0.5 text-xs rounded border font-mono ${badgeClass}`}>
+                          {displayRank}
+                        </span>
+                      );
+                    })()}
                     <span className="px-2 py-0.5 text-xs rounded bg-sky-500/20 text-sky-300 border border-sky-500/30 font-mono">
                       {selectedWeapon.weaponType}
                     </span>
@@ -623,7 +932,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                 </div>
               </div>
 
-              {/* 基本ステータス（武器倍率併記・スロット視覚表示） */}
+              {/* 基本ステータス（攻撃力・会心率・属性・4分類スロット） */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 <div className="p-2.5 rounded bg-slate-900 border border-slate-800 text-center">
                   <div className="text-slate-400 text-[11px] mb-0.5">攻撃力 / 武器倍率</div>
@@ -639,15 +948,15 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                 </div>
                 <div className="p-2.5 rounded bg-slate-900 border border-slate-800 text-center">
                   <div className="text-slate-400 text-[11px] mb-0.5">属性・状態異常</div>
-                  <div className="text-sm font-bold text-emerald-400 truncate px-1">
+                  <div className="text-sm font-bold text-emerald-400 truncate px-1 pt-0.5">
                     {selectedWeapon.element || '無属性'}
                   </div>
                 </div>
                 <div className="p-2.5 rounded bg-slate-900 border border-slate-800 text-center">
                   <div className="text-slate-400 text-[11px] mb-0.5">スロット / 防御力</div>
                   <div className="text-xs font-bold font-mono text-slate-200 pt-1 flex items-center justify-center gap-1.5">
-                    <span>{renderSlotsView(selectedWeapon.slots)}</span>
-                    <span className="text-slate-400 font-normal">防:{selectedWeapon.defense}</span>
+                    <span>{renderSlotsView(selectedWeapon)}</span>
+                    <span className="text-slate-400 font-normal text-[11px]">防:{selectedWeapon.defense}</span>
                   </div>
                 </div>
               </div>

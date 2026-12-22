@@ -23,12 +23,46 @@ def clean(s):
 
 
 def parse_sharpness_ul(ul_html):
-    cmap = {"r": 0, "o": 1, "y": 2, "g": 3, "b": 4, "p": 5, "c": 6, "s": 7}
+    cmap = {"r": 0, "o": 1, "y": 2, "g": 3, "b": 4, "w": 5, "p": 6, "c": 7, "s": 7, "sky": 7, "cyan": 7, "lblue": 7}
     g = [0]*8
-    for m in re.finditer(r"class=[\"\']?([a-z]+)[\"\']?\s+s([0-9]+)", ul_html):
-        idx = cmap.get(m.group(1), -1)
-        if 0 <= idx < 8:
-            g[idx] = int(m.group(2))
+    # 1. class内の色とs[0-9]
+    for m in re.finditer(r"class=[\"\']([^\"\']*)[\"\']", ul_html, re.IGNORECASE):
+        cls_str = m.group(1)
+        # クラス文字列には "p s32" のように色文字(r,o,y,g,b,w,p,s) と数値(s32)が含まれる
+        # スペース区切りの各トークンまたは独立した文字をチェックする
+        parts = cls_str.split()
+        color_found = None
+        val_found = 0
+        for p in parts:
+            m_col = re.match(r"^(r|o|y|g|b|w|p|c|s|sky|cyan|lblue)$", p, re.IGNORECASE)
+            if m_col:
+                color_found = m_col.group(1).lower()
+            m_sz = re.match(r"^s([0-9]+)$", p, re.IGNORECASE)
+            if m_sz:
+                val_found = int(m_sz.group(1))
+        
+        # フォールバック正規表現
+        if not color_found:
+            m_color = re.search(r"\b(r|o|y|g|b|w|p|c|s|sky|cyan|lblue)\b", cls_str, re.IGNORECASE)
+            if m_color:
+                color_found = m_color.group(1).lower()
+        if not val_found:
+            m_val = re.search(r"\bs([0-9]+)\b", cls_str, re.IGNORECASE)
+            if m_val:
+                val_found = int(m_val.group(1))
+
+        if color_found and val_found > 0:
+            idx = cmap.get(color_found, -1)
+            if 0 <= idx < 8:
+                g[idx] = val_found
+
+    if sum(g) == 0:
+        for m in re.finditer(r"(r|o|y|g|b|w|p|c|s|sky|cyan|lblue).*?s([0-9]+)", ul_html, re.IGNORECASE):
+            c_key = m.group(1).lower()
+            idx = cmap.get(c_key, -1)
+            if 0 <= idx < 8:
+                g[idx] = int(m.group(2))
+
     return g
 
 def parse_mats(html_str):
@@ -161,7 +195,7 @@ for cfg in WEAPON_CONFIGS:
             m_def = re.search(r"防御\s*([-\+\d]+)", l)
             if m_def:
                 defense = int(m_def.group(1))
-            m_elem = re.search(r"([火水雷氷龍要天光麻痺睡眠毒爆破闇黒紅魔奏炎風]+)\s*(\d+)", l)
+            m_elem = re.search(r"([火水雷氷龍要天光麻痺睡眠毒爆破闇黒紅魔奏炎風雷極天翔熾凍黒焔灼零皇鳴響]+)\s*(\d+)", l)
             if m_elem and not element:
                 element = f"{m_elem.group(1)} {m_elem.group(2)}"
             
@@ -199,6 +233,10 @@ for cfg in WEAPON_CONFIGS:
         m_spec = re.search(r"<q>([^<]+)</q>", t3_content)
         if m_spec:
             special_skill = m_spec.group(1)
+        else:
+            m_spec2 = re.search(r"(?:≪辿異[^＞]*≫|≪始種[^＞]*≫)", t3_content + " " + tds[0][1])
+            if m_spec2:
+                special_skill = m_spec2.group(0)
 
         slots_idx = 4
         rank_idx = 5
@@ -222,6 +260,45 @@ for cfg in WEAPON_CONFIGS:
         upgrade_mats = parse_mats(tds[min(up_idx, len(tds)-1)][1])
         description = clean(tds[min(desc_idx, len(tds)-1)][1])
 
+        # カテゴリ (category) と 辿異スキル (zenithSkill) の判定
+        full_row_text = tr + " " + description + " " + rank + " " + special_skill
+        category = "通常武器"
+        if "辿異進化" in full_row_text:
+            category = "辿異進化武器"
+        elif "≪辿異" in full_row_text or ("辿異" in full_row_text and rank.startswith("GR") and rank != "GR" and any(str(n) in rank for n in ["200", "300", "400", "500", "600", "800"])):
+            category = "辿異武器"
+        elif "遷悠" in full_row_text:
+            category = "遷悠武器"
+        elif "始種" in full_row_text:
+            category = "始種武器"
+        elif "烈種" in full_row_text:
+            category = "烈種武器"
+        elif "覇種" in full_row_text:
+            category = "覇種武器"
+        elif "天嵐" in full_row_text:
+            category = "天嵐武器"
+        elif "剛種" in full_row_text:
+            category = "剛種武器"
+        elif "祈歌" in full_row_text:
+            category = "祈歌武器"
+        elif "G級進化" in full_row_text:
+            category = "G級進化武器"
+        elif "G級技巧" in full_row_text:
+            category = "G級技巧武器"
+        elif "G級" in full_row_text or rarity >= 20 or rank.startswith("GR") or rank == "GR":
+            category = "G級武器"
+        elif "進化" in full_row_text:
+            category = "進化武器"
+
+        zenith_skill = special_skill if ("辿異" in special_skill or "≪辿異" in special_skill) else ""
+
+        # rank の補正 (G級でrankが空やHRの場合の補正)
+        if (rarity >= 20 or category in ["G級武器", "辿異武器", "辿異進化武器", "遷悠武器", "G級進化武器", "G級技巧武器"]) and (not rank or rank == "HR" or rank == "下位" or rank == "上位"):
+            if category == "遷悠武器":
+                rank = "GR100"
+            else:
+                rank = "GR"
+
         if name:
             all_weapons.append({
                 "id": wid,
@@ -237,6 +314,8 @@ for cfg in WEAPON_CONFIGS:
                 "sharpnessPlus1": sharpness_plus1,
                 "slots": slots,
                 "rank": rank,
+                "category": category,
+                "zenithSkill": zenith_skill,
                 "price": price,
                 "craftMaterials": craft_mats,
                 "upgradeMaterials": upgrade_mats,
@@ -261,6 +340,13 @@ for cfg in WEAPON_CONFIGS:
 
 
 print(f"\n全14武器種の総抽出件数: {len(all_weapons)} 件")
+
+# デバッグ確認: ゼナ・ヴァッサーLv50 と 棘冠剣ローゼンプリル
+print("\n--- ターゲット武器のデータ確認 ---")
+for w in all_weapons:
+    if "ゼナ・ヴァッサー" in w["name"] or "ローゼンプリル" in w["name"]:
+        print(f"Name: {w['name']}, Rarity: {w['rarity']}, Category: {w['category']}, Rank: {w['rank']}, Sharpness: {w['sharpness']} (idx6={w['sharpness'][6]}, idx7={w['sharpness'][7]})")
+
 os.makedirs("src/data", exist_ok=True)
 output_path = "src/data/weapons.json"
 with open(output_path, "w", encoding="utf-8") as f:
