@@ -3,8 +3,20 @@ import { useVirtualizer } from '@tanstack/react-virtual';
 import {
   Search,
   Sword,
+  X,
+  Package,
+  FileText,
+  Sparkles,
+  ExternalLink,
+  Hash,
 } from 'lucide-react';
 import weaponsData from '../data/weapons.json';
+import materialsData from '../data/materials.json';
+import materialDetailsData from '../data/materialDetails.json';
+import type { MaterialItem, MaterialDetail } from '../types/material';
+
+const ALL_MATERIALS = materialsData as MaterialItem[];
+const DETAILS_MAP = materialDetailsData as Record<string, MaterialDetail>;
 
 export interface WeaponItem {
   id: string;
@@ -44,6 +56,23 @@ const WEAPON_TYPES = [
   'マグネットスパイク', 'ライトボウガン', 'ヘビィボウガン', '弓'
 ];
 
+const WEAPON_COEFFS: Record<string, number> = {
+  '片手剣': 1.4,
+  '双剣': 1.4,
+  '大剣': 4.8,
+  '太刀': 4.8,
+  'ハンマー': 5.2,
+  '狩猟笛': 5.2,
+  'ランス': 2.3,
+  'ガンランス': 2.3,
+  'スラッシュアックスF': 5.4,
+  '穿龍棍': 2.3,
+  'マグネットスパイク': 4.8,
+  'ライトボウガン': 1.2,
+  'ヘビィボウガン': 1.2,
+  '弓': 1.2,
+};
+
 const RARITY_FILTERS = ['すべて', 'R1-3', 'R4-6', 'R7-9', 'R10+'];
 
 const SHARPNESS_COLORS = [
@@ -64,6 +93,37 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
   const [query, setQuery] = useState<string>('');
   const [rarityFilter, setRarityFilter] = useState<string>('すべて');
   const [elementFilter, setElementFilter] = useState<string>('すべて');
+  const [sortBy, setSortBy] = useState<string>('default'); // 'default' | 'attackDesc' | 'attackAsc' | 'attackRateDesc'
+
+  // 素材詳細ポップアップモーダル用 state
+  const [modalMaterialId, setModalMaterialId] = useState<string | null>(null);
+  const [modalMaterialName, setModalMaterialName] = useState<string>('');
+
+  const renderSlotsView = (slotsCount: number) => {
+    const s = Math.max(0, Math.min(3, slotsCount));
+    const filled = '◎'.repeat(s);
+    const empty = '-'.repeat(3 - s);
+    return (
+      <span className="font-mono text-amber-300 tracking-wider">
+        {filled}{empty}
+      </span>
+    );
+  };
+
+  const handleOpenMaterialModal = (matId: string, matName: string) => {
+    setModalMaterialId(matId);
+    setModalMaterialName(matName);
+  };
+
+  const currentModalMaterialItem = useMemo(() => {
+    if (!modalMaterialId && !modalMaterialName) return null;
+    return ALL_MATERIALS.find(m => m.id === modalMaterialId || m.name === modalMaterialName) ?? null;
+  }, [modalMaterialId, modalMaterialName]);
+
+  const currentModalDetail = useMemo(() => {
+    if (!currentModalMaterialItem) return null;
+    return DETAILS_MAP[currentModalMaterialItem.id] ?? null;
+  }, [currentModalMaterialItem]);
   
   const [selectedWeapon, setSelectedWeapon] = useState<WeaponItem | null>(() => {
     return ALL_WEAPONS.find(w => w.weaponType === '片手剣') ?? ALL_WEAPONS[0] ?? null;
@@ -81,9 +141,14 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
     return ['すべて', ...Array.from(set).slice(0, 30)];
   }, []);
 
+  const getWeaponAttackRate = (w: WeaponItem) => {
+    const coeff = WEAPON_COEFFS[w.weaponType] || 1;
+    return Math.round(w.attack / coeff);
+  };
+
   const filteredWeapons = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return ALL_WEAPONS.filter((w) => {
+    let list = ALL_WEAPONS.filter((w) => {
       if (selectedWeaponType && w.weaponType !== selectedWeaponType) return false;
 
       if (rarityFilter === 'R1-3' && w.rarity > 3) return false;
@@ -104,12 +169,42 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
 
       return matchName || matchDesc || matchSkill || matchId || matchCraft || matchUpgrade;
     });
-  }, [selectedWeaponType, query, rarityFilter, elementFilter]);
+
+    if (sortBy === 'attackRateDesc') {
+      list = [...list].sort((a, b) => getWeaponAttackRate(b) - getWeaponAttackRate(a));
+    } else if (sortBy === 'attackDesc') {
+      list = [...list].sort((a, b) => b.attack - a.attack);
+    } else if (sortBy === 'attackAsc') {
+      list = [...list].sort((a, b) => a.attack - b.attack);
+    }
+
+    return list;
+  }, [selectedWeaponType, query, rarityFilter, elementFilter, sortBy]);
+
+  // リストの項目（武器 or 境界バー）を構築する配列
+  const virtualListItems = useMemo(() => {
+    if (sortBy !== 'attackRateDesc') {
+      return filteredWeapons.map(w => ({ type: 'weapon' as const, weapon: w }));
+    }
+    const result: Array<{ type: 'weapon'; weapon: WeaponItem } | { type: 'separator'; attackRate: number }> = [];
+    let lastRate: number | null = null;
+    filteredWeapons.forEach(w => {
+      const rate = getWeaponAttackRate(w);
+      if (lastRate === null || lastRate !== rate) {
+        result.push({ type: 'separator', attackRate: rate });
+        lastRate = rate;
+      }
+      result.push({ type: 'weapon', weapon: w });
+    });
+    return result;
+  }, [filteredWeapons, sortBy]);
 
   const rowVirtualizer = useVirtualizer({
-    count: filteredWeapons.length,
+    count: virtualListItems.length,
     getScrollElement: () => parentRef.current,
-    estimateSize: () => 52,
+    estimateSize: (index) => {
+      return virtualListItems[index].type === 'separator' ? 28 : 52;
+    },
     overscan: 15,
   });
 
@@ -237,6 +332,20 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
           </select>
         </div>
 
+        <div className="flex items-center gap-1.5 text-xs">
+          <span className="text-slate-400">並び順:</span>
+          <select
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value)}
+            className="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-amber-300 font-medium focus:outline-none focus:border-amber-400"
+          >
+            <option value="default">デフォルト</option>
+            <option value="attackRateDesc">攻撃力（武器倍率）順</option>
+            <option value="attackDesc">表示攻撃力 高い順</option>
+            <option value="attackAsc">表示攻撃力 低い順</option>
+          </select>
+        </div>
+
         <div className="ml-auto text-xs text-slate-400">
           該当武器: <span className="text-amber-400 font-bold">{filteredWeapons.length.toLocaleString()}</span> 件
         </div>
@@ -249,8 +358,30 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
             className="w-full"
           >
             {rowVirtualizer.getVirtualItems().map((virtualRow) => {
-              const weapon = filteredWeapons[virtualRow.index];
+              const rowItem = virtualListItems[virtualRow.index];
+              
+              if (rowItem.type === 'separator') {
+                return (
+                  <div
+                    key={`sep-${virtualRow.index}`}
+                    style={{
+                      position: 'absolute',
+                      top: 0,
+                      left: 0,
+                      width: '100%',
+                      height: `${virtualRow.size}px`,
+                      transform: `translateY(${virtualRow.start}px)`,
+                    }}
+                    className="bg-cyan-950/80 border-y border-cyan-500/50 px-4 flex items-center text-xs font-bold text-cyan-300 tracking-wider shadow-inner"
+                  >
+                    - 武器倍率: {rowItem.attackRate} -
+                  </div>
+                );
+              }
+
+              const weapon = rowItem.weapon;
               const isSelected = selectedWeapon?.id === weapon.id;
+              const rate = getWeaponAttackRate(weapon);
               return (
                 <div
                   key={weapon.id}
@@ -274,7 +405,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                     <div className="truncate">
                       <div className="font-medium truncate">{weapon.name}</div>
                       <div className="text-[11px] text-slate-400 flex items-center gap-2">
-                        <span>攻:{weapon.attack}</span>
+                        <span>攻:{weapon.attack} <span className="text-cyan-300 font-mono">(倍率:{rate})</span></span>
                         {weapon.element && <span className="text-emerald-400">{weapon.element}</span>}
                         {weapon.affinity !== 0 && (
                           <span className={weapon.affinity > 0 ? 'text-sky-400' : 'text-rose-400'}>
@@ -331,10 +462,13 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                 </div>
               </div>
 
+              {/* 基本ステータス（武器倍率併記・スロット視覚表示） */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 <div className="p-2.5 rounded bg-slate-900 border border-slate-800 text-center">
-                  <div className="text-slate-400 text-[11px] mb-0.5">攻撃力</div>
-                  <div className="text-base font-bold font-mono text-amber-400">{selectedWeapon.attack}</div>
+                  <div className="text-slate-400 text-[11px] mb-0.5">攻撃力 / 武器倍率</div>
+                  <div className="text-base font-bold font-mono text-amber-400">
+                    {selectedWeapon.attack} <span className="text-xs text-cyan-300 font-normal">({getWeaponAttackRate(selectedWeapon)})</span>
+                  </div>
                 </div>
                 <div className="p-2.5 rounded bg-slate-900 border border-slate-800 text-center">
                   <div className="text-slate-400 text-[11px] mb-0.5">会心率</div>
@@ -350,22 +484,41 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                 </div>
                 <div className="p-2.5 rounded bg-slate-900 border border-slate-800 text-center">
                   <div className="text-slate-400 text-[11px] mb-0.5">スロット / 防御力</div>
-                  <div className="text-xs font-bold font-mono text-slate-200 pt-1">
-                    S:{selectedWeapon.slots} / 防:{selectedWeapon.defense}
+                  <div className="text-xs font-bold font-mono text-slate-200 pt-1 flex items-center justify-center gap-1.5">
+                    <span>{renderSlotsView(selectedWeapon.slots)}</span>
+                    <span className="text-slate-400 font-normal">防:{selectedWeapon.defense}</span>
                   </div>
                 </div>
               </div>
 
-              {/* 斬れ味ゲージ */}
-              <div className="p-3.5 rounded bg-slate-900 border border-slate-800">
-                <h3 className="text-xs font-bold text-slate-300 mb-2">斬れ味ゲージ</h3>
-                <div className="space-y-1">
+              {/* 斬れ味ゲージ（ダメージシミュレーター準拠 2段密着バー ＆ 右側にリーチ・辿異スキルバッジ） */}
+              <div className="p-3.5 rounded bg-slate-900 border border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+                <div className="flex-1 space-y-1 w-full">
+                  <h3 className="text-xs font-bold text-slate-300 mb-1 flex items-center justify-between">
+                    <span>斬れ味ゲージ</span>
+                    <span className="text-[10px] text-slate-400 font-normal">（上段: 通常時 / 下段: 斬れ味Lv+1）</span>
+                  </h3>
                   {renderSharpnessBar(selectedWeapon.sharpness, '通常時')}
-                  {renderSharpnessBar(selectedWeapon.sharpnessPlus1, '斬れ味レベル+1')}
+                  {renderSharpnessBar(selectedWeapon.sharpnessPlus1, '斬れ味Lv+1')}
                 </div>
+
+                {(selectedWeapon.reach || selectedWeapon.specialSkill) && (
+                  <div className="flex flex-wrap md:flex-col items-start md:items-end gap-1.5 shrink-0 pt-2 md:pt-0 border-t md:border-t-0 md:border-l border-slate-800 md:pl-3 w-full md:w-auto">
+                    {selectedWeapon.reach && (
+                      <span className="px-2 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold flex items-center gap-1">
+                        <span>リーチ:</span> {selectedWeapon.reach}
+                      </span>
+                    )}
+                    {selectedWeapon.specialSkill && (
+                      <span className="px-2 py-1 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30 text-xs font-bold flex items-center gap-1 max-w-[200px] truncate" title={selectedWeapon.specialSkill}>
+                        <span>辿異:</span> {selectedWeapon.specialSkill}
+                      </span>
+                    )}
+                  </div>
+                )}
               </div>
 
-              {/* 生産・強化素材 */}
+              {/* 生産・強化素材（クリックで素材詳細ポップアップモーダルを開く） */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div className="p-3.5 rounded bg-slate-900 border border-slate-800">
                   <h3 className="text-xs font-bold text-slate-300 mb-2">生産素材</h3>
@@ -374,14 +527,14 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                       {selectedWeapon.craftMaterials.map((mat, i) => (
                         <div
                           key={i}
-                          onClick={() => {
-                            if (onSelectMaterial) onSelectMaterial(mat.id, mat.name);
-                            if (onSelectTab) onSelectTab('material');
-                          }}
-                          className="flex items-center justify-between px-2.5 py-1.5 rounded bg-slate-950 hover:bg-slate-800/80 cursor-pointer transition text-xs border border-slate-800/80 group"
+                          onClick={() => handleOpenMaterialModal(mat.id, mat.name)}
+                          className="flex items-center justify-between px-2.5 py-1.5 rounded bg-slate-950 hover:bg-amber-500/20 hover:border-amber-500/40 cursor-pointer transition text-xs border border-slate-800/80 group"
                         >
-                          <span className="text-amber-300 group-hover:underline">{mat.name}</span>
-                          <span className="font-mono text-slate-400">×{mat.quantity}</span>
+                          <span className="text-amber-300 group-hover:underline flex items-center gap-1.5 truncate">
+                            <Package className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                            <span className="truncate">{mat.name}</span>
+                          </span>
+                          <span className="font-mono text-slate-400 shrink-0">×{mat.quantity}</span>
                         </div>
                       ))}
                     </div>
@@ -397,14 +550,14 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                       {selectedWeapon.upgradeMaterials.map((mat, i) => (
                         <div
                           key={i}
-                          onClick={() => {
-                            if (onSelectMaterial) onSelectMaterial(mat.id, mat.name);
-                            if (onSelectTab) onSelectTab('material');
-                          }}
-                          className="flex items-center justify-between px-2.5 py-1.5 rounded bg-slate-950 hover:bg-slate-800/80 cursor-pointer transition text-xs border border-slate-800/80 group"
+                          onClick={() => handleOpenMaterialModal(mat.id, mat.name)}
+                          className="flex items-center justify-between px-2.5 py-1.5 rounded bg-slate-950 hover:bg-amber-500/20 hover:border-amber-500/40 cursor-pointer transition text-xs border border-slate-800/80 group"
                         >
-                          <span className="text-amber-300 group-hover:underline">{mat.name}</span>
-                          <span className="font-mono text-slate-400">×{mat.quantity}</span>
+                          <span className="text-amber-300 group-hover:underline flex items-center gap-1.5 truncate">
+                            <Package className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                            <span className="truncate">{mat.name}</span>
+                          </span>
+                          <span className="font-mono text-slate-400 shrink-0">×{mat.quantity}</span>
                         </div>
                       ))}
                     </div>
@@ -496,6 +649,192 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
           )}
         </div>
       </main>
+
+      {/* 素材詳細ポップアップモーダル */}
+      {modalMaterialId !== null && (
+        <div
+          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150"
+          onClick={() => setModalMaterialId(null)}
+        >
+          <div
+            className="bg-slate-900 border border-amber-500/50 rounded-xl shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-150"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* モーダルヘッダー */}
+            <div className="bg-slate-950 px-5 py-3 border-b border-slate-800 flex items-center justify-between shrink-0">
+              <div className="flex items-center gap-2">
+                <Package className="w-5 h-5 text-amber-400" />
+                <span className="font-bold text-base text-white">{currentModalMaterialItem?.name || modalMaterialName}</span>
+                {currentModalMaterialItem && (
+                  <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-mono">
+                    RARE {currentModalMaterialItem.rarity}
+                  </span>
+                )}
+              </div>
+              <div className="flex items-center gap-2">
+                {currentModalMaterialItem && onSelectMaterial && onSelectTab && (
+                  <button
+                    onClick={() => {
+                      onSelectMaterial(currentModalMaterialItem.id, currentModalMaterialItem.name);
+                      onSelectTab('material');
+                      setModalMaterialId(null);
+                    }}
+                    className="px-2.5 py-1 rounded bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 text-xs font-bold transition flex items-center gap-1"
+                    title="素材タブに切り替えて詳しく見る"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    素材タブで詳しく開く
+                  </button>
+                )}
+                <button
+                  onClick={() => setModalMaterialId(null)}
+                  className="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition"
+                  title="閉じる"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* モーダルコンテンツ */}
+            <div className="p-5 overflow-y-auto space-y-4 text-xs">
+              {currentModalMaterialItem ? (
+                <>
+                  <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded bg-slate-950 border border-slate-800">
+                    <div className="flex items-center gap-3">
+                      <span className="text-slate-400 font-mono flex items-center gap-1">
+                        <Hash className="w-3.5 h-3.5" />
+                        {currentModalMaterialItem.id}
+                      </span>
+                      <span className="text-slate-400">HR要: <strong className="text-slate-200">{currentModalMaterialItem.hrReq}</strong></span>
+                    </div>
+                    <div className="flex items-center gap-4">
+                      <span>最大所持: <strong className="text-slate-200">{currentModalMaterialItem.maxStack}個</strong></span>
+                      <span>売値: <strong className="text-amber-300 font-mono">{currentModalMaterialItem.price.toLocaleString()} z</strong></span>
+                    </div>
+                  </div>
+
+                  <div className="p-3 rounded bg-slate-950/80 border border-slate-800 text-slate-300 flex items-start gap-2">
+                    <FileText className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                    <span>{currentModalMaterialItem.description || '説明文はありません。'}</span>
+                  </div>
+
+                  {currentModalDetail ? (
+                    <div className="space-y-4">
+                      {/* 入手方法（モンスター） */}
+                      {currentModalDetail.monsters.length > 0 && (
+                        <div>
+                          <div className="font-bold text-rose-300 mb-1.5">モンスター剥ぎ取り・部位破壊 ({currentModalDetail.monsters.length})</div>
+                          <div className="border border-slate-800 rounded overflow-hidden">
+                            <table className="w-full text-xs">
+                              <thead className="bg-slate-900 text-slate-400">
+                                <tr>
+                                  <th className="py-1 px-2.5 text-left w-16">ランク</th>
+                                  <th className="py-1 px-2.5 text-left w-36">モンスター</th>
+                                  <th className="py-1 px-2.5 text-left">部位・方法・確率</th>
+                                </tr>
+                              </thead>
+                              <tbody className="divide-y divide-slate-800/60">
+                                {currentModalDetail.monsters.map((m, i) => (
+                                  <tr key={i} className="hover:bg-slate-900/40">
+                                    <td className="py-1 px-2.5 text-slate-400">{m.rank}</td>
+                                    <td className="py-1 px-2.5 font-medium text-slate-200">{m.target}</td>
+                                    <td className="py-1 px-2.5 text-amber-300">{m.detail}</td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* クエスト報酬 */}
+                      {currentModalDetail.quests.length > 0 && (
+                        <div>
+                          <div className="font-bold text-sky-300 mb-1.5">クエスト報酬 ({currentModalDetail.quests.length})</div>
+                          <div className="border border-slate-800 rounded overflow-hidden max-h-48 overflow-y-auto">
+                            <table className="w-full text-xs">
+                              <thead className="bg-slate-900 text-slate-400 sticky top-0">
+                                <tr>
+                                  <th className="py-1 px-2 text-left w-14">ランク</th>
+                                  <th className="py-1 px-2 text-left">クエスト名</th>
+                                  <th className="py-1 px-2 text-left w-24">報酬枠</th>
+                                  <th className="py-1 px-2 text-right w-24">確率</th>
+                                </tr>
+                              </thead>
+                              <tbody className="divide-y divide-slate-800/60">
+                                {currentModalDetail.quests.map((q, i) => (
+                                  <tr key={i} className="hover:bg-slate-900/40">
+                                    <td className="py-1 px-2 text-slate-400">{q.rank}</td>
+                                    <td className="py-1 px-2 text-slate-200">{q.quest}</td>
+                                    <td className="py-1 px-2 text-slate-300">{q.slot}</td>
+                                    <td className="py-1 px-2 text-right font-mono text-amber-300">{q.rate || '-'}</td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* 採取情報 */}
+                      {currentModalDetail.saisyu.length > 0 && (
+                        <div>
+                          <div className="font-bold text-emerald-300 mb-1.5">採取・採掘・虫・釣り ({currentModalDetail.saisyu.length})</div>
+                          <div className="border border-slate-800 rounded overflow-hidden">
+                            <table className="w-full text-xs">
+                              <thead className="bg-slate-900 text-slate-400">
+                                <tr>
+                                  <th className="py-1 px-2.5 text-left w-16">ランク</th>
+                                  <th className="py-1 px-2.5 text-left">フィールド・エリア</th>
+                                  <th className="py-1 px-2.5 text-left w-24">方法</th>
+                                  <th className="py-1 px-2.5 text-right w-16">確率</th>
+                                </tr>
+                              </thead>
+                              <tbody className="divide-y divide-slate-800/60">
+                                {currentModalDetail.saisyu.map((s, i) => (
+                                  <tr key={i} className="hover:bg-slate-900/40">
+                                    <td className="py-1 px-2.5 text-slate-400">{s.rank}</td>
+                                    <td className="py-1 px-2.5 text-slate-200">{s.location}</td>
+                                    <td className="py-1 px-2.5 text-slate-300">{s.method}</td>
+                                    <td className="py-1 px-2.5 text-right font-mono text-emerald-300">{s.rate || '-'}</td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Rain情報 */}
+                      {currentModalDetail.rainInfo && (
+                        <div className="p-3 rounded bg-sky-950/40 border border-sky-800/60 space-y-1.5">
+                          <div className="font-bold text-sky-300 flex items-center gap-1.5">
+                            <Sparkles className="w-3.5 h-3.5" />
+                            Rainサーバー価格・入手情報
+                          </div>
+                          {currentModalDetail.rainInfo.price && (
+                            <div>価格: <strong className="text-amber-300 font-mono">{currentModalDetail.rainInfo.price}</strong></div>
+                          )}
+                          {currentModalDetail.rainInfo.sources && currentModalDetail.rainInfo.sources.map((src, i) => (
+                            <div key={i} className="text-sky-300">・{src}</div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="text-center py-6 text-slate-500">詳細データがありません</div>
+                  )}
+                </>
+              ) : (
+                <div className="text-center py-8 text-slate-400">
+                  素材「{modalMaterialName}」の詳細情報が見つかりませんでした。
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

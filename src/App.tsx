@@ -248,7 +248,8 @@ export default function App() {
         </div>
       </header>
 
-      {/* 検索・フィルタバー */}
+      {/* 検索・フィルタバー （素材検索タブ選択時のみ表示） */}
+      {activeHeaderTab === 'materials' && (
       <div className="border-b border-slate-800 bg-slate-900/60 px-4 py-2 flex flex-wrap items-center gap-2.5 shrink-0">
         <div className="relative w-72">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -304,6 +305,7 @@ export default function App() {
           該当: <span className="text-amber-400 font-bold">{filteredMaterials.length.toLocaleString()}</span> 件
         </div>
       </div>
+      )}
 
       {/* メイン2ペインエリア */}
       <main className="flex-1 flex overflow-hidden">
