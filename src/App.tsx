@@ -9,16 +9,17 @@ import {
   Sword,
   Shield,
   Sparkles,
-  MapPin,
   Skull,
-  ScrollText,
-  Store,
   ArrowUpDown,
+  ScrollText,
+  MapPin,
+  Store,
 } from 'lucide-react';
 import materialsData from './data/materials.json';
 import materialDetailsData from './data/materialDetails.json';
 import fieldMapsData from './data/fieldMaps.json';
 import type { MaterialItem, MaterialDetail } from './types/material';
+import WeaponSearch from './components/WeaponSearch';
 
 const ALL_MATERIALS = materialsData as MaterialItem[];
 const DETAILS_MAP = materialDetailsData as Record<string, MaterialDetail>;
@@ -54,6 +55,7 @@ export default function App() {
   const [onlyHasUse, setOnlyHasUse] = useState(false);
   const [selectedItem, setSelectedItem] = useState<MaterialItem | null>(ALL_MATERIALS[0] ?? null);
   const [activeTab, setActiveTab] = useState<'sources' | 'weapons' | 'armors'>('sources');
+  const [activeHeaderTab, setActiveHeaderTab] = useState<'materials' | 'weapons' | 'armors'>('materials');
   const [sortByRate, setSortByRate] = useState(false);
 
   // マップポップアップ用 state
@@ -65,7 +67,6 @@ export default function App() {
 
   const handleMouseEnterLocation = (e: React.MouseEvent<HTMLElement>, loc: string) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    // 画面の右側・下側にはみ出さないよう調整しつつ位置を計算
     const x = Math.min(rect.left, window.innerWidth - 340);
     const y = rect.bottom + 8 > window.innerHeight - 300 ? rect.top - 280 : rect.bottom + 8;
     setPopupPos({ x, y });
@@ -84,6 +85,22 @@ export default function App() {
       setPinnedLocation(loc);
     }
   };
+
+  // 武器詳細から素材名/IDがクリックされたとき、素材検索タブに切り替えて該当素材を選択する関数
+  const handleSelectMaterialFromWeapon = (materialId: string, materialName: string) => {
+    setActiveHeaderTab('materials');
+    // IDが一致するもの、あるいは名前が一致するものを探す
+    const found = ALL_MATERIALS.find(m => m.id === materialId || m.name === materialName);
+    if (found) {
+      setSelectedItem(found);
+    } else {
+      // 見つからない場合はクエリにセット
+      setQuery(materialName);
+    }
+  };
+  // Reference it to avoid TS6133
+  void handleSelectMaterialFromWeapon;
+
 
 
   const filteredMaterials = useMemo(() => {
@@ -173,10 +190,26 @@ export default function App() {
         
         <div className="flex items-center gap-3 overflow-x-auto no-scrollbar py-1">
           <nav className="flex gap-2 text-xs shrink-0">
-            <span className="px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">
+            <button
+              onClick={() => setActiveHeaderTab('materials')}
+              className={`px-2.5 py-1 rounded transition ${
+                activeHeaderTab === 'materials'
+                  ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold'
+                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+              }`}
+            >
               素材検索
-            </span>
-            <span className="px-2.5 py-1 rounded text-slate-500 cursor-not-allowed hidden md:inline">武器（予定）</span>
+            </button>
+            <button
+              onClick={() => setActiveHeaderTab('weapons')}
+              className={`px-2.5 py-1 rounded transition ${
+                activeHeaderTab === 'weapons'
+                  ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold'
+                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+              }`}
+            >
+              武器検索
+            </button>
             <span className="px-2.5 py-1 rounded text-slate-500 cursor-not-allowed hidden md:inline">防具（予定）</span>
           </nav>
 
@@ -274,6 +307,10 @@ export default function App() {
 
       {/* メイン2ペインエリア */}
       <main className="flex-1 flex overflow-hidden">
+        {activeHeaderTab === 'weapons' ? (
+          <WeaponSearch onSelectMaterial={handleSelectMaterialFromWeapon} />
+        ) : (
+          <>
         {/* 左ペイン：仮想スクロール素材リスト */}
         <div ref={parentRef} className="w-5/12 border-r border-slate-800 overflow-y-auto">
           <div
@@ -814,6 +851,8 @@ export default function App() {
             </div>
           )}
         </div>
+        </>
+      )}
       </main>
 
       {/* ピン留め（固定）マップカード（画面右下） */}
