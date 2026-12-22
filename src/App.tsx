@@ -308,7 +308,12 @@ export default function App() {
       {/* メイン2ペインエリア */}
       <main className="flex-1 flex overflow-hidden">
         {activeHeaderTab === 'weapons' ? (
-          <WeaponSearch onSelectMaterial={handleSelectMaterialFromWeapon} />
+          <WeaponSearch
+            onSelectMaterial={handleSelectMaterialFromWeapon}
+            onSelectTab={(tab) => {
+              if (tab === 'material') setActiveHeaderTab('materials');
+            }}
+          />
         ) : (
           <>
         {/* 左ペイン：仮想スクロール素材リスト */}

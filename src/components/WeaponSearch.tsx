@@ -55,9 +55,10 @@ const SHARPNESS_LABELS = ['赤', '橙', '黄', '緑', '青', '白', '紫', '空'
 
 interface WeaponSearchProps {
   onSelectMaterial?: (materialId: string, materialName: string) => void;
+  onSelectTab?: (tab: string) => void;
 }
 
-export default function WeaponSearch({ onSelectMaterial: _onSelectMaterial }: WeaponSearchProps) {
+export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSearchProps) {
 
   const [selectedWeaponType, setSelectedWeaponType] = useState<string>('片手剣');
   const [query, setQuery] = useState<string>('');
@@ -130,32 +131,45 @@ export default function WeaponSearch({ onSelectMaterial: _onSelectMaterial }: We
       setSelectedWeapon(found);
     }
   };
-  void handleSelectWeaponByIdOrHref;
 
-  const renderSharpnessBar = (sharpnessArr: number[]) => {
-    if (!sharpnessArr || sharpnessArr.length === 0) return <span className="text-slate-500 text-xs">-</span>;
+  const renderSharpnessBar = (sharpnessArr: number[], label: string) => {
+    if (!sharpnessArr || sharpnessArr.length === 0) {
+      return (
+        <div className="flex items-center justify-between text-xs text-slate-400 py-1">
+          <span className="w-24 text-[11px] text-slate-500">{label}</span>
+          <span className="text-slate-600">-</span>
+        </div>
+      );
+    }
     const total = sharpnessArr.reduce((acc, val) => acc + val, 0);
     if (total <= 0) {
-      return <div className="h-3 w-full bg-slate-800 rounded"></div>;
+      return (
+        <div className="flex items-center justify-between text-xs text-slate-400 py-1">
+          <span className="w-24 text-[11px] text-slate-500">{label}</span>
+          <div className="flex-1 h-3.5 bg-slate-900 rounded"></div>
+        </div>
+      );
     }
 
     return (
-      <div className="flex h-3.5 w-full bg-slate-900 rounded overflow-hidden border border-slate-700 shadow-inner">
-        {sharpnessArr.map((val, idx) => {
-          if (val <= 0) return null;
-          return (
-            <div
-              key={idx}
-              className={`${SHARPNESS_COLORS[idx] || 'bg-slate-650'} h-full transition-all`}
-              style={{ width: `${Math.max(val, 2)}px`, flexGrow: val, minWidth: val > 0 ? '4px' : '0' }}
-              title={`${SHARPNESS_LABELS[idx]}: ${val}`}
-            />
-          );
-        })}
+      <div className="flex items-center gap-2 text-xs py-1">
+        <span className="w-24 text-[11px] text-slate-400 shrink-0">{label}</span>
+        <div className="flex flex-1 h-3.5 bg-slate-950 rounded overflow-hidden border border-slate-800 shadow-inner">
+          {sharpnessArr.map((val, idx) => {
+            if (val <= 0) return null;
+            return (
+              <div
+                key={idx}
+                className={`${SHARPNESS_COLORS[idx] || 'bg-slate-650'} h-full transition-all`}
+                style={{ width: `${Math.max(val, 3)}px`, flexGrow: val, minWidth: val > 0 ? '4px' : '0' }}
+                title={`${SHARPNESS_LABELS[idx]}: ${val}`}
+              />
+            );
+          })}
+        </div>
       </div>
     );
   };
-  void renderSharpnessBar;
 
 
   return (
@@ -341,6 +355,139 @@ export default function WeaponSearch({ onSelectMaterial: _onSelectMaterial }: We
                   </div>
                 </div>
               </div>
+
+              {/* 斬れ味ゲージ */}
+              <div className="p-3.5 rounded bg-slate-900 border border-slate-800">
+                <h3 className="text-xs font-bold text-slate-300 mb-2">斬れ味ゲージ</h3>
+                <div className="space-y-1">
+                  {renderSharpnessBar(selectedWeapon.sharpness, '通常時')}
+                  {renderSharpnessBar(selectedWeapon.sharpnessPlus1, '斬れ味レベル+1')}
+                </div>
+              </div>
+
+              {/* 生産・強化素材 */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div className="p-3.5 rounded bg-slate-900 border border-slate-800">
+                  <h3 className="text-xs font-bold text-slate-300 mb-2">生産素材</h3>
+                  {selectedWeapon.craftMaterials && selectedWeapon.craftMaterials.length > 0 ? (
+                    <div className="space-y-1.5">
+                      {selectedWeapon.craftMaterials.map((mat, i) => (
+                        <div
+                          key={i}
+                          onClick={() => {
+                            if (onSelectMaterial) onSelectMaterial(mat.id, mat.name);
+                            if (onSelectTab) onSelectTab('material');
+                          }}
+                          className="flex items-center justify-between px-2.5 py-1.5 rounded bg-slate-950 hover:bg-slate-800/80 cursor-pointer transition text-xs border border-slate-800/80 group"
+                        >
+                          <span className="text-amber-300 group-hover:underline">{mat.name}</span>
+                          <span className="font-mono text-slate-400">×{mat.quantity}</span>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="text-xs text-slate-500 py-2">生産不可 / 素材データなし</div>
+                  )}
+                </div>
+
+                <div className="p-3.5 rounded bg-slate-900 border border-slate-800">
+                  <h3 className="text-xs font-bold text-slate-300 mb-2">強化素材</h3>
+                  {selectedWeapon.upgradeMaterials && selectedWeapon.upgradeMaterials.length > 0 ? (
+                    <div className="space-y-1.5">
+                      {selectedWeapon.upgradeMaterials.map((mat, i) => (
+                        <div
+                          key={i}
+                          onClick={() => {
+                            if (onSelectMaterial) onSelectMaterial(mat.id, mat.name);
+                            if (onSelectTab) onSelectTab('material');
+                          }}
+                          className="flex items-center justify-between px-2.5 py-1.5 rounded bg-slate-950 hover:bg-slate-800/80 cursor-pointer transition text-xs border border-slate-800/80 group"
+                        >
+                          <span className="text-amber-300 group-hover:underline">{mat.name}</span>
+                          <span className="font-mono text-slate-400">×{mat.quantity}</span>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="text-xs text-slate-500 py-2">強化素材なし</div>
+                  )}
+                </div>
+              </div>
+              {/* 派生ルート */}
+              <div className="p-3.5 rounded bg-slate-900 border border-slate-800">
+                <h3 className="text-xs font-bold text-slate-300 mb-2">派生ルート</h3>
+                {selectedWeapon.paths && selectedWeapon.paths.length > 0 ? (
+                  <div className="flex flex-wrap gap-2">
+                    {selectedWeapon.paths.map((p, i) => (
+                      <button
+                        key={i}
+                        onClick={() => handleSelectWeaponByIdOrHref(p.href)}
+                        className="px-3 py-1.5 rounded bg-slate-950 hover:bg-amber-500/20 hover:text-amber-300 hover:border-amber-500/40 text-xs text-slate-200 border border-slate-800 transition font-medium flex items-center gap-1.5"
+                      >
+                        <span className="text-amber-400">↳</span> {p.text}
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="text-xs text-slate-500">派生先なし</div>
+                )}
+              </div>
+
+              {/* 説明文・備考 */}
+              <div className="p-3.5 rounded bg-slate-900 border border-slate-800 space-y-2">
+                <h3 className="text-xs font-bold text-slate-300">説明文</h3>
+                <p className="text-xs text-slate-300 leading-relaxed bg-slate-950 p-2.5 rounded border border-slate-800">
+                  {selectedWeapon.description || '説明文はありません。'}
+                </p>
+
+                {(selectedWeapon.reach || selectedWeapon.specialSkill || selectedWeapon.ammoInfo || selectedWeapon.melodyInfo || selectedWeapon.shellType || selectedWeapon.bottleInfo || selectedWeapon.shotType) && (
+                  <div className="pt-2 border-t border-slate-800 space-y-1.5 text-xs">
+                    <div className="text-[11px] font-bold text-amber-400 mb-1">武器固有情報</div>
+                    {selectedWeapon.reach && (
+                      <div className="flex gap-2">
+                        <span className="text-slate-400 w-20 shrink-0">リーチ:</span>
+                        <span className="text-slate-200">{selectedWeapon.reach}</span>
+                      </div>
+                    )}
+                    {selectedWeapon.specialSkill && (
+                      <div className="flex gap-2">
+                        <span className="text-slate-400 w-20 shrink-0">特殊効果/スキル:</span>
+                        <span className="text-slate-200">{selectedWeapon.specialSkill}</span>
+                      </div>
+                    )}
+                    {selectedWeapon.ammoInfo && (
+                      <div className="flex gap-2">
+                        <span className="text-slate-400 w-20 shrink-0">弾薬情報:</span>
+                        <span className="text-slate-200">{selectedWeapon.ammoInfo}</span>
+                      </div>
+                    )}
+                    {selectedWeapon.melodyInfo && (
+                      <div className="flex gap-2">
+                        <span className="text-slate-400 w-20 shrink-0">音色効果:</span>
+                        <span className="text-slate-200">{selectedWeapon.melodyInfo}</span>
+                      </div>
+                    )}
+                    {selectedWeapon.shellType && (
+                      <div className="flex gap-2">
+                        <span className="text-slate-400 w-20 shrink-0">砲撃タイプ:</span>
+                        <span className="text-slate-200">{selectedWeapon.shellType}</span>
+                      </div>
+                    )}
+                    {selectedWeapon.bottleInfo && (
+                      <div className="flex gap-2">
+                        <span className="text-slate-400 w-20 shrink-0">ビン情報:</span>
+                        <span className="text-slate-200">{selectedWeapon.bottleInfo}</span>
+                      </div>
+                    )}
+                    {selectedWeapon.shotType && (
+                      <div className="flex gap-2">
+                        <span className="text-slate-400 w-20 shrink-0">射撃タイプ:</span>
+                        <span className="text-slate-200">{selectedWeapon.shotType}</span>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
             </div>
           ) : (
             <div className="h-full flex items-center justify-center text-slate-500 text-sm">
@@ -352,4 +499,5 @@ export default function WeaponSearch({ onSelectMaterial: _onSelectMaterial }: We
     </div>
   );
 }
+
 
