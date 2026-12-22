@@ -129,6 +129,173 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
     return ALL_WEAPONS.find(w => w.weaponType === '片手剣') ?? ALL_WEAPONS[0] ?? null;
   });
 
+  const { weaponMap, parentMap, childrenMap } = useMemo(() => {
+    const wMap = new Map<string, WeaponItem>();
+    const pMap = new Map<string, string[]>(); // childCompositeKey -> parentCompositeKeys
+    const cMap = new Map<string, string[]>(); // parentCompositeKey -> childCompositeKeys
+
+    // ファイル名（htm名）から武器種へのマッピング
+    const htmToWeaponType: Record<string, string> = {
+      'katate': '片手剣',
+      'souken': '双剣',
+      'daitou': '大剣',
+      'taitou': '太刀',
+      'hammer': 'ハンマー',
+      'syuryu': '狩猟笛',
+      'lance': 'ランス',
+      'gunlance': 'ガンランス',
+      'slash': 'スラッシュアックスF',
+      'senryu': '穿龍棍',
+      'magnet': 'マグネットスパイク',
+      'light': 'ライトボウガン',
+      'heavy': 'ヘビィボウガン',
+      'yumi': '弓',
+    };
+
+    ALL_WEAPONS.forEach(w => {
+      const compositeKey = `${w.weaponType}:${w.id}`;
+      wMap.set(compositeKey, w);
+    });
+
+    ALL_WEAPONS.forEach(w => {
+      if (w.paths) {
+        w.paths.forEach(p => {
+          const currentKey = `${w.weaponType}:${w.id}`;
+          const text = p.text || '';
+          const href = p.href || '';
+
+          // href から他武器種ファイル名とIDを抽出するパターン (例: souken.htm#100EA)
+          let targetWeaponType = w.weaponType;
+          let targetId = '';
+
+          if (href.includes('.htm#')) {
+            const parts = href.split('.htm#');
+            const htmName = parts[0].toLowerCase();
+            targetId = parts[1];
+            if (htmToWeaponType[htmName]) {
+              targetWeaponType = htmToWeaponType[htmName];
+            }
+          } else if (href.startsWith('#')) {
+            targetId = href.replace(/^#/, '');
+          }
+
+          if (!targetId) return;
+          const targetKey = `${targetWeaponType}:${targetId}`;
+
+          if (!wMap.has(targetKey)) return;
+
+          // path.text が "→" で始まるものは「派生先（子）」
+          // path.text が "←" で終わる（または含まれる）ものは「強化元（親）」
+          if (text.startsWith('→')) {
+            // w の子（派生先）が targetKey
+            const children = cMap.get(currentKey) || [];
+            if (!children.includes(targetKey)) {
+              children.push(targetKey);
+            }
+            cMap.set(currentKey, children);
+
+            const parents = pMap.get(targetKey) || [];
+            if (!parents.includes(currentKey)) {
+              parents.push(currentKey);
+            }
+            pMap.set(targetKey, parents);
+          } else if (text.endsWith('←') || text.includes('←')) {
+            // w の親（強化元）が targetKey
+            const parents = pMap.get(currentKey) || [];
+            if (!parents.includes(targetKey)) {
+              parents.push(targetKey);
+            }
+            pMap.set(currentKey, parents);
+
+            const children = cMap.get(targetKey) || [];
+            if (!children.includes(currentKey)) {
+              children.push(currentKey);
+            }
+            cMap.set(targetKey, children);
+          }
+        });
+      }
+    });
+
+    return { weaponMap: wMap, parentMap: pMap, childrenMap: cMap };
+  }, []);
+
+  interface TreeNode {
+    weapon: WeaponItem;
+    depth: number;
+    prefix: string;
+    isCurrent: boolean;
+  }
+
+  const weaponTreeNodes = useMemo(() => {
+    if (!selectedWeapon) return [];
+
+    const selectedKey = `${selectedWeapon.weaponType}:${selectedWeapon.id}`;
+
+    // 1. 現在の武器から親を辿って最上位ルートをすべて特定（無限ループ防止のため visited 使用）
+    const rootKeys = new Set<string>();
+    const findRoots = (currKey: string, visited: Set<string>) => {
+      if (visited.has(currKey)) return;
+      visited.add(currKey);
+      const parents = parentMap.get(currKey);
+      if (!parents || parents.length === 0) {
+        rootKeys.add(currKey);
+      } else {
+        parents.forEach(pKey => findRoots(pKey, visited));
+      }
+    };
+    findRoots(selectedKey, new Set<string>());
+
+    if (rootKeys.size === 0) {
+      rootKeys.add(selectedKey);
+    }
+
+    // 2. 各ルートから再帰的に下方向へ展開し、ツリーノードを構築（最大200件上限の安全弁付き）
+    const nodes: TreeNode[] = [];
+    const visitedNodes = new Set<string>();
+    const MAX_TREE_NODES = 200;
+
+    const traverse = (currKey: string, prefixSegments: boolean[]) => {
+      if (nodes.length >= MAX_TREE_NODES) return;
+      if (visitedNodes.has(currKey)) return;
+      visitedNodes.add(currKey);
+
+      const weapon = weaponMap.get(currKey);
+      if (!weapon) return;
+
+      // 罫線プレフィックスの構築（等幅フォントで綺麗に階段状に繋がるようにする）
+      let prefixStr = '';
+      for (let i = 0; i < prefixSegments.length - 1; i++) {
+        prefixStr += prefixSegments[i] ? '│ ' : '　';
+      }
+      if (prefixSegments.length > 0) {
+        prefixStr += prefixSegments[prefixSegments.length - 1] ? '├─' : '└─';
+      }
+
+      nodes.push({
+        weapon,
+        depth: prefixSegments.length,
+        prefix: prefixStr,
+        isCurrent: `${weapon.weaponType}:${weapon.id}` === selectedKey,
+      });
+
+      const children = childrenMap.get(currKey) || [];
+      children.forEach((childKey, idx) => {
+        if (nodes.length >= MAX_TREE_NODES) return;
+        const isLast = idx === children.length - 1;
+        traverse(childKey, [...prefixSegments, !isLast]);
+      });
+    };
+
+    rootKeys.forEach(rKey => {
+      if (nodes.length < MAX_TREE_NODES) {
+        traverse(rKey, []);
+      }
+    });
+
+    return nodes;
+  }, [selectedWeapon, weaponMap, parentMap, childrenMap]);
+
   const parentRef = useRef<HTMLDivElement>(null);
 
   const elementOptions = useMemo(() => {
@@ -218,14 +385,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
     }
   };
 
-  const handleSelectWeaponByIdOrHref = (href: string) => {
-    const cleanId = href.replace(/^#/, '');
-    const found = ALL_WEAPONS.find(w => w.id === cleanId);
-    if (found) {
-      setSelectedWeaponType(found.weaponType);
-      setSelectedWeapon(found);
-    }
-  };
+
 
   const renderSharpnessBar = (sharpnessArr: number[], label: string) => {
     if (!sharpnessArr || sharpnessArr.length === 0) {
@@ -567,23 +727,58 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                   )}
                 </div>
               </div>
-              {/* 派生ルート */}
-              <div className="p-3.5 rounded bg-slate-900 border border-slate-800">
-                <h3 className="text-xs font-bold text-slate-300 mb-2">派生ルート</h3>
-                {selectedWeapon.paths && selectedWeapon.paths.length > 0 ? (
-                  <div className="flex flex-wrap gap-2">
-                    {selectedWeapon.paths.map((p, i) => (
-                      <button
-                        key={i}
-                        onClick={() => handleSelectWeaponByIdOrHref(p.href)}
-                        className="px-3 py-1.5 rounded bg-slate-950 hover:bg-amber-500/20 hover:text-amber-300 hover:border-amber-500/40 text-xs text-slate-200 border border-slate-800 transition font-medium flex items-center gap-1.5"
-                      >
-                        <span className="text-amber-400">↳</span> {p.text}
-                      </button>
-                    ))}
+              {/* 派生ルート（全階層ツリー表示） */}
+              <div className="p-3 rounded bg-slate-900 border border-slate-800 space-y-2">
+                <h3 className="text-xs font-bold text-slate-300 flex items-center justify-between">
+                  <span>派生ルート（全階層ツリー）</span>
+                  <span className="text-[10px] text-slate-400 font-normal">全 {weaponTreeNodes.length} 段階</span>
+                </h3>
+                {weaponTreeNodes.length > 0 ? (
+                  <div className="bg-slate-950 rounded border border-slate-800 p-1.5 max-h-72 overflow-y-auto space-y-0.5 font-mono text-xs">
+                    {weaponTreeNodes.map((node) => {
+                      const w = node.weapon;
+                      const isCurrent = node.isCurrent;
+                      const rate = getWeaponAttackRate(w);
+                      return (
+                        <div
+                          key={`${w.weaponType}:${w.id}`}
+                          onClick={() => {
+                            setSelectedWeaponType(w.weaponType);
+                            setSelectedWeapon(w);
+                          }}
+                          className={`flex items-center justify-between px-2 py-1 rounded cursor-pointer transition ${
+                            isCurrent
+                              ? 'bg-amber-500/25 border border-amber-500/60 text-amber-300 font-bold shadow'
+                              : 'hover:bg-slate-900 text-slate-300 font-normal border border-transparent'
+                          }`}
+                        >
+                          <div className="flex items-center gap-1.5 truncate">
+                            <span className="text-slate-400 whitespace-nowrap text-[11px] select-none font-mono">
+                              {node.prefix}
+                            </span>
+                            <span className="px-1 py-0.5 rounded bg-slate-900 text-amber-400 text-[10px] shrink-0 font-mono">
+                              R{w.rarity}
+                            </span>
+                            <span className="px-1 py-0.5 rounded bg-slate-900 text-sky-300 text-[10px] shrink-0">
+                              {w.weaponType}
+                            </span>
+                            <span className="truncate hover:underline">{w.name}</span>
+                            {isCurrent && (
+                              <span className="px-1.5 py-0.2 rounded bg-amber-400 text-slate-950 text-[9px] font-bold shrink-0">
+                                選択中
+                              </span>
+                            )}
+                          </div>
+                          <div className="flex items-center gap-2.5 shrink-0 text-[11px] text-slate-400 font-mono">
+                            <span>攻:{w.attack} <span className="text-cyan-300">(倍:{rate})</span></span>
+                            {w.element && <span className="text-emerald-400">{w.element}</span>}
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
                 ) : (
-                  <div className="text-xs text-slate-500">派生先なし</div>
+                  <div className="text-xs text-slate-500">派生ルートデータなし</div>
                 )}
               </div>
 
