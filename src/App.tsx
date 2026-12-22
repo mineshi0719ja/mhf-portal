@@ -53,9 +53,30 @@ export default function App() {
   const [rarityFilter, setRarityFilter] = useState('すべて');
   const [onlyHasSource, setOnlyHasSource] = useState(false);
   const [onlyHasUse, setOnlyHasUse] = useState(false);
-  const [selectedItem, setSelectedItem] = useState<MaterialItem | null>(ALL_MATERIALS[0] ?? null);
+  // 初期URLパラメータ（?tab=materials&item=... など）の読み取り
+  const initialParams = useMemo(() => {
+    if (typeof window === 'undefined') return { tab: 'materials', itemId: null };
+    const params = new URLSearchParams(window.location.search);
+    return {
+      tab: params.get('tab') || 'materials',
+      itemId: params.get('item') || params.get('material'),
+    };
+  }, []);
+
+  const [selectedItem, setSelectedItem] = useState<MaterialItem | null>(() => {
+    if (initialParams.itemId) {
+      const found = ALL_MATERIALS.find(m => m.id === initialParams.itemId || m.name === initialParams.itemId);
+      if (found) return found;
+    }
+    return ALL_MATERIALS[0] ?? null;
+  });
+
   const [activeTab, setActiveTab] = useState<'sources' | 'weapons' | 'armors'>('sources');
-  const [activeHeaderTab, setActiveHeaderTab] = useState<'materials' | 'weapons' | 'armors'>('materials');
+  const [activeHeaderTab, setActiveHeaderTab] = useState<'materials' | 'weapons' | 'armors'>(() => {
+    if (initialParams.tab === 'weapons') return 'weapons';
+    if (initialParams.tab === 'materials') return 'materials';
+    return 'materials';
+  });
   const [sortByRate, setSortByRate] = useState(false);
 
   // マップポップアップ用 state

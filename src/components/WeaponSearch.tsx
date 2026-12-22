@@ -241,7 +241,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
       return (
         <div className="flex items-center justify-between text-xs text-slate-400 py-1">
           <span className="w-24 text-[11px] text-slate-500">{label}</span>
-          <div className="flex-1 h-3.5 bg-slate-900 rounded"></div>
+          <div className="w-[320px] sm:w-[400px] h-3.5 bg-slate-950 rounded border border-slate-800"></div>
         </div>
       );
     }
@@ -249,14 +249,15 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
     return (
       <div className="flex items-center gap-2 text-xs py-1">
         <span className="w-24 text-[11px] text-slate-400 shrink-0">{label}</span>
-        <div className="flex flex-1 h-3.5 bg-slate-950 rounded overflow-hidden border border-slate-800 shadow-inner">
+        <div className="w-[320px] sm:w-[400px] h-3.5 bg-slate-950 rounded overflow-hidden border border-slate-800 shadow-inner flex shrink-0">
           {sharpnessArr.map((val, idx) => {
             if (val <= 0) return null;
+            const widthPercent = (val / 400) * 100;
             return (
               <div
                 key={idx}
                 className={`${SHARPNESS_COLORS[idx] || 'bg-slate-650'} h-full transition-all`}
-                style={{ width: `${Math.max(val, 3)}px`, flexGrow: val, minWidth: val > 0 ? '4px' : '0' }}
+                style={{ width: `${widthPercent}%` }}
                 title={`${SHARPNESS_LABELS[idx]}: ${val}`}
               />
             );
@@ -675,12 +676,11 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                 {currentModalMaterialItem && onSelectMaterial && onSelectTab && (
                   <button
                     onClick={() => {
-                      onSelectMaterial(currentModalMaterialItem.id, currentModalMaterialItem.name);
-                      onSelectTab('material');
+                      window.open(`./?tab=materials&item=${encodeURIComponent(currentModalMaterialItem.id)}`, '_blank', 'noopener,noreferrer');
                       setModalMaterialId(null);
                     }}
                     className="px-2.5 py-1 rounded bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 text-xs font-bold transition flex items-center gap-1"
-                    title="素材タブに切り替えて詳しく見る"
+                    title="素材タブで詳しく開く"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                     素材タブで詳しく開く
