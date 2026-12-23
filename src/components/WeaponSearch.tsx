@@ -926,6 +926,74 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                 </div>
               </div>
 
+              {/* ヘッダー直下：全幅（1行丸々）の説明文・武器固有情報カード */}
+              <div className="p-3.5 rounded bg-slate-900 border border-slate-800 space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-xs font-bold text-slate-300">説明文・固有情報</h3>
+                  {selectedWeapon.reach && (
+                    <span className="bg-[#21262d] text-[#e6edf3] px-2 py-0.5 rounded text-[10px] font-bold font-mono">
+                      リーチ: {selectedWeapon.reach}
+                    </span>
+                  )}
+                </div>
+                <p className="text-xs text-slate-300 leading-relaxed bg-slate-950 p-2.5 rounded border border-slate-800">
+                  {selectedWeapon.description || '説明文はありません。'}
+                </p>
+
+                {(selectedWeapon.specialSkill || selectedWeapon.ammoInfo || selectedWeapon.melodyInfo || selectedWeapon.shellType || selectedWeapon.bottleInfo || selectedWeapon.shotType || selectedWeapon.recoilInfo || selectedWeapon.reloadInfo) && (
+                  <div className="pt-2 border-t border-slate-800 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-xs">
+                    {selectedWeapon.specialSkill && (
+                      <div className="flex gap-1.5 truncate">
+                        <span className="text-slate-400 shrink-0">特殊効果:</span>
+                        <span className="text-slate-200 truncate">{selectedWeapon.specialSkill}</span>
+                      </div>
+                    )}
+                    {selectedWeapon.ammoInfo && (
+                      <div className="flex gap-1.5 truncate">
+                        <span className="text-slate-400 shrink-0">弾薬情報:</span>
+                        <span className="text-slate-200 truncate">{selectedWeapon.ammoInfo}</span>
+                      </div>
+                    )}
+                    {selectedWeapon.melodyInfo && (
+                      <div className="flex gap-1.5 truncate">
+                        <span className="text-slate-400 shrink-0">音色効果:</span>
+                        <span className="text-slate-200 truncate">{selectedWeapon.melodyInfo}</span>
+                      </div>
+                    )}
+                    {selectedWeapon.shellType && (
+                      <div className="flex gap-1.5 truncate">
+                        <span className="text-slate-400 shrink-0">砲撃タイプ:</span>
+                        <span className="text-slate-200 truncate">{selectedWeapon.shellType}</span>
+                      </div>
+                    )}
+                    {selectedWeapon.bottleInfo && (
+                      <div className="flex gap-1.5 truncate">
+                        <span className="text-slate-400 shrink-0">ビン情報:</span>
+                        <span className="text-slate-200 truncate">{selectedWeapon.bottleInfo}</span>
+                      </div>
+                    )}
+                    {selectedWeapon.shotType && (
+                      <div className="flex gap-1.5 truncate">
+                        <span className="text-slate-400 shrink-0">射撃タイプ:</span>
+                        <span className="text-slate-200 truncate">{selectedWeapon.shotType}</span>
+                      </div>
+                    )}
+                    {selectedWeapon.recoilInfo && (
+                      <div className="flex gap-1.5 truncate">
+                        <span className="text-slate-400 shrink-0">反動:</span>
+                        <span className="text-slate-200 truncate">{selectedWeapon.recoilInfo}</span>
+                      </div>
+                    )}
+                    {selectedWeapon.reloadInfo && (
+                      <div className="flex gap-1.5 truncate">
+                        <span className="text-slate-400 shrink-0">リロード:</span>
+                        <span className="text-slate-200 truncate">{selectedWeapon.reloadInfo}</span>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+
               {/* 基本ステータス（攻撃力・会心率・属性・4分類スロット） */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 <div className="p-2.5 rounded bg-slate-900 border border-slate-800 text-center">
@@ -955,63 +1023,9 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                 </div>
               </div>
 
-              {/* 3カラムグリッド (1:説明文・武器固有情報 / 2:生産素材 / 3:強化素材) */}
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                {/* 1列目: 説明文・武器固有情報 */}
-                <div className="p-3.5 rounded bg-slate-900 border border-slate-800 space-y-2.5 h-fit">
-                  <h3 className="text-xs font-bold text-slate-300">説明文・固有情報</h3>
-                  <p className="text-xs text-slate-300 leading-relaxed bg-slate-950 p-2.5 rounded border border-slate-800">
-                    {selectedWeapon.description || '説明文はありません。'}
-                  </p>
+              {/* 生産素材・強化素材の2カラム (grid-cols-1 md:grid-cols-2 gap-4) */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 
-                  {(selectedWeapon.reach || selectedWeapon.specialSkill || selectedWeapon.ammoInfo || selectedWeapon.melodyInfo || selectedWeapon.shellType || selectedWeapon.bottleInfo || selectedWeapon.shotType) && (
-                    <div className="pt-2 border-t border-slate-800 space-y-1.5 text-xs">
-                      <div className="text-[11px] font-bold text-amber-400 mb-1">武器固有情報・詳細</div>
-                      {selectedWeapon.reach && (
-                        <div className="flex gap-2">
-                          <span className="text-slate-400 w-20 shrink-0">リーチ:</span>
-                          <span className="text-slate-200">{selectedWeapon.reach}</span>
-                        </div>
-                      )}
-                      {selectedWeapon.specialSkill && (
-                        <div className="flex gap-2">
-                          <span className="text-slate-400 w-20 shrink-0">特殊効果:</span>
-                          <span className="text-slate-200">{selectedWeapon.specialSkill}</span>
-                        </div>
-                      )}
-                      {selectedWeapon.ammoInfo && (
-                        <div className="flex gap-2">
-                          <span className="text-slate-400 w-20 shrink-0">弾薬情報:</span>
-                          <span className="text-slate-200">{selectedWeapon.ammoInfo}</span>
-                        </div>
-                      )}
-                      {selectedWeapon.melodyInfo && (
-                        <div className="flex gap-2">
-                          <span className="text-slate-400 w-20 shrink-0">音色効果:</span>
-                          <span className="text-slate-200">{selectedWeapon.melodyInfo}</span>
-                        </div>
-                      )}
-                      {selectedWeapon.shellType && (
-                        <div className="flex gap-2">
-                          <span className="text-slate-400 w-20 shrink-0">砲撃タイプ:</span>
-                          <span className="text-slate-200">{selectedWeapon.shellType}</span>
-                        </div>
-                      )}
-                      {selectedWeapon.bottleInfo && (
-                        <div className="flex gap-2">
-                          <span className="text-slate-400 w-20 shrink-0">ビン情報:</span>
-                          <span className="text-slate-200">{selectedWeapon.bottleInfo}</span>
-                        </div>
-                      )}
-                      {selectedWeapon.shotType && (
-                        <div className="flex gap-2">
-                          <span className="text-slate-400 w-20 shrink-0">射撃タイプ:</span>
-                          <span className="text-slate-200">{selectedWeapon.shotType}</span>
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </div>
 
                 {/* 2列目: 生産素材カード */}
                 <div className="p-3.5 rounded bg-slate-900 border border-slate-800 h-fit">
