@@ -92,7 +92,8 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
   const [query, setQuery] = useState<string>('');
   const [rarityFilter, setRarityFilter] = useState<string>('すべて');
   const [categoryFilter, setCategoryFilter] = useState<string>('すべて'); 
-  // 'すべて' | '辿異武器' | '辿異進化武器' | 'G級進化武器' | '進化武器' | '始種武器' | '烈種武器' | '覇種武器' | '天嵐武器' | '剛種武器' | '遷悠武器' | 'G級技巧武器' | '祈歌武器' | 'G級武器' | '通常武器' | '生産可能' | '最終強化'
+  // 'すべて' | '辿異武器' | '辿異進化武器' | 'G級進化武器' | '進化武器' | '始種武器' | '烈種武器' | '覇種武器' | '天嵐武器' | '剛種武器' | '遷悠武器' | 'G級技巧武器' | '祈歌武器' | 'G級武器' | '通常武器'
+  const [weaponStatusFilter, setWeaponStatusFilter] = useState<string>('すべて'); // 'すべて' | '生産可能' | '最終強化'
   const [elementFilter, setElementFilter] = useState<string>('すべて');
   const [statusFilter, setStatusFilter] = useState<string>('すべて'); // 'すべて' | '毒' | '麻痺' | '睡眠' | '爆破'
   void setStatusFilter;
@@ -495,16 +496,19 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
         if (!matchedAnySource) return false;
       }
 
-      // 種類（旧：区分）フィルタ
-      if (categoryFilter === '生産可能') {
+      // 状態フィルタ ('すべて' | '生産可能' | '最終強化')
+      if (weaponStatusFilter === '生産可能') {
         const hasCraft = w.craftMaterials && w.craftMaterials.length > 0;
         const isRootOrCraftable = hasCraft || (!parentMap.has(`${w.weaponType}:${w.id}`) || parentMap.get(`${w.weaponType}:${w.id}`)?.length === 0);
         if (!isRootOrCraftable) return false;
-      } else if (categoryFilter === '最終強化') {
+      } else if (weaponStatusFilter === '最終強化') {
         const children = childrenMap.get(`${w.weaponType}:${w.id}`) || [];
         const isTerminal = children.length === 0;
         if (!isTerminal) return false;
-      } else if (categoryFilter !== 'すべて') {
+      }
+
+      // 種類（旧：区分）フィルタ
+      if (categoryFilter !== 'すべて') {
         const textToMatch = `${w.rank || ''} ${w.description || ''} ${w.specialSkill || ''}`;
         if (!textToMatch.includes(categoryFilter)) {
           // 個別の例外的なレア度やランクによるフォールバック判定
@@ -574,7 +578,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
     }
 
     return list;
-  }, [selectedWeaponType, query, rarityFilter, elementFilter, categoryFilter, reachFilter, slotsFilter, targetSpecialSkill, targetFounderSkill, sortBy, parentMap, childrenMap]);
+  }, [selectedWeaponType, query, rarityFilter, elementFilter, categoryFilter, weaponStatusFilter, reachFilter, slotsFilter, targetSpecialSkill, targetFounderSkill, sortBy, parentMap, childrenMap]);
 
   // リストの項目（武器 or 境界バー）を構築する配列
   const virtualListItems = useMemo(() => {
@@ -690,6 +694,17 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
             <option value="祈歌武器">祈歌武器</option>
             <option value="G級武器">G級武器</option>
             <option value="通常武器">通常武器</option>
+          </select>
+        </div>
+
+        <div className="flex items-center gap-1.5 text-xs">
+          <span className="text-slate-400">状態:</span>
+          <select
+            value={weaponStatusFilter}
+            onChange={(e) => setWeaponStatusFilter(e.target.value)}
+            className="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-400"
+          >
+            <option value="すべて">すべて</option>
             <option value="生産可能">生産可能</option>
             <option value="最終強化">最終強化</option>
           </select>
