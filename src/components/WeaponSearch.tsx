@@ -22,6 +22,7 @@ export interface WeaponItem {
   id: string;
   name: string;
   weaponType: string;
+  category?: string;
   paths?: Array<{ href: string; text: string }>;
   rarity: number;
   attack: number;
@@ -123,17 +124,58 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
 
   const renderSlotsView = (w: WeaponItem & { category?: string }) => {
     const s = Math.max(0, Math.min(3, w.slots));
-    const cat = w.category || '';
-    const r = w.rank || '';
+    const fullRowText = `${w.name || ''} ${w.description || ''} ${w.rank || ''} ${w.specialSkill || ''} ${(w as any).zenithSkill || ''} ${w.category || (w as any).category || ''}`;
+    const rank = w.rank || '';
 
-    // ① 辿異武器・辿異進化武器
-    const isTaïou = cat.includes('辿異') || /GR[2-9]\d{2}/.test(r) || w.rarity >= 100;
-    
-    // ② 遷悠武器のみ
-    const isSenyū = cat.includes('遷悠') || r === 'GR100';
+    let computedCategory = '通常武器';
+    if (fullRowText.includes('辿異進化')) {
+      computedCategory = '辿異進化武器';
+    } else if (
+      fullRowText.includes('≪辿異') ||
+      (fullRowText.includes('辿異') && rank.startsWith('GR') && rank !== 'GR' && ['200', '300', '400', '500', '600', '800'].some(n => rank.includes(n)))
+    ) {
+      computedCategory = '辿異武器';
+    } else if (fullRowText.includes('遷悠')) {
+      computedCategory = '遷悠武器';
+    } else if (fullRowText.includes('始種')) {
+      computedCategory = '始種武器';
+    } else if (fullRowText.includes('烈種')) {
+      computedCategory = '烈種武器';
+    } else if (fullRowText.includes('覇種')) {
+      computedCategory = '覇種武器';
+    } else if (fullRowText.includes('天嵐')) {
+      computedCategory = '天嵐武器';
+    } else if (fullRowText.includes('剛種')) {
+      computedCategory = '剛種武器';
+    } else if (fullRowText.includes('祈歌')) {
+      computedCategory = '祈歌武器';
+    } else if (fullRowText.includes('G級進化') || fullRowText.includes('Ｇ級進化')) {
+      computedCategory = 'G級進化武器';
+    } else if (fullRowText.includes('G級技巧') || fullRowText.includes('Ｇ級技巧')) {
+      computedCategory = 'G級技巧武器';
+    } else if (fullRowText.includes('G級') || fullRowText.includes('Ｇ級') || w.rarity >= 20 || rank.startsWith('GR') || rank === 'GR') {
+      computedCategory = 'G級武器';
+    } else if (fullRowText.includes('進化')) {
+      computedCategory = '進化武器';
+    }
 
-    // ③ G級武器・G級進化武器・祈歌武器
-    const isGClass = cat.includes('G級') || cat.includes('Ｇ級') || cat.includes('祈歌') || r === 'GR';
+    const isTaïou = computedCategory === '辿異武器' || computedCategory === '辿異進化武器';
+    const isSenyū = computedCategory === '遷悠武器' || rank === 'GR100';
+    const isGClass = computedCategory === 'G級武器' || computedCategory === 'G級進化武器' || computedCategory === 'G級技巧武器' || computedCategory === '祈歌武器' || rank === 'GR';
+    const isHREvolution = computedCategory === '進化武器';
+
+    // ④ HR進化武器（無印進化）は通常スロット扱いに
+    if (isHREvolution) {
+      if (s === 0) return <span className="text-slate-500 font-mono">-</span>;
+      return (
+        <span className="inline-flex items-center gap-1 font-mono text-xs text-[#e2e8f0]" title="装飾品スロット">
+          <span className="text-slate-400 font-sans text-[11px] mr-0.5">スロ:</span>
+          {Array.from({ length: s }).map((_, i) => (
+            <span key={i} className="text-[#e2e8f0] font-sans">○</span>
+          ))}
+        </span>
+      );
+    }
 
     // 1. 辿異・辿異進化
     if (isTaïou) {
@@ -508,25 +550,44 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
 
       // 種類（旧：区分）フィルタ
       if (categoryFilter !== 'すべて') {
-        const textToMatch = `${w.rank || ''} ${w.description || ''} ${w.specialSkill || ''}`;
-        
-        if (categoryFilter === '辿異武器') {
-          const hasSpecialSkill = !!(w.specialSkill && w.specialSkill.trim());
-          const isGR200to800 = /GR(200|400|600|800)/.test(w.rank || '');
-          const hasTaïouText = textToMatch.includes('辿異武器') || textToMatch.includes('辿異');
-          if (!(hasSpecialSkill || isGR200to800 || hasTaïouText)) return false;
-        } else if (categoryFilter === '辿異進化武器') {
-          if (!textToMatch.includes('辿異進化')) return false;
-        } else if (!textToMatch.includes(categoryFilter)) {
-          // 個別の例外的なレア度やランクによるフォールバック判定
-          if (categoryFilter === '始種武器' && !(w.rank?.includes('始種'))) return false;
-          if (categoryFilter === '烈種武器' && !(w.rank?.includes('烈種'))) return false;
-          if (categoryFilter === '覇種武器' && !(w.rank?.includes('覇種'))) return false;
-          if (categoryFilter === '天嵐武器' && !(w.rank?.includes('天嵐'))) return false;
-          if (categoryFilter === '剛種武器' && !(w.rank?.includes('剛種'))) return false;
-          if (categoryFilter === '遷悠武器' && !(w.rank?.includes('遷悠'))) return false;
-          if (categoryFilter === 'G級武器' && !(w.rank?.includes('Ｇ') || w.rank?.includes('G') || w.rarity >= 20)) return false;
-          if (categoryFilter === '通常武器' && (w.rank?.includes('辿異') || w.rank?.includes('始種') || w.rank?.includes('G'))) return false;
+        const fullRowText = `${w.name || ''} ${w.description || ''} ${w.rank || ''} ${w.specialSkill || ''} ${(w as any).zenithSkill || ''} ${w.category || (w as any).category || ''}`;
+        const rank = w.rank || '';
+
+        // 公式ビルドスクリプトと同一の正確な判定順序
+        let computedCategory = '通常武器';
+        if (fullRowText.includes('辿異進化')) {
+          computedCategory = '辿異進化武器';
+        } else if (
+          fullRowText.includes('≪辿異') ||
+          (fullRowText.includes('辿異') && rank.startsWith('GR') && rank !== 'GR' && ['200', '300', '400', '500', '600', '800'].some(n => rank.includes(n)))
+        ) {
+          computedCategory = '辿異武器';
+        } else if (fullRowText.includes('遷悠')) {
+          computedCategory = '遷悠武器';
+        } else if (fullRowText.includes('始種')) {
+          computedCategory = '始種武器';
+        } else if (fullRowText.includes('烈種')) {
+          computedCategory = '烈種武器';
+        } else if (fullRowText.includes('覇種')) {
+          computedCategory = '覇種武器';
+        } else if (fullRowText.includes('天嵐')) {
+          computedCategory = '天嵐武器';
+        } else if (fullRowText.includes('剛種')) {
+          computedCategory = '剛種武器';
+        } else if (fullRowText.includes('祈歌')) {
+          computedCategory = '祈歌武器';
+        } else if (fullRowText.includes('G級進化') || fullRowText.includes('Ｇ級進化')) {
+          computedCategory = 'G級進化武器';
+        } else if (fullRowText.includes('G級技巧') || fullRowText.includes('Ｇ級技巧')) {
+          computedCategory = 'G級技巧武器';
+        } else if (fullRowText.includes('G級') || fullRowText.includes('Ｇ級') || w.rarity >= 20 || rank.startsWith('GR') || rank === 'GR') {
+          computedCategory = 'G級武器';
+        } else if (fullRowText.includes('進化')) {
+          computedCategory = '進化武器';
+        }
+
+        if (computedCategory !== categoryFilter) {
+          return false;
         }
       }
 
