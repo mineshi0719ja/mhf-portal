@@ -96,7 +96,6 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
   const [weaponStatusFilter, setWeaponStatusFilter] = useState<string>('すべて'); // 'すべて' | '生産可能' | '最終強化'
   const [elementFilter, setElementFilter] = useState<string>('すべて');
   const [statusFilter, setStatusFilter] = useState<string>('すべて'); // 'すべて' | '毒' | '麻痺' | '睡眠' | '爆破'
-  void setStatusFilter;
   const [sourceFilters, setSourceFilters] = useState<Record<string, boolean>>({
     通常: false,
     猟団: false,
@@ -510,9 +509,16 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
       // 種類（旧：区分）フィルタ
       if (categoryFilter !== 'すべて') {
         const textToMatch = `${w.rank || ''} ${w.description || ''} ${w.specialSkill || ''}`;
-        if (!textToMatch.includes(categoryFilter)) {
+        
+        if (categoryFilter === '辿異武器') {
+          const hasSpecialSkill = !!(w.specialSkill && w.specialSkill.trim());
+          const isGR200to800 = /GR(200|400|600|800)/.test(w.rank || '');
+          const hasTaïouText = textToMatch.includes('辿異武器') || textToMatch.includes('辿異');
+          if (!(hasSpecialSkill || isGR200to800 || hasTaïouText)) return false;
+        } else if (categoryFilter === '辿異進化武器') {
+          if (!textToMatch.includes('辿異進化')) return false;
+        } else if (!textToMatch.includes(categoryFilter)) {
           // 個別の例外的なレア度やランクによるフォールバック判定
-          if (categoryFilter === '辿異武器' && !(w.rarity >= 100 || w.rank?.includes('辿異'))) return false;
           if (categoryFilter === '始種武器' && !(w.rank?.includes('始種'))) return false;
           if (categoryFilter === '烈種武器' && !(w.rank?.includes('烈種'))) return false;
           if (categoryFilter === '覇種武器' && !(w.rank?.includes('覇種'))) return false;
@@ -578,7 +584,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
     }
 
     return list;
-  }, [selectedWeaponType, query, rarityFilter, elementFilter, categoryFilter, weaponStatusFilter, reachFilter, slotsFilter, targetSpecialSkill, targetFounderSkill, sortBy, parentMap, childrenMap]);
+  }, [selectedWeaponType, query, rarityFilter, elementFilter, statusFilter, categoryFilter, weaponStatusFilter, reachFilter, slotsFilter, targetSpecialSkill, targetFounderSkill, sortBy, parentMap, childrenMap]);
 
   // リストの項目（武器 or 境界バー）を構築する配列
   const virtualListItems = useMemo(() => {
@@ -722,6 +728,21 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                 {elem}
               </option>
             ))}
+          </select>
+        </div>
+
+        <div className="flex items-center gap-1.5 text-xs">
+          <span className="text-slate-400">状態異常:</span>
+          <select
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value)}
+            className="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-400"
+          >
+            <option value="すべて">すべて</option>
+            <option value="毒">毒</option>
+            <option value="麻痺">麻痺</option>
+            <option value="睡眠">睡眠</option>
+            <option value="爆破">爆破</option>
           </select>
         </div>
 
