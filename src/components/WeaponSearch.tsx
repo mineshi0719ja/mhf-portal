@@ -205,6 +205,21 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
     return ALL_MATERIALS.find(m => m.id === modalMaterialId || m.name === modalMaterialName) ?? null;
   }, [modalMaterialId, modalMaterialName]);
 
+  const maxSharpnessValue = useMemo(() => {
+    let max = 1;
+    ALL_WEAPONS.forEach(w => {
+      if (w.sharpness) {
+        const sum1 = w.sharpness.reduce((a, b) => a + b, 0);
+        if (sum1 > max) max = sum1;
+      }
+      if (w.sharpnessPlus1) {
+        const sum2 = w.sharpnessPlus1.reduce((a, b) => a + b, 0);
+        if (sum2 > max) max = sum2;
+      }
+    });
+    return max;
+  }, []);
+
   const currentModalDetail = useMemo(() => {
     if (!currentModalMaterialItem) return null;
     return DETAILS_MAP[currentModalMaterialItem.id] ?? null;
@@ -879,7 +894,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
 
                   {/* 斬れ味 or 遠距離情報 */}
                   {selectedWeapon.weaponType !== 'ライトボウガン' && selectedWeapon.weaponType !== 'ヘビィボウガン' && selectedWeapon.weaponType !== '弓' ? (
-                    <div className="w-[280px] sm:w-[320px] bg-[#0d1117] border border-[#30363d] rounded-[4px] px-[8px] py-[6px] space-y-1 shrink-0">
+                    <div className="w-[220px] sm:w-[260px] bg-[#0d1117] border border-[#30363d] rounded-[4px] px-[8px] py-[6px] space-y-1 shrink-0">
                       <div className="flex items-center justify-between text-[10px] text-[#8b949e]">
                         <span>切れ味 (上:通常 / 下:+1)</span>
                         {selectedWeapon.reach && <span className="bg-[#21262d] text-[#e6edf3] px-1.5 py-0.2 rounded text-[9px] font-bold">{selectedWeapon.reach}</span>}
@@ -890,7 +905,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                             if (!arr || arr.reduce((a, b) => a + b, 0) <= 0) return <div className="h-[7px] bg-[#3b4048]"></div>;
                             return (
                               <div className="h-[7px] bg-[#3b4048] flex shrink-0 overflow-hidden">
-                                {arr.map((val, idx) => val <= 0 ? null : <div key={idx} className="h-full" style={{ width: `${(val / 400) * 100}%`, backgroundColor: SHARPNESS_COLORS[idx] || '#5c6370' }} title={`${SHARPNESS_LABELS[idx]}: ${val}`} />)}
+                                {arr.map((val, idx) => val <= 0 ? null : <div key={idx} className="h-full" style={{ width: `${(val / maxSharpnessValue) * 100}%`, backgroundColor: SHARPNESS_COLORS[idx] || '#5c6370' }} title={`${SHARPNESS_LABELS[idx]}: ${val}`} />)}
                               </div>
                             );
                           };
