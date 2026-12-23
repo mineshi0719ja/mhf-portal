@@ -76,8 +76,7 @@ const WEAPON_COEFFS: Record<string, number> = {
 const RARITY_FILTERS = ['すべて', 'R1-3', 'R4-6', 'R7-9', 'R10+'];
 
 const SHARPNESS_COLORS = [
-  'bg-red-600', 'bg-orange-500', 'bg-yellow-400', 'bg-green-500',
-  'bg-blue-600', 'bg-slate-100', 'bg-fuchsia-400', 'bg-sky-400'
+  '#e03131', '#f76707', '#fcc419', '#40c057', '#228be6', '#f8f9fa', '#e599f7', '#22d3ee'
 ];
 
 const SHARPNESS_LABELS = ['赤', '橙', '黄', '緑', '青', '白', '紫', '空'];
@@ -604,8 +603,8 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
   const renderSharpnessBar = (sharpnessArr: number[], label: string) => {
     if (!sharpnessArr || sharpnessArr.length === 0) {
       return (
-        <div className="flex items-center justify-between text-xs text-slate-400 py-1">
-          <span className="w-24 text-[11px] text-slate-500">{label}</span>
+        <div className="flex items-center justify-between text-xs text-slate-400 py-0.5">
+          <span className="w-16 text-[11px] text-[#8b949e]">{label}</span>
           <span className="text-slate-600">-</span>
         </div>
       );
@@ -613,25 +612,28 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
     const total = sharpnessArr.reduce((acc, val) => acc + val, 0);
     if (total <= 0) {
       return (
-        <div className="flex items-center justify-between text-xs text-slate-400 py-1">
-          <span className="w-24 text-[11px] text-slate-500">{label}</span>
-          <div className="w-[320px] sm:w-[400px] h-3.5 bg-slate-950 rounded border border-slate-800"></div>
+        <div className="flex items-center justify-between text-xs text-slate-400 py-0.5">
+          <span className="w-16 text-[11px] text-[#8b949e]">{label}</span>
+          <div className="flex-1 h-[10px] bg-[#3b4048]"></div>
         </div>
       );
     }
 
     return (
-      <div className="flex items-center gap-2 text-xs py-1">
-        <span className="w-24 text-[11px] text-slate-400 shrink-0">{label}</span>
-        <div className="w-[320px] sm:w-[400px] h-3.5 bg-slate-950 rounded overflow-hidden border border-slate-800 shadow-inner flex shrink-0">
+      <div className="flex items-center gap-2 text-xs py-0.5">
+        <span className="w-16 text-[11px] text-[#8b949e] shrink-0">{label}</span>
+        <div className="flex-1 h-[10px] bg-[#3b4048] flex shrink-0 overflow-hidden">
           {sharpnessArr.map((val, idx) => {
             if (val <= 0) return null;
             const widthPercent = (val / 400) * 100;
             return (
               <div
                 key={idx}
-                className={`${SHARPNESS_COLORS[idx] || 'bg-slate-650'} h-full transition-all`}
-                style={{ width: `${widthPercent}%` }}
+                className="h-full transition-all"
+                style={{
+                  width: `${widthPercent}%`,
+                  backgroundColor: SHARPNESS_COLORS[idx] || '#5c6370'
+                }}
                 title={`${SHARPNESS_LABELS[idx]}: ${val}`}
               />
             );
@@ -961,31 +963,21 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                 </div>
               </div>
 
-              {/* 斬れ味ゲージ（ダメージシミュレーター準拠 2段密着バー ＆ 右側にリーチ・辿異スキルバッジ） */}
-              <div className="p-3.5 rounded bg-slate-900 border border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
-                <div className="flex-1 space-y-1 w-full">
-                  <h3 className="text-xs font-bold text-slate-300 mb-1 flex items-center justify-between">
-                    <span>斬れ味ゲージ</span>
-                    <span className="text-[10px] text-slate-400 font-normal">（上段: 通常時 / 下段: 斬れ味Lv+1）</span>
-                  </h3>
-                  {renderSharpnessBar(selectedWeapon.sharpness, '通常時')}
-                  {renderSharpnessBar(selectedWeapon.sharpnessPlus1, '斬れ味Lv+1')}
+              {/* 金属調2段斬れ味ゲージボックス */}
+              <div className="bg-[#0d1117] border border-[#30363d] rounded-[4px] px-[10px] py-[8px] space-y-2">
+                <div className="flex items-center justify-between text-[11px] text-[#8b949e]">
+                  <span>切れ味 (上:通常 / 下:+1)</span>
+                  {selectedWeapon.reach && (
+                    <span className="bg-[#21262d] text-[#e6edf3] px-2 py-0.5 rounded text-[10px] font-bold">
+                      {selectedWeapon.reach}
+                    </span>
+                  )}
                 </div>
 
-                {(selectedWeapon.reach || selectedWeapon.specialSkill) && (
-                  <div className="flex flex-wrap md:flex-col items-start md:items-end gap-1.5 shrink-0 pt-2 md:pt-0 border-t md:border-t-0 md:border-l border-slate-800 md:pl-3 w-full md:w-auto">
-                    {selectedWeapon.reach && (
-                      <span className="px-2 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold flex items-center gap-1">
-                        <span>リーチ:</span> {selectedWeapon.reach}
-                      </span>
-                    )}
-                    {selectedWeapon.specialSkill && (
-                      <span className="px-2 py-1 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30 text-xs font-bold flex items-center gap-1 max-w-[200px] truncate" title={selectedWeapon.specialSkill}>
-                        <span>辿異:</span> {selectedWeapon.specialSkill}
-                      </span>
-                    )}
-                  </div>
-                )}
+                <div className="bg-[#5c6370] border border-[#7d8590] p-[2px] space-y-[2px]">
+                  {renderSharpnessBar(selectedWeapon.sharpness, '通常')}
+                  {renderSharpnessBar(selectedWeapon.sharpnessPlus1, '+1')}
+                </div>
               </div>
 
               {/* 生産・強化素材（クリックで素材詳細ポップアップモーダルを開く） */}
@@ -1036,7 +1028,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                   )}
                 </div>
               </div>
-              {/* 派生ルート（全階層ツリー表示） */}
+              {/* 派生ルート（全階層ツリー） */}
               <div className="p-3 rounded bg-slate-900 border border-slate-800 space-y-2">
                 <h3 className="text-xs font-bold text-slate-300 flex items-center justify-between">
                   <span>派生ルート（全階層ツリー）</span>
