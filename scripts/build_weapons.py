@@ -295,13 +295,13 @@ for cfg in WEAPON_CONFIGS:
             category = "剛種武器"
         elif "祈歌" in full_row_text:
             category = "祈歌武器"
-        elif "G級進化" in full_row_text:
+        elif "G級進化" in full_row_text or "Ｇ級進化" in full_row_text or "真大蛇" in full_row_text or "極大蛇" in full_row_text or "真巨蟹" in full_row_text or "極巨蟹" in full_row_text or "真獅子王" in full_row_text or "極獅子王" in full_row_text or "真闇崩護" in full_row_text or "極闇崩護" in full_row_text or "真宝冷" in full_row_text or "極宝冷" in full_row_text or "真宝焔" in full_row_text or "極宝焔" in full_row_text or "真骸ノ怨" in full_row_text or "極骸ノ怨" in full_row_text:
             category = "G級進化武器"
-        elif "G級技巧" in full_row_text:
+        elif "G級技巧" in full_row_text or "Ｇ級技巧" in full_row_text:
             category = "G級技巧武器"
-        elif "G級" in full_row_text or rarity >= 20 or rank.startswith("GR") or rank == "GR":
+        elif "G級" in full_row_text or "Ｇ級" in full_row_text or rarity >= 20 or rank.startswith("GR") or rank == "GR":
             category = "G級武器"
-        elif "進化" in full_row_text:
+        elif "進化" in full_row_text or rel_path.endswith("_s.htm") or "_s.htm" in rel_path:
             category = "進化武器"
 
         zenith_skill = special_skill if ("辿異" in special_skill or "≪辿異" in special_skill) else ""

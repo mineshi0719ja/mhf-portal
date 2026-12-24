@@ -93,7 +93,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
   const [query, setQuery] = useState<string>('');
   const [rarityFilter, setRarityFilter] = useState<string>('すべて');
   const [categoryFilter, setCategoryFilter] = useState<string>('すべて'); 
-  // 'すべて' | '辿異武器' | '辿異進化武器' | 'G級進化武器' | '進化武器' | '始種武器' | '烈種武器' | '覇種武器' | '天嵐武器' | '剛種武器' | '遷悠武器' | 'G級技巧武器' | '祈歌武器' | 'G級武器' | '通常武器'
+  const [lvDisplayFilter, setLvDisplayFilter] = useState<string>('簡'); // '簡' | '最大Lv' | '全'
   const [weaponStatusFilter, setWeaponStatusFilter] = useState<string>('すべて'); // 'すべて' | '生産可能' | '最終強化'
   const [elementFilter, setElementFilter] = useState<string>('すべて');
   const [statusFilter, setStatusFilter] = useState<string>('すべて'); // 'すべて' | '毒' | '麻痺' | '睡眠' | '爆破'
@@ -122,14 +122,40 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
   const [modalMaterialId, setModalMaterialId] = useState<string | null>(null);
   const [modalMaterialName, setModalMaterialName] = useState<string>('');
 
-  const renderSlotsView = (w: WeaponItem & { category?: string }) => {
-    const s = Math.max(0, Math.min(3, w.slots));
+  const getComputedCategory = (w: WeaponItem & { category?: string }) => {
     const fullRowText = `${w.name || ''} ${w.description || ''} ${w.rank || ''} ${w.specialSkill || ''} ${(w as any).zenithSkill || ''} ${w.category || (w as any).category || ''}`;
     const rank = w.rank || '';
+    const name = w.name || '';
+    const zenithSkill = (w as any).zenithSkill || '';
+
+    // 3. ムーディー3件の除外（進化武器等に混ざらないように通常武器などに、あるいは除外・通常扱い）
+    const isMoody = name.startsWith('ムーディー'); // ムーディーダンサー、ムーディーナイト、ムーディードリーム
 
     let computedCategory = '通常武器';
-    if (fullRowText.includes('辿異進化')) {
-      computedCategory = '辿異進化武器';
+
+    const isEvolutionSystem = (
+      fullRowText.includes('進化') ||
+      ['大蛇ノ', '巨蟹', '獅子王', '【燦然】', '【絢爛】', '【煌然】', '【玲瓏】'].some(sys => name.includes(sys))
+    ) && !isMoody;
+
+    if (isEvolutionSystem) {
+      // 進化武器3段階の正確な振り分け
+      const isZenithEvolution = (
+        zenithSkill.trim() !== '' ||
+        ['GR200', 'GR300', 'GR400', 'GR500', 'GR600', 'GR800'].some(r => rank.includes(r)) ||
+        name.startsWith('極')
+      );
+      const isGClassEvolution = (
+        rank === 'GR' || rank === 'GR1' || rank.startsWith('GR1') || rank.startsWith('G')
+      );
+
+      if (isZenithEvolution) {
+        computedCategory = '辿異進化武器';
+      } else if (isGClassEvolution) {
+        computedCategory = 'G級進化武器';
+      } else {
+        computedCategory = '進化武器';
+      }
     } else if (
       fullRowText.includes('≪辿異') ||
       (fullRowText.includes('辿異') && rank.startsWith('GR') && rank !== 'GR' && ['200', '300', '400', '500', '600', '800'].some(n => rank.includes(n)))
@@ -149,15 +175,19 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
       computedCategory = '剛種武器';
     } else if (fullRowText.includes('祈歌')) {
       computedCategory = '祈歌武器';
-    } else if (fullRowText.includes('G級進化') || fullRowText.includes('Ｇ級進化')) {
-      computedCategory = 'G級進化武器';
     } else if (fullRowText.includes('G級技巧') || fullRowText.includes('Ｇ級技巧')) {
       computedCategory = 'G級技巧武器';
     } else if (fullRowText.includes('G級') || fullRowText.includes('Ｇ級') || w.rarity >= 20 || rank.startsWith('GR') || rank === 'GR') {
       computedCategory = 'G級武器';
-    } else if (fullRowText.includes('進化')) {
-      computedCategory = '進化武器';
     }
+
+    return computedCategory;
+  };
+
+  const renderSlotsView = (w: WeaponItem & { category?: string }) => {
+    const s = Math.max(0, Math.min(3, w.slots));
+    const rank = w.rank || '';
+    const computedCategory = getComputedCategory(w);
 
     const isTaïou = computedCategory === '辿異武器' || computedCategory === '辿異進化武器';
     const isSenyū = computedCategory === '遷悠武器' || rank === 'GR100';
@@ -260,6 +290,25 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
       }
     });
     return max;
+  }, []);
+
+  // 武器系統ごとの最大Lvマップを事前に 1回だけ構築する O(N)
+  const maxLvMap = useMemo(() => {
+    const map = new Map<string, number>();
+    ALL_WEAPONS.forEach(w => {
+      const name = w.name || '';
+      const baseName = name.replace(/\s*Lv\s*\d+/i, '').trim();
+      const key = `${w.weaponType}:${baseName}`;
+      const m = name.match(/Lv\s*(\d+)/i);
+      const lvNum = m ? parseInt(m[1], 10) : 1;
+      const currentMax = map.get(key) || 1;
+      if (lvNum > currentMax) {
+        map.set(key, lvNum);
+      } else if (!map.has(key)) {
+        map.set(key, 1);
+      }
+    });
+    return map;
   }, []);
 
   const currentModalDetail = useMemo(() => {
@@ -550,44 +599,36 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
 
       // 種類（旧：区分）フィルタ
       if (categoryFilter !== 'すべて') {
-        const fullRowText = `${w.name || ''} ${w.description || ''} ${w.rank || ''} ${w.specialSkill || ''} ${(w as any).zenithSkill || ''} ${w.category || (w as any).category || ''}`;
-        const rank = w.rank || '';
-
-        // 公式ビルドスクリプトと同一の正確な判定順序
-        let computedCategory = '通常武器';
-        if (fullRowText.includes('辿異進化')) {
-          computedCategory = '辿異進化武器';
-        } else if (
-          fullRowText.includes('≪辿異') ||
-          (fullRowText.includes('辿異') && rank.startsWith('GR') && rank !== 'GR' && ['200', '300', '400', '500', '600', '800'].some(n => rank.includes(n)))
-        ) {
-          computedCategory = '辿異武器';
-        } else if (fullRowText.includes('遷悠')) {
-          computedCategory = '遷悠武器';
-        } else if (fullRowText.includes('始種')) {
-          computedCategory = '始種武器';
-        } else if (fullRowText.includes('烈種')) {
-          computedCategory = '烈種武器';
-        } else if (fullRowText.includes('覇種')) {
-          computedCategory = '覇種武器';
-        } else if (fullRowText.includes('天嵐')) {
-          computedCategory = '天嵐武器';
-        } else if (fullRowText.includes('剛種')) {
-          computedCategory = '剛種武器';
-        } else if (fullRowText.includes('祈歌')) {
-          computedCategory = '祈歌武器';
-        } else if (fullRowText.includes('G級進化') || fullRowText.includes('Ｇ級進化')) {
-          computedCategory = 'G級進化武器';
-        } else if (fullRowText.includes('G級技巧') || fullRowText.includes('Ｇ級技巧')) {
-          computedCategory = 'G級技巧武器';
-        } else if (fullRowText.includes('G級') || fullRowText.includes('Ｇ級') || w.rarity >= 20 || rank.startsWith('GR') || rank === 'GR') {
-          computedCategory = 'G級武器';
-        } else if (fullRowText.includes('進化')) {
-          computedCategory = '進化武器';
-        }
-
+        const computedCategory = getComputedCategory(w);
         if (computedCategory !== categoryFilter) {
           return false;
+        }
+      }
+
+      // Lv 表示フィルタ (デフォルト: 簡)
+      if (lvDisplayFilter !== '全') {
+        const name = w.name || '';
+        const lvMatch = name.match(/Lv\s*(\d+)/i);
+        if (lvMatch) {
+          const lvNum = parseInt(lvMatch[1], 10);
+          const baseName = name.replace(/\s*Lv\s*\d+/i, '').trim();
+          const key = `${w.weaponType}:${baseName}`;
+          const maxLv = maxLvMap.get(key) ?? 1;
+
+          const isInitialLv = (lvNum === 1 || !name.match(/Lv\s*\d+/i));
+          const isMaxLv = (lvNum === maxLv || (maxLv === 1 && isInitialLv));
+
+          if (lvDisplayFilter === '簡') {
+            // 初期 と 最大レベル のみ表示（途中レベルは非表示）
+            if (!isInitialLv && !isMaxLv) {
+              return false;
+            }
+          } else if (lvDisplayFilter === '最大Lv') {
+            // 最大レベルのみ表示
+            if (!isMaxLv) {
+              return false;
+            }
+          }
         }
       }
 
@@ -645,7 +686,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
     }
 
     return list;
-  }, [selectedWeaponType, query, rarityFilter, elementFilter, statusFilter, categoryFilter, weaponStatusFilter, reachFilter, slotsFilter, targetSpecialSkill, targetFounderSkill, sortBy, parentMap, childrenMap]);
+  }, [selectedWeaponType, query, rarityFilter, elementFilter, statusFilter, categoryFilter, lvDisplayFilter, weaponStatusFilter, reachFilter, slotsFilter, targetSpecialSkill, targetFounderSkill, sortBy, parentMap, childrenMap, maxLvMap]);
 
   // リストの項目（武器 or 境界バー）を構築する配列
   const virtualListItems = useMemo(() => {
@@ -762,6 +803,18 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
             <option value="G級武器">G級武器</option>
             <option value="通常武器">通常武器</option>
           </select>
+        <div className="flex items-center gap-1.5 text-xs">
+          <span className="text-slate-400">Lv:</span>
+          <select
+            value={lvDisplayFilter}
+            onChange={(e) => setLvDisplayFilter(e.target.value)}
+            className="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-400"
+          >
+            <option value="簡">簡</option>
+            <option value="最大Lv">最大Lv</option>
+            <option value="全">全</option>
+          </select>
+        </div>
         </div>
 
         <div className="flex items-center gap-1.5 text-xs">
