@@ -122,19 +122,85 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
   const [modalMaterialId, setModalMaterialId] = useState<string | null>(null);
   const [modalMaterialName, setModalMaterialName] = useState<string>('');
 
+  const getWeaponDescription = (w: WeaponItem) => {
+    if (w.description && w.description.trim() !== '') {
+      return w.description;
+    }
+    const baseName = (w.name || '').replace(/\s*Lv\s*\d+/i, '').trim();
+    // 1. 同じ武器種で同じベース名を持ち、descriptionがあるものを探す
+    const sameBase = ALL_WEAPONS.find(item => 
+      item.weaponType === w.weaponType && 
+      item.name.replace(/\s*Lv\s*\d+/i, '').trim() === baseName && 
+      item.description && 
+      item.description.trim() !== ''
+    );
+    if (sameBase) return sameBase.description;
+
+    // 2. IDの先頭部分が一致するもの (例: 進化武器やG級武器のベースID)
+    const prefixId = w.id.slice(0, 6);
+    const samePrefix = ALL_WEAPONS.find(item =>
+      item.weaponType === w.weaponType &&
+      item.id.startsWith(prefixId) &&
+      item.description &&
+      item.description.trim() !== ''
+    );
+    if (samePrefix) return samePrefix.description;
+
+    return '';
+  };
+
   const isWeaponMaxLvOrNoLv = (w: WeaponItem) => {
     const name = w.name || '';
-    const lvMatch = name.match(/Lv\s*(\d+)/i);
-    const baseName = name.replace(/\s*Lv\s*\d+/i, '').trim();
-    const key = `${w.weaponType}:${baseName}`;
-    const maxLv = maxLvMap.get(key) ?? 1;
+    // 1. 武器名に Lv + 数字が含まれるもの (Lv99やLv49等) は無条件で除外
+    if (/\bLv\d+|Lv\d+/.test(name)) {
+      return false;
+    }
+    // 2. レベル補完バッジ関数で 'Lv1' と判定されるもの (初期段階) も無条件で除外
+    if (getEvolutionLvLabel(w) === 'Lv1') {
+      return false;
+    }
+    return true;
+  };
+  // 武器名にレベル表記がない進化武器等にLvバッジ（Lv1 / Lv100など）を付与するためのヘルパー
+  const getEvolutionLvLabel = (w: WeaponItem) => {
+    const name = w.name || '';
+    if (name.match(/Lv\s*\d+/i)) return null;
 
-    if (!lvMatch) {
-      return true;
+    const baseName = name.trim();
+    const evolutionKeywords = ['大蛇ノ', '巨蟹', '獅子王', '【燦然】', '【絢爛】', '【煌然】', '【玲瓏】'];
+    const isEvolutionSystem = evolutionKeywords.some(sys => baseName.includes(sys));
+
+    if (w.id.endsWith('100') || isEvolutionSystem) {
+      if (w.id.endsWith('100')) return 'Lv100';
+      if (w.id.endsWith('50')) return 'Lv50';
+
+      const sameNameWeapons = ALL_WEAPONS.filter(item => 
+        item.weaponType === w.weaponType && 
+        (item.name === w.name || item.id.slice(0, 6) === w.id.slice(0, 6))
+      );
+
+      if (sameNameWeapons.length > 1) {
+        const sorted = [...sameNameWeapons].sort((a, b) => a.attack - b.attack);
+        const minW = sorted[0];
+        const maxW = sorted[sorted.length - 1];
+
+        if (w.id === maxW.id || (w.attack === maxW.attack && w.id >= maxW.id)) {
+          return 'Lv100';
+        } else if (w.id === minW.id || (w.attack === minW.attack && w.id <= minW.id)) {
+          return 'Lv1';
+        }
+      }
+
+      if (isEvolutionSystem) {
+        return 'Lv100';
+      }
     }
 
-    const lvNum = parseInt(lvMatch[1], 10);
-    return lvNum === maxLv;
+    if (w.id.endsWith('50')) {
+      return 'Lv50';
+    }
+
+    return null;
   };
 
   const getComputedCategory = (w: WeaponItem & { category?: string }) => {
@@ -635,31 +701,24 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
       if (lvDisplayFilter !== '全') {
         const name = w.name || '';
         const lvMatch = name.match(/Lv\s*(\d+)/i);
-        const baseName = name.replace(/\s*Lv\s*\d+/i, '').trim();
-        const key = `${w.weaponType}:${baseName}`;
-        const maxLv = maxLvMap.get(key) ?? 1;
 
         if (lvMatch) {
           const lvNum = parseInt(lvMatch[1], 10);
-          const isInitialLv = (lvNum === 1);
-          const isMaxLv = (lvNum === maxLv);
 
           if (lvDisplayFilter === '簡') {
-            // `Lv: 簡` 選択時は、武器名に `Lv` が付くもののうち `Lv1` 以外のすべての `Lv2`〜`Lv99` を非表示にし、
-            // 「`Lv` 表記がないもの（初期・最終段階）および `Lv1`」のみを表示する。
-            if (!isInitialLv && !isMaxLv) {
+            // `Lv: 簡` 選択時は、武器名に `Lv` が付くもののうち `Lv1` 以外のすべての `Lv2`〜`Lv99` を除外し、
+            // 「`Lv` 表記がないもの（初期＆最終のLv100/Lv50など）および `Lv1`」のみを表示する。
+            if (lvNum !== 1) {
               return false;
             }
           } else if (lvDisplayFilter === '最大Lv') {
-            // `Lv: 最大Lv` 選択時は、同一系統（同じ武器名）の中でID末尾が 100 / 50（または攻撃力が最大のもの、および非レベル制武器）を表示
-            if (!isMaxLv) {
+            if (!isWeaponMaxLvOrNoLv(w)) {
               return false;
             }
           }
         } else {
           // `Lv` 表記がないもの（例: 極大蛇ノ剣【燦然】やLv50G級武器など）
           if (lvDisplayFilter === '最大Lv') {
-            // 最大Lvとして扱う（非レベル制武器やLv表記なしの最終段階）
             if (!isWeaponMaxLvOrNoLv(w)) {
               return false;
             }
@@ -1026,7 +1085,18 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                       R{weapon.rarity}
                     </span>
                     <div className="truncate">
-                      <div className="font-medium truncate">{weapon.name}</div>
+                      <div className="font-medium truncate flex items-center gap-1.5">
+                        <span>{weapon.name}</span>
+                        {(() => {
+                          const evoLabel = getEvolutionLvLabel(weapon);
+                          if (!evoLabel) return null;
+                          return (
+                            <span className="px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-bold font-mono shrink-0">
+                              {evoLabel}
+                            </span>
+                          );
+                        })()}
+                      </div>
                       <div className="text-[11px] text-slate-400 flex items-center gap-2">
                         <span>攻:{weapon.attack} <span className="text-cyan-300 font-mono">(倍率:{rate})</span></span>
                         {weapon.element && <span className="text-emerald-400">{weapon.element}</span>}
@@ -1074,6 +1144,15 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                     <h2 className="text-xl font-bold text-white flex items-center gap-2 truncate">
                       <Sword className="w-5 h-5 text-amber-400 shrink-0" />
                       <span className="truncate">{selectedWeapon.name}</span>
+                      {(() => {
+                        const evoLabel = getEvolutionLvLabel(selectedWeapon);
+                        if (!evoLabel) return null;
+                        return (
+                          <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-bold font-mono shrink-0">
+                            {evoLabel}
+                          </span>
+                        );
+                      })()}
                     </h2>
                   </div>
 
@@ -1137,7 +1216,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                   )}
                 </div>
                 <p className="text-xs text-slate-300 leading-relaxed bg-slate-950 p-2.5 rounded border border-slate-800">
-                  {selectedWeapon.description || '説明文はありません。'}
+                  {getWeaponDescription(selectedWeapon) || '説明文はありません。'}
                 </p>
 
                 {(selectedWeapon.specialSkill || selectedWeapon.ammoInfo || selectedWeapon.melodyInfo || selectedWeapon.shellType || selectedWeapon.bottleInfo || selectedWeapon.shotType || selectedWeapon.recoilInfo || selectedWeapon.reloadInfo) && (
