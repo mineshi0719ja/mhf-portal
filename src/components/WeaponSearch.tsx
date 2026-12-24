@@ -122,11 +122,37 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
   const [modalMaterialId, setModalMaterialId] = useState<string | null>(null);
   const [modalMaterialName, setModalMaterialName] = useState<string>('');
 
+  const isWeaponMaxLvOrNoLv = (w: WeaponItem) => {
+    const name = w.name || '';
+    const lvMatch = name.match(/Lv\s*(\d+)/i);
+    const baseName = name.replace(/\s*Lv\s*\d+/i, '').trim();
+    const key = `${w.weaponType}:${baseName}`;
+    const maxLv = maxLvMap.get(key) ?? 1;
+
+    if (!lvMatch) {
+      return true;
+    }
+
+    const lvNum = parseInt(lvMatch[1], 10);
+    return lvNum === maxLv;
+  };
+
   const getComputedCategory = (w: WeaponItem & { category?: string }) => {
     const fullRowText = `${w.name || ''} ${w.description || ''} ${w.rank || ''} ${w.specialSkill || ''} ${(w as any).zenithSkill || ''} ${w.category || (w as any).category || ''}`;
     const rank = w.rank || '';
     const name = w.name || '';
     const zenithSkill = (w as any).zenithSkill || '';
+
+    // 緋猛獄剣・緋猛烈剣・緋猛始剣などの例外除外・正しいカテゴリ分類
+    if (name.startsWith('緋猛獄剣')) {
+      if (name.includes('【喪失】') || name.includes('【虚無】')) return '覇種武器';
+    }
+    if (name.startsWith('緋猛烈剣') && name.includes('【虚影】')) {
+      return '烈種武器';
+    }
+    if (name.startsWith('緋猛始剣') && name.includes('【真空】')) {
+      return '始種武器';
+    }
 
     // 3. ムーディー3件の除外（進化武器等に混ざらないように通常武器などに、あるいは除外・通常扱い）
     const isMoody = name.startsWith('ムーディー'); // ムーディーダンサー、ムーディーナイト、ムーディードリーム
@@ -609,23 +635,32 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
       if (lvDisplayFilter !== '全') {
         const name = w.name || '';
         const lvMatch = name.match(/Lv\s*(\d+)/i);
+        const baseName = name.replace(/\s*Lv\s*\d+/i, '').trim();
+        const key = `${w.weaponType}:${baseName}`;
+        const maxLv = maxLvMap.get(key) ?? 1;
+
         if (lvMatch) {
           const lvNum = parseInt(lvMatch[1], 10);
-          const baseName = name.replace(/\s*Lv\s*\d+/i, '').trim();
-          const key = `${w.weaponType}:${baseName}`;
-          const maxLv = maxLvMap.get(key) ?? 1;
-
-          const isInitialLv = (lvNum === 1 || !name.match(/Lv\s*\d+/i));
-          const isMaxLv = (lvNum === maxLv || (maxLv === 1 && isInitialLv));
+          const isInitialLv = (lvNum === 1);
+          const isMaxLv = (lvNum === maxLv);
 
           if (lvDisplayFilter === '簡') {
-            // 初期 と 最大レベル のみ表示（途中レベルは非表示）
+            // `Lv: 簡` 選択時は、武器名に `Lv` が付くもののうち `Lv1` 以外のすべての `Lv2`〜`Lv99` を非表示にし、
+            // 「`Lv` 表記がないもの（初期・最終段階）および `Lv1`」のみを表示する。
             if (!isInitialLv && !isMaxLv) {
               return false;
             }
           } else if (lvDisplayFilter === '最大Lv') {
-            // 最大レベルのみ表示
+            // `Lv: 最大Lv` 選択時は、同一系統（同じ武器名）の中でID末尾が 100 / 50（または攻撃力が最大のもの、および非レベル制武器）を表示
             if (!isMaxLv) {
+              return false;
+            }
+          }
+        } else {
+          // `Lv` 表記がないもの（例: 極大蛇ノ剣【燦然】やLv50G級武器など）
+          if (lvDisplayFilter === '最大Lv') {
+            // 最大Lvとして扱う（非レベル制武器やLv表記なしの最終段階）
+            if (!isWeaponMaxLvOrNoLv(w)) {
               return false;
             }
           }
