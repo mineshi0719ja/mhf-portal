@@ -203,7 +203,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
         computedCategoryStr = '辿異武器';
       } else {
         const isEvolutionSystem = (
-          fullRowText.includes('進化') && !fullRowText.includes('覇種') && !fullRowText.includes('烈種') && !fullRowText.includes('始種') ||
+          baseCategory === '進化武器' ||
           ['大蛇ノ', '巨蟹', '獅子王', '【燦然】', '【絢爛】', '【煌然】', '【玲瓏】'].some(sys => name.includes(sys))
         );
 

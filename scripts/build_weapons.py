@@ -315,7 +315,7 @@ for cfg in WEAPON_CONFIGS:
             category = "G級技巧武器"
         elif "G級" in full_row_text or "Ｇ級" in full_row_text or rarity >= 10 or rank.startswith("GR") or rank == "GR":
             category = "G級武器"
-        elif "進化" in full_row_text or rel_path.endswith("_s.htm") or "_s.htm" in rel_path:
+        elif any(sys in name or sys in full_row_text for sys in ['大蛇ノ', '巨蟹', '獅子王', '【燦然】', '【絢爛】', '【煌然】', '【玲瓏】']):
             category = "進化武器"
         else:
             # 同一系統/ベース名が続いている場合やLv派生の場合、親のカテゴリを継承
