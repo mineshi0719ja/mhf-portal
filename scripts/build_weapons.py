@@ -164,6 +164,10 @@ for cfg in WEAPON_CONFIGS:
     trs = re.findall(r'<tr[^>]*>(.*?)</tr>', tbody, re.DOTALL)
     
     count_type = 0
+    last_category = "通常武器"
+    last_rank = "HR"
+    last_base_name = ""
+
     for tr in trs:
         tds = re.findall(r'<td([^>]*)>(.*?)</td>', tr, re.DOTALL)
         if len(tds) < 8:
@@ -181,7 +185,11 @@ for cfg in WEAPON_CONFIGS:
         for am in re.finditer(r"href=\"([^\"]+)\"[^>]*>(.*?)</a>", content0):
             paths.append({"href": am.group(1), "text": clean(am.group(2))})
 
-        rarity = int(re.sub(r"\D", "", tds[1][1]) or 1)
+        rarity_raw = clean(tds[1][1])
+        m_rarity = re.search(r"(\d+)", rarity_raw)
+        rarity = int(m_rarity.group(1)) if m_rarity else 1
+        if rarity >= 100:
+            rarity -= 100
 
         t2_content = tds[2][1]
         attack, affinity, defense = 0, 0, 0
@@ -204,14 +212,18 @@ for cfg in WEAPON_CONFIGS:
             if m_at2:
                 attack = int(m_at2.group(1))
         
+        elements = []
+        for m_elem in re.finditer(r"([火水雷氷龍要天光麻痺睡眠毒爆破闇黒紅魔奏炎風雷極天翔熾凍黒焔灼零皇鳴響]+)\s*(\d+)", t2_content):
+            elem_str = f"{m_elem.group(1)} {m_elem.group(2)}"
+            if elem_str not in elements:
+                elements.append(elem_str)
+        element = ", ".join(elements) if elements else ""
+
         lines = [clean(x) for x in t2_content.split("<br>") if clean(x)]
         for l in lines:
             m_def = re.search(r"防御\s*([-\+\d]+)", l)
             if m_def:
                 defense = int(m_def.group(1))
-            m_elem = re.search(r"([火水雷氷龍要天光麻痺睡眠毒爆破闇黒紅魔奏炎風雷極天翔熾凍黒焔灼零皇鳴響]+)\s*(\d+)", l)
-            if m_elem and not element:
-                element = f"{m_elem.group(1)} {m_elem.group(2)}"
             
             if "装填" in l or "通常" in l or "貫通" in l or "散弾" in l:
                 if not ammo_info: ammo_info = l
@@ -276,6 +288,8 @@ for cfg in WEAPON_CONFIGS:
 
         # カテゴリ (category) と 辿異スキル (zenithSkill) の判定
         full_row_text = tr + " " + description + " " + rank + " " + special_skill
+        base_name = re.sub(r'Lv\d+', '', name).strip()
+        
         category = "通常武器"
         if "辿異進化" in full_row_text:
             category = "辿異進化武器"
@@ -297,21 +311,47 @@ for cfg in WEAPON_CONFIGS:
             category = "祈歌武器"
         elif "G級進化" in full_row_text or "Ｇ級進化" in full_row_text or "真大蛇" in full_row_text or "極大蛇" in full_row_text or "真巨蟹" in full_row_text or "極巨蟹" in full_row_text or "真獅子王" in full_row_text or "極獅子王" in full_row_text or "真闇崩護" in full_row_text or "極闇崩護" in full_row_text or "真宝冷" in full_row_text or "極宝冷" in full_row_text or "真宝焔" in full_row_text or "極宝焔" in full_row_text or "真骸ノ怨" in full_row_text or "極骸ノ怨" in full_row_text:
             category = "G級進化武器"
-        elif "G級技巧" in full_row_text or "Ｇ級技巧" in full_row_text:
+        elif "G級技巧" in full_row_text or "Ｇ級技巧" in full_row_text or "≪G級技巧≫" in description:
             category = "G級技巧武器"
-        elif "G級" in full_row_text or "Ｇ級" in full_row_text or rarity >= 20 or rank.startswith("GR") or rank == "GR":
+        elif "G級" in full_row_text or "Ｇ級" in full_row_text or rarity >= 10 or rank.startswith("GR") or rank == "GR":
             category = "G級武器"
         elif "進化" in full_row_text or rel_path.endswith("_s.htm") or "_s.htm" in rel_path:
             category = "進化武器"
+        else:
+            # 同一系統/ベース名が続いている場合やLv派生の場合、親のカテゴリを継承
+            if last_base_name and (base_name == last_base_name or base_name.startswith(last_base_name) or last_base_name.startswith(base_name)):
+                category = last_category
+
+        # rankによる厳密なガード: rank が HR または SR で始まる場合（GRではない場合）、G級武器やG級技巧武器にしない
+        if rank.startswith("HR") or rank.startswith("SR"):
+            if category in ["G級武器", "G級技巧武器", "辿異武器", "辿異進化武器", "遷悠武器", "G級進化武器"]:
+                category = "通常武器"
 
         zenith_skill = special_skill if ("辿異" in special_skill or "≪辿異" in special_skill) else ""
 
-        # rank の補正 (G級でrankが空やHRの場合の補正)
-        if (rarity >= 20 or category in ["G級武器", "辿異武器", "辿異進化武器", "遷悠武器", "G級進化武器", "G級技巧武器"]) and (not rank or rank == "HR" or rank == "下位" or rank == "上位"):
-            if category == "遷悠武器":
-                rank = "GR100"
+        # ランク (rank) の継承・補正
+        if not rank or rank == "HR" or rank == "下位" or rank == "上位":
+            if category in ["G級武器", "辿異武器", "辿異進化武器", "遷悠武器", "G級進化武器", "G級技巧武器"] or rarity >= 10 or last_rank.startswith("GR"):
+                if category == "遷悠武器":
+                    rank = "GR100"
+                elif last_rank and last_rank.startswith("GR"):
+                    rank = last_rank
+                else:
+                    rank = "GR"
+        
+        # 状態の更新
+        if base_name:
+            if last_base_name and (base_name == last_base_name or base_name.startswith(last_base_name) or last_base_name.startswith(base_name)):
+                if category == "通常武器" and last_category != "通常武器":
+                    category = last_category
+                if (not rank or rank == "HR") and (last_rank.startswith("GR") or category in ["G級武器", "G級技巧武器"]):
+                    rank = last_rank if last_rank.startswith("GR") else "GR"
             else:
-                rank = "GR"
+                last_base_name = base_name
+            
+            last_category = category
+            if rank and rank != "HR":
+                last_rank = rank
 
         if name:
             all_weapons.append({
