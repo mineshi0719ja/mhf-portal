@@ -201,8 +201,6 @@ for cfg in WEAPON_CONFIGS:
         bottle_info = ""
         shot_type = ""
         melody_info = ""
-        shell_type = ""
-
         m_at = re.search(r"(\d+)\s*([-\d]+)%", t2_content)
         if m_at:
             attack = int(m_at.group(1))
@@ -239,8 +237,21 @@ for cfg in WEAPON_CONFIGS:
                 if not shot_type: shot_type = l
             if "音色" in l or "旋律" in l:
                 melody_info = l
-            if "砲撃" in l:
-                shell_type = l
+        shell_type = ""
+        m_shell = re.search(r'(通常型|放射型|拡散型)[^<]*砲撃LV\d+', tr)
+        if m_shell:
+            shell_type = m_shell.group(0)
+        else:
+            for l in lines:
+                m_sh2 = re.search(r'(normal|通常型|放射型|拡散型)[^<]*砲撃LV\d+', l)
+                if m_sh2:
+                    shell_type = m_sh2.group(0)
+                    break
+            if not shell_type:
+                for l in lines:
+                    if "砲撃" in l:
+                        shell_type = l
+                        break
 
         t3_content = tds[3][1] if len(tds) > 3 else ""
         sharpness, sharpness_plus1 = [0]*8, [0]*8

@@ -1179,28 +1179,8 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                     </h2>
                   </div>
 
-                  {/* 斬れ味 or 遠距離情報 */}
-                  {selectedWeapon.weaponType !== 'ライトボウガン' && selectedWeapon.weaponType !== 'ヘビィボウガン' && selectedWeapon.weaponType !== '弓' ? (
-                    <div className="w-[220px] sm:w-[260px] bg-[#0d1117] border border-[#30363d] rounded-[4px] px-[8px] py-[6px] space-y-1 shrink-0">
-                      <div className="flex items-center justify-between text-[10px] text-[#8b949e]">
-                        <span>切れ味 (上:通常 / 下:+1)</span>
-                        {selectedWeapon.reach && <span className="bg-[#21262d] text-[#e6edf3] px-1.5 py-0.2 rounded text-[9px] font-bold">{selectedWeapon.reach}</span>}
-                      </div>
-                      <div className="bg-[#5c6370] border border-[#7d8590] p-[1.5px] space-y-[1.5px]">
-                        {(() => {
-                          const bar = (arr: number[]) => {
-                            if (!arr || arr.reduce((a, b) => a + b, 0) <= 0) return <div className="h-[7px] bg-[#3b4048]"></div>;
-                            return (
-                              <div className="h-[7px] bg-[#3b4048] flex shrink-0 overflow-hidden">
-                                {arr.map((val, idx) => val <= 0 ? null : <div key={idx} className="h-full" style={{ width: `${(val / maxSharpnessValue) * 100}%`, backgroundColor: SHARPNESS_COLORS[idx] || '#5c6370' }} title={`${SHARPNESS_LABELS[idx]}: ${val}`} />)}
-                              </div>
-                            );
-                          };
-                          return <>{bar(selectedWeapon.sharpness)}{bar(selectedWeapon.sharpnessPlus1)}</>;
-                        })()}
-                      </div>
-                    </div>
-                  ) : (
+                  {/* 斬れ味 or 遠距離情報 / ガンランス砲撃 */}
+                  {selectedWeapon.weaponType === 'ライトボウガン' || selectedWeapon.weaponType === 'ヘビィボウガン' || selectedWeapon.weaponType === '弓' ? (
                     <div className="bg-[#0d1117] border border-[#30363d] rounded-[4px] px-3 py-1.5 space-y-0.5 text-xs text-slate-300 shrink-0 max-w-xs">
                       {selectedWeapon.weaponType === '弓' ? (
                         <>
@@ -1218,6 +1198,34 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                           {selectedWeapon.rapidInfo && <div className="truncate text-[10px] text-sky-300"><span className="text-slate-400">速射:</span> {selectedWeapon.rapidInfo}</div>}
                         </>
                       )}
+                    </div>
+                  ) : (
+                    <div className="flex items-center gap-2 shrink-0">
+                      {selectedWeapon.weaponType === 'ガンランス' && (
+                        <div className="bg-[#0d1117] border border-[#30363d] rounded-[4px] px-3 py-1.5 space-y-0.5 text-xs text-slate-300 shrink-0 max-w-xs">
+                          <div className="text-[10px] text-amber-400 font-bold">砲撃タイプ</div>
+                          <div className="text-amber-300 font-bold text-sm truncate">{selectedWeapon.shellType || '---'}</div>
+                        </div>
+                      )}
+                      <div className="w-[220px] sm:w-[260px] bg-[#0d1117] border border-[#30363d] rounded-[4px] px-[8px] py-[6px] space-y-1 shrink-0">
+                        <div className="flex items-center justify-between text-[10px] text-[#8b949e]">
+                          <span>切れ味 (上:normal / 下:+1)</span>
+                          {selectedWeapon.reach && <span className="bg-[#21262d] text-[#e6edf3] px-1.5 py-0.2 rounded text-[9px] font-bold">{selectedWeapon.reach}</span>}
+                        </div>
+                        <div className="bg-[#5c6370] border border-[#7d8590] p-[1.5px] space-y-[1.5px]">
+                          {(() => {
+                            const bar = (arr: number[]) => {
+                              if (!arr || arr.reduce((a, b) => a + b, 0) <= 0) return <div className="h-[7px] bg-[#3b4048]"></div>;
+                              return (
+                                <div className="h-[7px] bg-[#3b4048] flex shrink-0 overflow-hidden">
+                                  {arr.map((val, idx) => val <= 0 ? null : <div key={idx} className="h-full" style={{ width: `${(val / maxSharpnessValue) * 100}%`, backgroundColor: SHARPNESS_COLORS[idx] || '#5c6370' }} title={`${SHARPNESS_LABELS[idx]}: ${val}`} />)}
+                                </div>
+                              );
+                            };
+                            return <>{bar(selectedWeapon.sharpness)}{bar(selectedWeapon.sharpnessPlus1)}</>;
+                          })()}
+                        </div>
+                      </div>
                     </div>
                   )}
                 </div>
