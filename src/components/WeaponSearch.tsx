@@ -156,6 +156,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
   const getEvolutionLvLabel = (w: WeaponItem) => {
     if (w.lv && w.lv > 1) return 'Lv' + w.lv;
     if (w.isLevelWeapon || /Lv\s*1$/i.test(w.name)) return 'Lv1';
+    if (/Lv\s*50$/i.test(w.name)) return 'Lv50';
     const computedCat = w.category || '通常武器';
     const isEvoCat = computedCat === '進化武器' || computedCat === 'G級進化武器' || computedCat === '辿異進化武器';
     if (isEvoCat && !/Lv\s*\d+/i.test(w.name)) {
@@ -576,18 +577,24 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
         const maxLv = w.lv ?? 1;
         const computedCat = getComputedCategory(w);
         const isEvoCat = computedCat === '進化武器' || computedCat === 'G級進化武器' || computedCat === '辿異進化武器';
-        const targetMaxLv = isEvoCat ? 100 : maxLv;
+        const evoLabel = getEvolutionLvLabel(w);
+        const isLv50 = /Lv\s*50$/i.test(name) || w.lv === 50;
+        const effectiveMaxLv = isEvoCat ? 100 : (isLv50 ? 50 : (w.isLevelWeapon ? 50 : maxLv));
 
         if (lvMatch) {
           const lvNum = parseInt(lvMatch[1], 10);
 
           if (lvDisplayFilter === '簡') {
-            // `Lv: 簡` 選択時は、「初期段階（Lv1）」と「その武器系統自身の真の最大レベル（maxLv）」の2件だけを表示する
-            if (lvNum !== 1 && lvNum !== targetMaxLv) {
+            // `Lv: 簡` 選択時は、「初期段階（Lv1）」と「最大段階（Lv50 / Lv100 等）」の両方を表示し、中間レベルのみ除外する
+            if (lvNum !== 1 && lvNum !== effectiveMaxLv) {
               return false;
             }
           } else if (lvDisplayFilter === '最大Lv') {
-            if (lvNum !== targetMaxLv) {
+            // レベル制武器（進化武器、isLevelWeapon、あるいは evoLabel === 'Lv1'）について、初期段階（Lv1）を除外
+            if (lvNum === 1 && (isEvoCat || w.isLevelWeapon || evoLabel === 'Lv1')) {
+              return false;
+            }
+            if (lvNum !== effectiveMaxLv) {
               return false;
             }
           }
@@ -595,7 +602,6 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
           // `Lv` 表記がないもの
           if (lvDisplayFilter === '最大Lv') {
             if (isEvoCat) {
-              const evoLabel = getEvolutionLvLabel(w);
               if (evoLabel !== 'Lv100') {
                 return false;
               }
@@ -968,7 +974,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                     </span>
                     <div className="truncate">
                       <div className="font-medium truncate flex items-center gap-1.5">
-                        <span>{weapon.name.replace(/Lv\s*1$/i, '')}</span>
+                        <span>{weapon.name.replace(/Lv\s*(1|50)$/i, '')}</span>
                         {(() => {
                           const evoLabel = getEvolutionLvLabel(weapon);
                           if (!evoLabel) return null;
@@ -1025,7 +1031,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                     </div>
                     <h2 className="text-xl font-bold text-white flex items-center gap-2 truncate">
                       <Sword className="w-5 h-5 text-amber-400 shrink-0" />
-                      <span className="truncate">{selectedWeapon.name.replace(/Lv\s*1$/i, '')}</span>
+                      <span className="truncate">{selectedWeapon.name.replace(/Lv\s*(1|50)$/i, '')}</span>
                       {(() => {
                         const evoLabel = getEvolutionLvLabel(selectedWeapon);
                         if (!evoLabel) return null;

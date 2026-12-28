@@ -292,45 +292,68 @@ for cfg in WEAPON_CONFIGS:
         full_row_text = tr + " " + description + " " + rank + " " + special_skill
         base_name = re.sub(r'Lv\d+', '', name).strip()
         
-        is_evolution_system = any(kw in name or kw in full_row_text for kw in ['大蛇ノ', '巨蟹', '獅子王', '闇崩護', '宝冷', '宝焔', '骸ノ怨', '真大蛇', '極大蛇', '真巨蟹', '極巨蟹', '真獅子王', '極獅子王', '真闇崩護', '極闇崩護', '真宝冷', '極宝冷', '真宝焔', '極宝焔', '真骸ノ怨', '極骸ノ怨', '【燦然】', '【絢爛】', '【煌然】', '【玲瓏】']) or "進化武器" in full_row_text or "G級進化" in full_row_text or "Ｇ級進化" in full_row_text or "辿異進化" in full_row_text
-
-        category = "通常武器"
-        if "辿異進化" in full_row_text or (is_evolution_system and zenith_skill):
-            category = "辿異進化武器"
-        elif "≪辿異" in full_row_text or ("辿異" in full_row_text and rank.startswith("GR") and rank != "GR" and any(str(n) in rank for n in ["200", "300", "400", "500", "600", "800"])):
-            category = "辿異武器"
-        elif "遷悠" in full_row_text:
-            category = "遷悠武器"
-        elif "始種" in full_row_text:
-            category = "始種武器"
-        elif "烈種" in full_row_text:
-            category = "烈種武器"
-        elif "覇種" in full_row_text:
-            category = "覇種武器"
-        elif "天嵐" in full_row_text:
-            category = "天嵐武器"
-        elif "剛種" in full_row_text:
-            category = "剛種武器"
-        elif "祈歌" in full_row_text:
-            category = "祈歌武器"
-        elif is_evolution_system:
-            if rank.startswith("HR") or rank.startswith("SR"):
-                category = "進化武器"
-            else:
-                category = "G級進化武器"
-        elif "G級技巧" in full_row_text or "Ｇ級技巧" in full_row_text or "≪G級技巧≫" in description:
+        # descriptionに "≪G級技巧≫" が含まれる武器（および同系統の Lv1〜Lv50）を必ず "category": "G級技巧武器" として確定させ、"G級武器" に上書きされないようにする
+        if "≪G級技巧≫" in description or "G級技巧" in full_row_text or "Ｇ級技巧" in full_row_text:
             category = "G級技巧武器"
-        elif "G級" in full_row_text or "Ｇ級" in full_row_text or rarity >= 10 or rank.startswith("GR") or rank == "GR":
-            category = "G級武器"
         else:
-            # 同一系統/ベース名が続いている場合やLv派生の場合、親のカテゴリを継承
-            if last_base_name and (base_name == last_base_name or base_name.startswith(last_base_name) or last_base_name.startswith(base_name)):
-                category = last_category
+            is_evolution_system = any(kw in name or kw in full_row_text for kw in ['大蛇ノ', '巨蟹', '獅子王', '闇崩護', '宝冷', '宝焔', '骸ノ怨', '真大蛇', '極大蛇', '真巨蟹', '極巨蟹', '真獅子王', '極獅子王', '真闇崩護', '極闇崩護', '真宝冷', '極宝冷', '真宝焔', '極宝焔', '真骸ノ怨', '極骸ノ怨', '【燦然】', '【絢爛】', '【煌然】', '【玲瓏】']) or "進化武器" in full_row_text or "G級進化" in full_row_text or "Ｇ級進化" in full_row_text or "辿異進化" in full_row_text
+
+            category = "通常武器"
+            if "辿異進化" in full_row_text or (is_evolution_system and zenith_skill):
+                category = "辿異進化武器"
+            elif "≪辿異" in full_row_text or ("辿異" in full_row_text and rank.startswith("GR") and rank != "GR" and any(str(n) in rank for n in ["200", "300", "400", "500", "600", "800"])):
+                category = "辿異武器"
+            elif "遷悠" in full_row_text:
+                category = "遷悠武器"
+            elif "始種" in full_row_text:
+                category = "始種武器"
+            elif "烈種" in full_row_text:
+                category = "烈種武器"
+            elif "覇種" in full_row_text:
+                category = "覇種武器"
+            elif "天嵐" in full_row_text:
+                category = "天嵐武器"
+            elif "剛種" in full_row_text:
+                category = "剛種武器"
+            elif "祈歌" in full_row_text:
+                category = "祈歌武器"
+            elif is_evolution_system:
+                if rank.startswith("HR") or rank.startswith("SR"):
+                    category = "進化武器"
+                else:
+                    category = "G級進化武器"
+            elif "G級" in full_row_text or "Ｇ級" in full_row_text or rarity >= 10 or rank.startswith("GR") or rank == "GR":
+                category = "G級武器"
+            else:
+                # 同一系統/ベース名が続いている場合やLv派生の場合、親のカテゴリを継承
+                if last_base_name and (base_name == last_base_name or base_name.startswith(last_base_name) or last_base_name.startswith(base_name)):
+                    category = last_category
 
         # rankによる厳密なガード: rank が HR または SR で始まる場合（GRではない場合）、G級武器やG級技巧武器にしない
         if rank.startswith("HR") or rank.startswith("SR"):
             if category in ["G級武器", "G級技巧武器", "辿異武器", "辿異進化武器", "遷悠武器", "G級進化武器"]:
                 category = "通常武器"
+
+        # G級武器ファイル (_g.htm) 由来で特殊カテゴリに該当しないものはG級武器とし、rankがHR等の場合はGRに補正する
+        if "_g.htm" in rel_path:
+            special_categories = [
+                "辿異武器", "辿異進化武器", "G級進化武器", "進化武器", 
+                "G級技巧武器", "祈歌武器", "遷悠武器", "始種武器", 
+                "烈種武器", "覇種武器", "天嵐武器", "剛種武器"
+            ]
+            if category not in special_categories:
+                category = "G級武器"
+                if not rank or rank.startswith("HR") or rank.startswith("SR") or rank in ["下位", "上位"]:
+                    rank = "GR"
+
+        # 特殊カテゴリに該当せず、rankがGRで始まるレコードはすべてG級武器とする
+        special_categories = [
+            "辿異武器", "辿異進化武器", "G級進化武器", "進化武器", 
+            "G級技巧武器", "祈歌武器", "遷悠武器", "始種武器", 
+            "烈種武器", "覇種武器", "天嵐武器", "剛種武器"
+        ]
+        if category not in special_categories and rank.startswith("GR"):
+            category = "G級武器"
 
         # ランク (rank) の継承・補正
         if not rank or rank == "HR" or rank == "下位" or rank == "上位":
@@ -401,8 +424,22 @@ print(f"\n全14武器種の総抽出件数: {len(all_weapons)} 件")
 # デバッグ確認: ゼナ・ヴァッサーLv50 と 棘冠剣ローゼンプリル
 print("\n--- ターゲット武器のデータ確認 ---")
 for w in all_weapons:
-    if "ゼナ・ヴァッサー" in w["name"] or "ローゼンプリル" in w["name"]:
+    if "ゼナ・ヴァッサー" in w["name"] or "ローゼンプリル" in w["name"] or "ガラティーン" in w["name"]:
         print(f"Name: {w['name']}, Rarity: {w['rarity']}, Category: {w['category']}, Rank: {w['rank']}, Sharpness: {w['sharpness']} (idx6={w['sharpness'][6]}, idx7={w['sharpness'][7]})")
+
+# すべてのカテゴリ判定・継承処理が終わった一番最後（json.dumpの直前）でG級技巧武器を最終確定
+g_kikou_bases = set()
+for w in all_weapons:
+    desc = w.get("description", "")
+    if "≪G級技巧≫" in desc or "≪Ｇ級技巧≫" in desc or "G級技巧" in desc or "Ｇ級技巧" in desc:
+        base_name = re.sub(r'Lv\d+', '', w['name']).strip()
+        g_kikou_bases.add((w['weaponType'], base_name))
+
+for w in all_weapons:
+    desc = w.get("description", "")
+    base_name = re.sub(r'Lv\d+', '', w['name']).strip()
+    if "≪G級技巧≫" in desc or "≪Ｇ級技巧≫" in desc or "G級技巧" in desc or "Ｇ級技巧" in desc or (w['weaponType'], base_name) in g_kikou_bases:
+        w["category"] = "G級技巧武器"
 
 os.makedirs("src/data", exist_ok=True)
 output_path = "src/data/weapons.json"
