@@ -149,7 +149,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
     }
 
     setIsLoadingWeapons(true);
-    fetch(`/data/weapons/${key}.json`)
+    fetch(`${import.meta.env.BASE_URL}data/weapons/${key}.json`)
       .then(res => {
         if (!res.ok) throw new Error(`Failed to load ${key}.json`);
         return res.json();
