@@ -286,12 +286,16 @@ for cfg in WEAPON_CONFIGS:
         upgrade_mats = parse_mats(tds[min(up_idx, len(tds)-1)][1])
         description = clean(tds[min(desc_idx, len(tds)-1)][1])
 
+        zenith_skill = special_skill if ("辿異" in special_skill or "≪辿異" in special_skill) else ""
+
         # カテゴリ (category) と 辿異スキル (zenithSkill) の判定
         full_row_text = tr + " " + description + " " + rank + " " + special_skill
         base_name = re.sub(r'Lv\d+', '', name).strip()
         
+        is_evolution_system = any(kw in name or kw in full_row_text for kw in ['大蛇ノ', '巨蟹', '獅子王', '闇崩護', '宝冷', '宝焔', '骸ノ怨', '真大蛇', '極大蛇', '真巨蟹', '極巨蟹', '真獅子王', '極獅子王', '真闇崩護', '極闇崩護', '真宝冷', '極宝冷', '真宝焔', '極宝焔', '真骸ノ怨', '極骸ノ怨', '【燦然】', '【絢爛】', '【煌然】', '【玲瓏】']) or "進化武器" in full_row_text or "G級進化" in full_row_text or "Ｇ級進化" in full_row_text or "辿異進化" in full_row_text
+
         category = "通常武器"
-        if "辿異進化" in full_row_text:
+        if "辿異進化" in full_row_text or (is_evolution_system and zenith_skill):
             category = "辿異進化武器"
         elif "≪辿異" in full_row_text or ("辿異" in full_row_text and rank.startswith("GR") and rank != "GR" and any(str(n) in rank for n in ["200", "300", "400", "500", "600", "800"])):
             category = "辿異武器"
@@ -309,14 +313,15 @@ for cfg in WEAPON_CONFIGS:
             category = "剛種武器"
         elif "祈歌" in full_row_text:
             category = "祈歌武器"
-        elif "G級進化" in full_row_text or "Ｇ級進化" in full_row_text or "真大蛇" in full_row_text or "極大蛇" in full_row_text or "真巨蟹" in full_row_text or "極巨蟹" in full_row_text or "真獅子王" in full_row_text or "極獅子王" in full_row_text or "真闇崩護" in full_row_text or "極闇崩護" in full_row_text or "真宝冷" in full_row_text or "極宝冷" in full_row_text or "真宝焔" in full_row_text or "極宝焔" in full_row_text or "真骸ノ怨" in full_row_text or "極骸ノ怨" in full_row_text:
-            category = "G級進化武器"
+        elif is_evolution_system:
+            if rank.startswith("HR") or rank.startswith("SR"):
+                category = "進化武器"
+            else:
+                category = "G級進化武器"
         elif "G級技巧" in full_row_text or "Ｇ級技巧" in full_row_text or "≪G級技巧≫" in description:
             category = "G級技巧武器"
         elif "G級" in full_row_text or "Ｇ級" in full_row_text or rarity >= 10 or rank.startswith("GR") or rank == "GR":
             category = "G級武器"
-        elif any(sys in name or sys in full_row_text for sys in ['大蛇ノ', '巨蟹', '獅子王', '【燦然】', '【絢爛】', '【煌然】', '【玲瓏】']):
-            category = "進化武器"
         else:
             # 同一系統/ベース名が続いている場合やLv派生の場合、親のカテゴリを継承
             if last_base_name and (base_name == last_base_name or base_name.startswith(last_base_name) or last_base_name.startswith(base_name)):
@@ -326,8 +331,6 @@ for cfg in WEAPON_CONFIGS:
         if rank.startswith("HR") or rank.startswith("SR"):
             if category in ["G級武器", "G級技巧武器", "辿異武器", "辿異進化武器", "遷悠武器", "G級進化武器"]:
                 category = "通常武器"
-
-        zenith_skill = special_skill if ("辿異" in special_skill or "≪辿異" in special_skill) else ""
 
         # ランク (rank) の継承・補正
         if not rank or rank == "HR" or rank == "下位" or rank == "上位":

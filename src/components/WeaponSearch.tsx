@@ -47,6 +47,10 @@ export interface WeaponItem {
   shotType?: string;
   melodyInfo?: string;
   shellType?: string;
+  zenithSkill?: string;
+  isLevelWeapon?: boolean;
+  lv?: number;
+  isMaxLv?: boolean;
 }
 
 const ALL_WEAPONS = weaponsData as WeaponItem[];
@@ -122,218 +126,43 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
   const [modalMaterialId, setModalMaterialId] = useState<string | null>(null);
   const [modalMaterialName, setModalMaterialName] = useState<string>('');
 
-  // 事前集計マップを 1回だけ構築する O(N)
-  const { weaponDescMap, maxLvMap, hasLvVariantsMap, computedCategoryMap } = useMemo(() => {
-    const descMap = new Map<string, string>();
-    const maxLMap = new Map<string, number>();
-    const hasVarMap = new Map<string, boolean>();
-    const catMap = new Map<string, string>();
-
-    ALL_WEAPONS.forEach(w => {
-      const compositeKey = `${w.weaponType}:${w.id}`;
-      if (w.description && w.description.trim() !== '') {
-        descMap.set(compositeKey, w.description);
-      }
-    });
-
-    ALL_WEAPONS.forEach(w => {
-      const name = w.name || '';
-      const baseName = name.replace(/\s*Lv\s*\d+/i, '').trim();
-      const key = `${w.weaponType}:${baseName}`;
-      const m = name.match(/Lv\s*(\d+)/i);
-      const lvNum = m ? parseInt(m[1], 10) : 1;
-      const evolutionKeywords = ['大蛇ノ', '巨蟹', '獅子王', '【燦然】', '【絢爛】', '【煌然】', '【玲瓏】'];
-      const isEvolutionSystem = evolutionKeywords.some(sys => baseName.includes(sys) || name.includes(sys));
-
-      if (isEvolutionSystem) {
-        maxLMap.set(key, 100);
-      } else {
-        const currentMax = maxLMap.get(key) || 1;
-        if (lvNum > currentMax) {
-          maxLMap.set(key, lvNum);
-        } else if (!maxLMap.has(key)) {
-          maxLMap.set(key, 1);
-        }
-      }
-    });
-
-    ALL_WEAPONS.forEach(w => {
-      const name = w.name || '';
-      const baseName = name.replace(/\s*Lv\s*\d+/i, '').trim();
-      const key = `${w.weaponType}:${baseName}`;
-      if (name.match(/Lv\s*\d+/i)) {
-        hasVarMap.set(key, true);
-      }
-    });
-
-    ALL_WEAPONS.forEach(w => {
-      const compositeKey = `${w.weaponType}:${w.id}`;
-      const fullRowText = `${w.name || ''} ${w.description || ''} ${w.rank || ''} ${w.specialSkill || ''} ${(w as any).zenithSkill || ''} ${w.category || (w as any).category || ''}`;
-      const rank = w.rank || '';
-      const name = w.name || '';
-      const zenithSkill = (w as any).zenithSkill || '';
-
-      const desc = w.description || descMap.get(compositeKey) || '';
-      const isGTechByDesc = fullRowText.includes('G級技巧') || fullRowText.includes('Ｇ級技巧') || desc.includes('≪G級技巧≫') || desc.includes('G級技巧');
-
-      let baseCategory = w.category || '通常武器';
-      if (baseCategory === 'G級技巧武器' || isGTechByDesc) {
-        catMap.set(compositeKey, 'G級技巧武器');
-        return;
-      }
-
-      let computedCategoryStr = '通常武器';
-
-      if (baseCategory === '覇種武器' || fullRowText.includes('覇種')) {
-        computedCategoryStr = '覇種武器';
-      } else if (baseCategory === '烈種武器' || fullRowText.includes('烈種')) {
-        computedCategoryStr = '烈種武器';
-      } else if (baseCategory === '始種武器' || fullRowText.includes('始種')) {
-        computedCategoryStr = '始種武器';
-      } else if (baseCategory === '天嵐武器' || fullRowText.includes('天嵐')) {
-        computedCategoryStr = '天嵐武器';
-      } else if (baseCategory === '剛種武器' || fullRowText.includes('剛種')) {
-        computedCategoryStr = '剛種武器';
-      } else if (baseCategory === '遷悠武器' || fullRowText.includes('遷悠')) {
-        computedCategoryStr = '遷悠武器';
-      } else if (
-        fullRowText.includes('≪辿異') ||
-        (fullRowText.includes('辿異') && rank.startsWith('GR') && rank !== 'GR' && ['200', '300', '400', '500', '600', '800'].some(n => rank.includes(n)))
-      ) {
-        computedCategoryStr = '辿異武器';
-      } else {
-        const isEvolutionSystem = (
-          baseCategory === '進化武器' ||
-          ['大蛇ノ', '巨蟹', '獅子王', '【燦然】', '【絢爛】', '【煌然】', '【玲瓏】'].some(sys => name.includes(sys))
-        );
-
-        if (isEvolutionSystem) {
-          const isZenithEvolution = (
-            zenithSkill.trim() !== '' ||
-            ['GR200', 'GR300', 'GR400', 'GR500', 'GR600', 'GR800'].some(r => rank.includes(r)) ||
-            name.startsWith('極')
-          );
-          const isGClassEvolution = (
-            rank === 'GR' || rank === 'GR1' || rank.startsWith('GR1') || rank.startsWith('G')
-          );
-
-          if (isZenithEvolution) {
-            computedCategoryStr = '辿異進化武器';
-          } else if (isGClassEvolution) {
-            computedCategoryStr = 'G級進化武器';
-          } else {
-            computedCategoryStr = '進化武器';
-          }
-        } else if (fullRowText.includes('祈歌')) {
-          computedCategoryStr = '祈歌武器';
-        } else if (isGTechByDesc) {
-          computedCategoryStr = 'G級技巧武器';
-        } else if (fullRowText.includes('G級') || fullRowText.includes('Ｇ級') || w.rarity >= 20 || rank.startsWith('GR') || rank === 'GR') {
-          computedCategoryStr = 'G級武器';
-        }
-      }
-
-      if (computedCategoryStr === '通常武器' && w.rarity >= 12) {
-        computedCategoryStr = 'G級武器';
-      }
-
-      catMap.set(compositeKey, computedCategoryStr);
-    });
-
-    return {
-      weaponDescMap: descMap,
-      maxLvMap: maxLMap,
-      hasLvVariantsMap: hasVarMap,
-      computedCategoryMap: catMap,
-    };
-  }, []);
-
-  const getWeaponDescription = (w: WeaponItem) => {
-    if (w.description && w.description.trim() !== '') {
-      return w.description;
-    }
-    const compositeKey = `${w.weaponType}:${w.id}`;
-    if (weaponDescMap.has(compositeKey)) {
-      return weaponDescMap.get(compositeKey)!;
-    }
-    return '';
-  };
-
-  const isWeaponMaxLvOrNoLv = (w: WeaponItem) => {
-    const name = w.name || '';
-    const lvMatch = name.match(/Lv\s*(\d+)/i);
-    const baseName = name.replace(/\s*Lv\s*\d+/i, '').trim();
-    const evolutionKeywords = ['大蛇ノ', '巨蟹', '獅子王', '【燦然】', '【絢爛】', '【煌然】', '【玲瓏】'];
-    const isEvolutionSystem = evolutionKeywords.some(sys => baseName.includes(sys));
-
-    if (isEvolutionSystem) {
-      if (lvMatch) return false;
-      if (getEvolutionLvLabel(w) === 'Lv1') return false;
-      return true;
-    }
-
-    const key = `${w.weaponType}:${baseName}`;
-    const hasLvVariants = hasLvVariantsMap.get(key) ?? false;
-
-    if (lvMatch) {
-      const lvNum = parseInt(lvMatch[1], 10);
-      const maxLv = maxLvMap.get(key) ?? 1;
-      return lvNum === maxLv;
-    } else if (hasLvVariants) {
-      return false;
-    }
-
-    if (getEvolutionLvLabel(w) === 'Lv1') {
-      return false;
-    }
-
-    return true;
-  };
-  // 武器名にレベル表記がない進化武器等にLvバッジ（Lv1 / Lv100など）を付与するためのヘルパー
-  const getEvolutionLvLabel = (w: WeaponItem) => {
-    const name = w.name || '';
-    if (name.match(/Lv\s*\d+/i)) return null;
-
-    const baseName = name.trim();
-    const evolutionKeywords = ['大蛇ノ', '巨蟹', '獅子王', '【燦然】', '【絢爛】', '【煌然】', '【玲瓏】'];
-    const isEvolutionSystem = evolutionKeywords.some(sys => baseName.includes(sys));
-
-    if (w.id.endsWith('100') || isEvolutionSystem) {
-      if (w.id.endsWith('100')) return 'Lv100';
-      if (w.id.endsWith('50')) return 'Lv50';
-
-      const sameNameWeapons = ALL_WEAPONS.filter(item => 
-        item.weaponType === w.weaponType && 
-        (item.name === w.name || item.id.slice(0, 6) === w.id.slice(0, 6))
-      );
-
-      if (sameNameWeapons.length > 1) {
-        const sorted = [...sameNameWeapons].sort((a, b) => a.attack - b.attack);
-        const minW = sorted[0];
-        const maxW = sorted[sorted.length - 1];
-
-        if (w.id === maxW.id || (w.attack === maxW.attack && w.id >= maxW.id)) {
-          return 'Lv100';
-        } else if (w.id === minW.id || (w.attack === minW.attack && w.id <= minW.id)) {
-          return 'Lv1';
-        }
-      }
-
-      if (isEvolutionSystem) {
-        return 'Lv100';
-      }
-    }
-
-    if (w.id.endsWith('50')) {
-      return 'Lv50';
-    }
-
-    return null;
-  };
-
+  const getWeaponDescription = (w: WeaponItem) => w.description || '';
+  const isWeaponMaxLvOrNoLv = (w: WeaponItem) => w.isMaxLv ?? true;
   const getComputedCategory = (w: WeaponItem & { category?: string }) => {
-    const compositeKey = `${w.weaponType}:${w.id}`;
-    return computedCategoryMap.get(compositeKey) || w.category || '通常武器';
+    const cat = w.category || '通常武器';
+    if (cat === '進化武器' || cat === 'G級進化武器' || cat === '辿異進化武器') {
+      const rank = w.rank || '';
+      const isGr200to800 = (() => {
+        const m = rank.match(/^GR(\d+)$/);
+        if (m) {
+          const val = parseInt(m[1], 10);
+          return val >= 200 && val <= 800;
+        }
+        return false;
+      })();
+      if (cat === '辿異進化武器' || w.zenithSkill || isGr200to800) {
+        return '辿異進化武器';
+      }
+      if (rank.startsWith('GR')) {
+        return 'G級進化武器';
+      }
+      if (rank.startsWith('HR') || rank.startsWith('SR')) {
+        return '進化武器';
+      }
+      return rank.startsWith('GR') ? 'G級進化武器' : '進化武器';
+    }
+    return cat;
+  };
+  const getEvolutionLvLabel = (w: WeaponItem) => {
+    if (w.lv && w.lv > 1) return 'Lv' + w.lv;
+    if (w.isLevelWeapon) return 'Lv1';
+    const computedCat = w.category || '通常武器';
+    const isEvoCat = computedCat === '進化武器' || computedCat === 'G級進化武器' || computedCat === '辿異進化武器';
+    if (isEvoCat && !/Lv\s*\d+/i.test(w.name)) {
+      if (w.id.endsWith('100') || w.id === '100') return 'Lv100';
+      return 'Lv1';
+    }
+    return null;
   };
 
   const renderSlotsView = (w: WeaponItem & { category?: string }) => {
@@ -744,28 +573,36 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
       if (lvDisplayFilter !== '全') {
         const name = w.name || '';
         const lvMatch = name.match(/Lv\s*(\d+)/i);
-        const baseName = name.replace(/\s*Lv\s*\d+/i, '').trim();
-        const key = `${w.weaponType}:${baseName}`;
-        const maxLv = maxLvMap.get(key) ?? 1;
+        const maxLv = w.lv ?? 1;
+        const computedCat = getComputedCategory(w);
+        const isEvoCat = computedCat === '進化武器' || computedCat === 'G級進化武器' || computedCat === '辿異進化武器';
+        const targetMaxLv = isEvoCat ? 100 : maxLv;
 
         if (lvMatch) {
           const lvNum = parseInt(lvMatch[1], 10);
 
           if (lvDisplayFilter === '簡') {
             // `Lv: 簡` 選択時は、「初期段階（Lv1）」と「その武器系統自身の真の最大レベル（maxLv）」の2件だけを表示する
-            if (lvNum !== 1 && lvNum !== maxLv) {
+            if (lvNum !== 1 && lvNum !== targetMaxLv) {
               return false;
             }
           } else if (lvDisplayFilter === '最大Lv') {
-            if (!isWeaponMaxLvOrNoLv(w)) {
+            if (lvNum !== targetMaxLv) {
               return false;
             }
           }
         } else {
           // `Lv` 表記がないもの
           if (lvDisplayFilter === '最大Lv') {
-            if (!isWeaponMaxLvOrNoLv(w)) {
-              return false;
+            if (isEvoCat) {
+              const evoLabel = getEvolutionLvLabel(w);
+              if (evoLabel !== 'Lv100') {
+                return false;
+              }
+            } else {
+              if (!isWeaponMaxLvOrNoLv(w)) {
+                return false;
+              }
             }
           }
         }
@@ -825,7 +662,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
     }
 
     return list;
-  }, [selectedWeaponType, query, rarityFilter, elementFilter, statusFilter, categoryFilter, lvDisplayFilter, weaponStatusFilter, reachFilter, slotsFilter, targetSpecialSkill, targetFounderSkill, sortBy, parentMap, childrenMap, maxLvMap]);
+  }, [selectedWeaponType, query, rarityFilter, elementFilter, statusFilter, categoryFilter, lvDisplayFilter, weaponStatusFilter, reachFilter, slotsFilter, targetSpecialSkill, targetFounderSkill, sortBy, parentMap, childrenMap]);
 
   // リストの項目（武器 or 境界バー）を構築する配列
   const virtualListItems = useMemo(() => {
