@@ -155,7 +155,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
   };
   const getEvolutionLvLabel = (w: WeaponItem) => {
     if (w.lv && w.lv > 1) return 'Lv' + w.lv;
-    if (w.isLevelWeapon) return 'Lv1';
+    if (w.isLevelWeapon || /Lv\s*1$/i.test(w.name)) return 'Lv1';
     const computedCat = w.category || '通常武器';
     const isEvoCat = computedCat === '進化武器' || computedCat === 'G級進化武器' || computedCat === '辿異進化武器';
     if (isEvoCat && !/Lv\s*\d+/i.test(w.name)) {
@@ -968,7 +968,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                     </span>
                     <div className="truncate">
                       <div className="font-medium truncate flex items-center gap-1.5">
-                        <span>{weapon.name}</span>
+                        <span>{weapon.name.replace(/Lv\s*1$/i, '')}</span>
                         {(() => {
                           const evoLabel = getEvolutionLvLabel(weapon);
                           if (!evoLabel) return null;
@@ -1025,7 +1025,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                     </div>
                     <h2 className="text-xl font-bold text-white flex items-center gap-2 truncate">
                       <Sword className="w-5 h-5 text-amber-400 shrink-0" />
-                      <span className="truncate">{selectedWeapon.name}</span>
+                      <span className="truncate">{selectedWeapon.name.replace(/Lv\s*1$/i, '')}</span>
                       {(() => {
                         const evoLabel = getEvolutionLvLabel(selectedWeapon);
                         if (!evoLabel) return null;
