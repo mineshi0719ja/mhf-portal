@@ -126,6 +126,27 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
   const [modalMaterialId, setModalMaterialId] = useState<string | null>(null);
   const [modalMaterialName, setModalMaterialName] = useState<string>('');
 
+  const hasLevelVariantsSet = useMemo(() => {
+    const lvBaseNames = new Set<string>();
+    ALL_WEAPONS.forEach(w => {
+      const m = w.name.match(/^(.*?)\s*Lv\s*\d+/i);
+      if (m) {
+        const baseName = m[1].trim();
+        lvBaseNames.add(`${w.weaponType}:${baseName}`);
+      }
+    });
+
+    const set = new Set<string>();
+    ALL_WEAPONS.forEach(w => {
+      const nameKey = `${w.weaponType}:${w.name}`;
+      if (lvBaseNames.has(nameKey)) {
+        set.add(nameKey);
+      }
+    });
+    return set;
+  }, []);
+
+
   const getWeaponDescription = (w: WeaponItem) => w.description || '';
   const isWeaponMaxLvOrNoLv = (w: WeaponItem) => w.isMaxLv ?? true;
   const getComputedCategory = (w: WeaponItem & { category?: string }) => {
@@ -161,6 +182,9 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
     const isEvoCat = computedCat === '進化武器' || computedCat === 'G級進化武器' || computedCat === '辿異進化武器';
     if (isEvoCat && !/Lv\s*\d+/i.test(w.name)) {
       if (w.id.endsWith('100') || w.id === '100') return 'Lv100';
+      return 'Lv1';
+    }
+    if (!isEvoCat && !/Lv\s*\d+/i.test(w.name) && hasLevelVariantsSet.has(`${w.weaponType}:${w.name}`)) {
       return 'Lv1';
     }
     return null;
@@ -572,12 +596,16 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
 
       // Lv 表示フィルタ (デフォルト: 簡)
       if (lvDisplayFilter !== '全') {
+        const evoLabel = getEvolutionLvLabel(w);
+        if ((lvDisplayFilter === 'max' || lvDisplayFilter === '最大Lv') && evoLabel === 'Lv1') {
+          return false;
+        }
+
         const name = w.name || '';
         const lvMatch = name.match(/Lv\s*(\d+)/i);
         const maxLv = w.lv ?? 1;
         const computedCat = getComputedCategory(w);
         const isEvoCat = computedCat === '進化武器' || computedCat === 'G級進化武器' || computedCat === '辿異進化武器';
-        const evoLabel = getEvolutionLvLabel(w);
         const isLv50 = /Lv\s*50$/i.test(name) || w.lv === 50;
         const effectiveMaxLv = isEvoCat ? 100 : (isLv50 ? 50 : (w.isLevelWeapon ? 50 : maxLv));
 
@@ -589,7 +617,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
             if (lvNum !== 1 && lvNum !== effectiveMaxLv) {
               return false;
             }
-          } else if (lvDisplayFilter === '最大Lv') {
+          } else if (lvDisplayFilter === '最大Lv' || lvDisplayFilter === 'max') {
             // レベル制武器（進化武器、isLevelWeapon、あるいは evoLabel === 'Lv1'）について、初期段階（Lv1）を除外
             if (lvNum === 1 && (isEvoCat || w.isLevelWeapon || evoLabel === 'Lv1')) {
               return false;
@@ -600,7 +628,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
           }
         } else {
           // `Lv` 表記がないもの
-          if (lvDisplayFilter === '最大Lv') {
+          if (lvDisplayFilter === '最大Lv' || lvDisplayFilter === 'max') {
             if (isEvoCat) {
               if (evoLabel !== 'Lv100') {
                 return false;
