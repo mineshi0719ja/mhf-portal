@@ -146,6 +146,21 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
     return set;
   }, []);
 
+  const baseDescriptionMap = useMemo(() => {
+    const map = new Map<string, string>();
+    ALL_WEAPONS.forEach(w => {
+      if (!w.description || !w.description.trim()) return;
+      const m = w.name.match(/^(.*?)\s*Lv\s*\d+/i);
+      const baseName = m ? m[1].trim() : w.name.trim();
+      const key = `${w.weaponType}:${baseName}`;
+      const isLv1 = /Lv\s*1\b/i.test(w.name) || w.lv === 1;
+      if (isLv1 || !map.has(key)) {
+        map.set(key, w.description);
+      }
+    });
+    return map;
+  }, []);
+
 
   const getWeaponDescription = (w: WeaponItem) => w.description || '';
   const isWeaponMaxLvOrNoLv = (w: WeaponItem) => w.isMaxLv ?? true;
@@ -1132,7 +1147,13 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                   )}
                 </div>
                 <p className="text-xs text-slate-300 leading-relaxed bg-slate-950 p-2.5 rounded border border-slate-800">
-                  {getWeaponDescription(selectedWeapon) || '説明文はありません。'}
+                  {(() => {
+                    const desc = getWeaponDescription(selectedWeapon);
+                    if (desc) return desc;
+                    const match = selectedWeapon.name.match(/^(.*?)\s*Lv\s*\d+/i);
+                    const baseName = match ? match[1].trim() : selectedWeapon.name.trim();
+                    return baseDescriptionMap.get(`${selectedWeapon.weaponType}:${baseName}`) || '説明文はありません。';
+                  })()}
                 </p>
 
                 {(selectedWeapon.specialSkill || selectedWeapon.ammoInfo || selectedWeapon.melodyInfo || selectedWeapon.shellType || selectedWeapon.bottleInfo || selectedWeapon.shotType || selectedWeapon.recoilInfo || selectedWeapon.reloadInfo) && (
