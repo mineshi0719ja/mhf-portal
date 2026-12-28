@@ -1,4 +1,4 @@
-import { useState, useMemo, useRef } from 'react';
+import { useState, useMemo, useRef, useEffect } from 'react';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import {
   Search,
@@ -9,8 +9,8 @@ import {
   Sparkles,
   ExternalLink,
   Hash,
+  Loader2,
 } from 'lucide-react';
-import weaponsData from '../data/weapons.json';
 import materialsData from '../data/materials.json';
 import materialDetailsData from '../data/materialDetails.json';
 import type { MaterialItem, MaterialDetail } from '../types/material';
@@ -53,13 +53,28 @@ export interface WeaponItem {
   isMaxLv?: boolean;
 }
 
-const ALL_WEAPONS = weaponsData as WeaponItem[];
-
 const WEAPON_TYPES = [
   '片手剣', '双剣', '大剣', '太刀', 'ハンマー', '狩猟笛',
   'ランス', 'ガンランス', 'スラッシュアックスF', '穿龍棍',
   'マグネットスパイク', 'ライトボウガン', 'ヘビィボウガン', '弓'
 ];
+
+const WEAPON_TYPE_KEYS: Record<string, string> = {
+  '片手剣': 'katate',
+  '双剣': 'souken',
+  '大剣': 'taiken',
+  '太刀': 'tachi',
+  'ハンマー': 'hammer',
+  '狩猟笛': 'horn',
+  'ランス': 'lance',
+  'ガンランス': 'gunlance',
+  'スラッシュアックスF': 'slaxe',
+  '穿龍棍': 'tonfa',
+  'マグネットスパイク': 'magspike',
+  'ライトボウガン': 'right',
+  'ヘビィボウガン': 'heavy',
+  '弓': 'yumi',
+};
 
 const WEAPON_COEFFS: Record<string, number> = {
   '片手剣': 1.4,
@@ -94,6 +109,45 @@ interface WeaponSearchProps {
 export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSearchProps) {
 
   const [selectedWeaponType, setSelectedWeaponType] = useState<string>('片手剣');
+  const [weapons, setWeapons] = useState<WeaponItem[]>([]);
+  const [isLoadingWeapons, setIsLoadingWeapons] = useState<boolean>(true);
+  const weaponsCacheRef = useRef<Map<string, WeaponItem[]>>(new Map());
+
+  // 選択中の武器種別JSONをLazy Load
+  useEffect(() => {
+    let isMounted = true;
+    const key = WEAPON_TYPE_KEYS[selectedWeaponType];
+    if (!key) return;
+
+    if (weaponsCacheRef.current.has(selectedWeaponType)) {
+      setWeapons(weaponsCacheRef.current.get(selectedWeaponType)!);
+      setIsLoadingWeapons(false);
+      return;
+    }
+
+    setIsLoadingWeapons(true);
+    fetch(`/data/weapons/${key}.json`)
+      .then(res => {
+        if (!res.ok) throw new Error(`Failed to load ${key}.json`);
+        return res.json();
+      })
+      .then((data: WeaponItem[]) => {
+        if (!isMounted) return;
+        weaponsCacheRef.current.set(selectedWeaponType, data);
+        setWeapons(data);
+        setIsLoadingWeapons(false);
+      })
+      .catch(err => {
+        if (!isMounted) return;
+        console.error("Failed to load weapon data:", err);
+        setWeapons([]);
+        setIsLoadingWeapons(false);
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [selectedWeaponType]);
   const [query, setQuery] = useState<string>('');
   const [rarityFilter, setRarityFilter] = useState<string>('すべて');
   const [categoryFilter, setCategoryFilter] = useState<string>('すべて'); 
@@ -128,7 +182,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
 
   const hasLevelVariantsSet = useMemo(() => {
     const lvBaseNames = new Set<string>();
-    ALL_WEAPONS.forEach(w => {
+    weapons.forEach(w => {
       const m = w.name.match(/^(.*?)\s*Lv\s*\d+/i);
       if (m) {
         const baseName = m[1].trim();
@@ -137,18 +191,18 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
     });
 
     const set = new Set<string>();
-    ALL_WEAPONS.forEach(w => {
+    weapons.forEach(w => {
       const nameKey = `${w.weaponType}:${w.name}`;
       if (lvBaseNames.has(nameKey)) {
         set.add(nameKey);
       }
     });
     return set;
-  }, []);
+  }, [weapons]);
 
   const baseDescriptionMap = useMemo(() => {
     const map = new Map<string, string>();
-    ALL_WEAPONS.forEach(w => {
+    weapons.forEach(w => {
       if (!w.description || !w.description.trim()) return;
       const m = w.name.match(/^(.*?)\s*Lv\s*\d+/i);
       const baseName = m ? m[1].trim() : w.name.trim();
@@ -159,7 +213,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
       }
     });
     return map;
-  }, []);
+  }, [weapons]);
 
 
   const getWeaponDescription = (w: WeaponItem) => w.description || '';
@@ -300,7 +354,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
 
   const maxSharpnessValue = useMemo(() => {
     let max = 1;
-    ALL_WEAPONS.forEach(w => {
+    weapons.forEach(w => {
       if (w.sharpness) {
         const sum1 = w.sharpness.reduce((a, b) => a + b, 0);
         if (sum1 > max) max = sum1;
@@ -311,7 +365,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
       }
     });
     return max;
-  }, []);
+  }, [weapons]);
 
   // （maxLvMapは上部の事前集計useMemo内で構築済み）
 
@@ -320,9 +374,16 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
     return DETAILS_MAP[currentModalMaterialItem.id] ?? null;
   }, [currentModalMaterialItem]);
   
-  const [selectedWeapon, setSelectedWeapon] = useState<WeaponItem | null>(() => {
-    return ALL_WEAPONS.find(w => w.weaponType === '片手剣') ?? ALL_WEAPONS[0] ?? null;
-  });
+  const [selectedWeapon, setSelectedWeapon] = useState<WeaponItem | null>(null);
+
+  // 武器種が切り替わったら、選択中武器をその武器種の先頭（または最初のマッチ）にリセット
+  useEffect(() => {
+    if (weapons.length > 0) {
+      setSelectedWeapon(weapons[0] ?? null);
+    } else {
+      setSelectedWeapon(null);
+    }
+  }, [weapons]);
 
   const { weaponMap, parentMap, childrenMap } = useMemo(() => {
     const wMap = new Map<string, WeaponItem>();
@@ -347,12 +408,12 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
       'yumi': '弓',
     };
 
-    ALL_WEAPONS.forEach(w => {
+    weapons.forEach(w => {
       const compositeKey = `${w.weaponType}:${w.id}`;
       wMap.set(compositeKey, w);
     });
 
-    ALL_WEAPONS.forEach(w => {
+    weapons.forEach(w => {
       if (w.paths) {
         w.paths.forEach(p => {
           const currentKey = `${w.weaponType}:${w.id}`;
@@ -413,7 +474,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
     });
 
     return { weaponMap: wMap, parentMap: pMap, childrenMap: cMap };
-  }, []);
+  }, [weapons]);
 
   interface TreeNode {
     weapon: WeaponItem;
@@ -521,17 +582,17 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
 
   const specialSkillOptions = useMemo(() => {
     const set = new Set<string>();
-    ALL_WEAPONS.forEach(w => {
+    weapons.forEach(w => {
       if (w.specialSkill && w.specialSkill.trim()) {
         set.add(w.specialSkill.trim());
       }
     });
     return ['すべて', '辿異スキルあり', ...Array.from(set).sort()];
-  }, []);
+  }, [weapons]);
 
   const founderSkillOptions = useMemo(() => {
     const set = new Set<string>();
-    ALL_WEAPONS.forEach(w => {
+    weapons.forEach(w => {
       const text = `${w.specialSkill || ''} ${w.description || ''} ${w.ammoInfo || ''}`;
       if (text.includes('始種')) {
         const matches = text.match(/≪始種[^＞]*≫/g);
@@ -543,7 +604,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
       }
     });
     return ['すべて', '始種スキルあり', ...Array.from(set).sort()];
-  }, []);
+  }, [weapons]);
 
   const getWeaponAttackRate = (w: WeaponItem) => {
     const coeff = WEAPON_COEFFS[w.weaponType] || 1;
@@ -552,7 +613,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
 
   const filteredWeapons = useMemo(() => {
     const q = query.trim().toLowerCase();
-    let list = ALL_WEAPONS.filter((w) => {
+    let list = weapons.filter((w) => {
       if (selectedWeaponType && w.weaponType !== selectedWeaponType) return false;
 
       if (rarityFilter === 'R1-3' && w.rarity > 3) return false;
@@ -711,7 +772,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
     }
 
     return list;
-  }, [selectedWeaponType, query, rarityFilter, elementFilter, statusFilter, categoryFilter, lvDisplayFilter, weaponStatusFilter, reachFilter, slotsFilter, targetSpecialSkill, targetFounderSkill, sortBy, parentMap, childrenMap]);
+  }, [weapons, selectedWeaponType, query, rarityFilter, elementFilter, statusFilter, categoryFilter, lvDisplayFilter, weaponStatusFilter, reachFilter, slotsFilter, targetSpecialSkill, targetFounderSkill, sortBy, parentMap, childrenMap]);
 
   // リストの項目（武器 or 境界バー）を構築する配列
   const virtualListItems = useMemo(() => {
@@ -742,12 +803,6 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
 
   const handleWeaponTypeChange = (wType: string) => {
     setSelectedWeaponType(wType);
-    const firstMatch = ALL_WEAPONS.find(w => w.weaponType === wType);
-    if (firstMatch) {
-      setSelectedWeapon(firstMatch);
-    } else {
-      setSelectedWeapon(null);
-    }
   };
 
 
@@ -965,7 +1020,13 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
       </div>
 
       <main className="flex-1 flex overflow-hidden">
-        <div ref={parentRef} className="w-5/12 border-r border-slate-800 overflow-y-auto">
+        <div ref={parentRef} className="w-5/12 border-r border-slate-800 overflow-y-auto relative">
+          {isLoadingWeapons && (
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-slate-950/80 z-10 text-slate-400 text-sm">
+              <Loader2 className="w-6 h-6 animate-spin text-amber-400" />
+              <span>武器データを読み込み中...</span>
+            </div>
+          )}
           <div
             style={{ height: `${rowVirtualizer.getTotalSize()}px`, position: 'relative' }}
             className="w-full"

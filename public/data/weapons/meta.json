@@ -1,0 +1,72 @@
+{
+  "片手剣": {
+    "key": "katate",
+    "filename": "katate.json",
+    "count": 12836
+  },
+  "双剣": {
+    "key": "souken",
+    "filename": "souken.json",
+    "count": 12516
+  },
+  "大剣": {
+    "key": "taiken",
+    "filename": "taiken.json",
+    "count": 12862
+  },
+  "太刀": {
+    "key": "tachi",
+    "filename": "tachi.json",
+    "count": 11490
+  },
+  "ハンマー": {
+    "key": "hammer",
+    "filename": "hammer.json",
+    "count": 12494
+  },
+  "狩猟笛": {
+    "key": "horn",
+    "filename": "horn.json",
+    "count": 8994
+  },
+  "ランス": {
+    "key": "lance",
+    "filename": "lance.json",
+    "count": 12413
+  },
+  "ガンランス": {
+    "key": "gunlance",
+    "filename": "gunlance.json",
+    "count": 10786
+  },
+  "スラッシュアックスF": {
+    "key": "slaxe",
+    "filename": "slaxe.json",
+    "count": 5873
+  },
+  "穿龍棍": {
+    "key": "tonfa",
+    "filename": "tonfa.json",
+    "count": 7285
+  },
+  "マグネットスパイク": {
+    "key": "magspike",
+    "filename": "magspike.json",
+    "count": 4094
+  },
+  "ライトボウガン": {
+    "key": "right",
+    "filename": "right.json",
+    "count": 8620
+  },
+  "ヘビィボウガン": {
+    "key": "heavy",
+    "filename": "heavy.json",
+    "count": 8595
+  },
+  "弓": {
+    "key": "yumi",
+    "filename": "yumi.json",
+    "count": 10486
+  }
+}
