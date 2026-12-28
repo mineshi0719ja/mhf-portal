@@ -195,6 +195,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
   void setSourceFilters;
   const [reachFilter, setReachFilter] = useState<string>('すべて');
   const [slotsFilter, setSlotsFilter] = useState<string>('すべて');
+  const [shellTypeFilter, setShellTypeFilter] = useState<string>('すべて');
   const [targetSpecialSkill, setTargetSpecialSkill] = useState<string>('すべて');
   const [targetFounderSkill, setTargetFounderSkill] = useState<string>('すべて');
   const [sortBy, setSortBy] = useState<string>('default'); // 'default' | 'attackDesc' | 'attackAsc' | 'attackRateDesc'
@@ -755,6 +756,11 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
         if (w.slots !== 3) return false;
       }
 
+      // 砲撃タイプフィルタ (ガンランス専用)
+      if (selectedWeaponType === 'ガンランス' && shellTypeFilter !== 'すべて') {
+        if (!w.shellType || !w.shellType.includes(shellTypeFilter)) return false;
+      }
+
       // 辿異スキルフィルタ
       if (targetSpecialSkill !== 'すべて') {
         if (targetSpecialSkill === '辿異スキルあり') {
@@ -795,7 +801,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
     }
 
     return list;
-  }, [weapons, selectedWeaponType, query, rarityFilter, elementFilter, statusFilter, categoryFilter, lvDisplayFilter, weaponStatusFilter, reachFilter, slotsFilter, targetSpecialSkill, targetFounderSkill, sortBy, parentMap, childrenMap]);
+  }, [weapons, selectedWeaponType, query, rarityFilter, elementFilter, statusFilter, categoryFilter, lvDisplayFilter, weaponStatusFilter, reachFilter, slotsFilter, shellTypeFilter, targetSpecialSkill, targetFounderSkill, sortBy, parentMap, childrenMap]);
 
   // リストの項目（武器 or 境界バー）を構築する配列
   const virtualListItems = useMemo(() => {
@@ -826,6 +832,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
 
   const handleWeaponTypeChange = (wType: string) => {
     setSelectedWeaponType(wType);
+    setShellTypeFilter('すべて');
   };
 
 
@@ -996,6 +1003,22 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
             <option value="スロ3">スロ3</option>
           </select>
         </div>
+
+        {selectedWeaponType === 'ガンランス' && (
+          <div className="flex items-center gap-1.5 text-xs">
+            <span className="text-slate-400">砲撃:</span>
+            <select
+              value={shellTypeFilter}
+              onChange={(e) => setShellTypeFilter(e.target.value)}
+              className="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-400"
+            >
+              <option value="すべて">すべて</option>
+              <option value="通常型">通常型</option>
+              <option value="放射型">放射型</option>
+              <option value="拡散型">拡散型</option>
+            </select>
+          </div>
+        )}
 
         <div className="flex items-center gap-1.5 text-xs">
           <span className="text-slate-400">辿異スキル:</span>
