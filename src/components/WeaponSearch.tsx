@@ -76,6 +76,29 @@ const WEAPON_TYPE_KEYS: Record<string, string> = {
   '弓': 'yumi',
 };
 
+const WEAPON_TYPE_ICON_FILES: Record<string, string> = {
+  '片手剣': 'sns',
+  '双剣': 'ds',
+  '大剣': 'gs',
+  '太刀': 'ls',
+  'ハンマー': 'hammer',
+  '狩猟笛': 'hh',
+  'ランス': 'lance',
+  'ガンランス': 'gl',
+  'スラッシュアックスF': 'saf',
+  '穿龍棍': 'tonfa',
+  'マグネットスパイク': 'ms',
+  'ライトボウガン': 'lbg',
+  'ヘビィボウガン': 'hbg',
+  '弓': 'bow',
+};
+
+const getWeaponIconSrc = (weaponType: string) => {
+  const fileKey = WEAPON_TYPE_ICON_FILES[weaponType];
+  if (!fileKey) return null;
+  return `${import.meta.env.BASE_URL}icons/weapons/${fileKey}.png`;
+};
+
 const WEAPON_COEFFS: Record<string, number> = {
   '片手剣': 1.4,
   '双剣': 1.4,
@@ -825,7 +848,11 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                   : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700 hover:text-white'
               }`}
             >
-              <Sword className="w-3.5 h-3.5" />
+              {getWeaponIconSrc(wType) ? (
+                <img src={getWeaponIconSrc(wType)!} alt={wType} className={`w-4 h-4 object-contain ${isActive ? 'filter brightness-0' : 'filter brightness-0 invert'}`} />
+              ) : (
+                <Sword className="w-3.5 h-3.5" />
+              )}
               {wType}
             </button>
           );
@@ -1134,7 +1161,11 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                       <span className="text-xs text-slate-500 font-mono">#{selectedWeapon.id}</span>
                     </div>
                     <h2 className="text-xl font-bold text-white flex items-center gap-2 truncate">
-                      <Sword className="w-5 h-5 text-amber-400 shrink-0" />
+                      {getWeaponIconSrc(selectedWeapon.weaponType) ? (
+                        <img src={getWeaponIconSrc(selectedWeapon.weaponType)!} alt={selectedWeapon.weaponType} className="w-5 h-5 object-contain filter brightness-0 invert shrink-0" />
+                      ) : (
+                        <Sword className="w-5 h-5 text-amber-400 shrink-0" />
+                      )}
                       <span className="truncate">{selectedWeapon.name.replace(/Lv\s*(1|50)$/i, '')}</span>
                       {(() => {
                         const evoLabel = getEvolutionLvLabel(selectedWeapon);

@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "migrate:dry": "python scripts/migrate_sheets.py --dry-run",
+    "migrate": "python scripts/migrate_sheets.py"
   },
   "dependencies": {
     "@tanstack/react-virtual": "^3.15.2",
