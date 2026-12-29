@@ -31,6 +31,37 @@ const NOTE_TEXT_COLORS: Record<string, string> = {
   '桃': 'text-pink-400',
 };
 
+const BOTTLE_COLOR_CLASSES: Record<string, string> = {
+  '強撃ビン': 'text-red-300 bg-red-950/70 border-red-700/60',
+  '強属性ビン': 'text-cyan-300 bg-cyan-950/70 border-cyan-700/60',
+  '強異常ビン': 'text-fuchsia-300 bg-fuchsia-950/70 border-fuchsia-700/60',
+  '麻痺ビン': 'text-yellow-300 bg-yellow-950/70 border-yellow-700/60',
+  '毒ビン': 'text-purple-300 bg-purple-950/70 border-purple-700/60',
+  '滅龍ビン': 'text-rose-300 bg-rose-950/80 border-rose-600/70',
+  '減気ビン': 'text-blue-300 bg-blue-950/70 border-blue-700/60',
+};
+
+const SHELL_COLOR_CLASSES: Record<string, string> = {
+  '通常型': 'text-amber-300 bg-amber-950/70 border-amber-700/60',
+  '放射型': 'text-orange-300 bg-orange-950/70 border-orange-700/60',
+  '拡散型': 'text-rose-300 bg-rose-950/70 border-rose-700/60',
+};
+
+const getBottleBadgeClass = (bottleInfo?: string) => {
+  if (!bottleInfo) return 'text-amber-300 bg-amber-950/70 border-amber-700/60';
+  return BOTTLE_COLOR_CLASSES[bottleInfo] || 'text-amber-300 bg-amber-950/70 border-amber-700/60';
+};
+
+const getShellBadgeClass = (shellInfo?: string) => {
+  if (!shellInfo) return 'text-amber-300 bg-amber-950/70 border-amber-700/60';
+  for (const key of Object.keys(SHELL_COLOR_CLASSES)) {
+    if (shellInfo.includes(key)) {
+      return SHELL_COLOR_CLASSES[key];
+    }
+  }
+  return 'text-amber-300 bg-amber-950/70 border-amber-700/60';
+};
+
 // 譜面文字列（例: "紫→赤→青" または "紫・赤・青"）を色付き ♪ 表示するヘルパー
 const renderMelodyNotes = (melodyInfo?: string) => {
   if (!melodyInfo) return <span className="text-slate-500">-</span>;
@@ -232,6 +263,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
   const [reachFilter, setReachFilter] = useState<string>('すべて');
   const [slotsFilter, setSlotsFilter] = useState<string>('すべて');
   const [shellTypeFilter, setShellTypeFilter] = useState<string>('すべて');
+  const [bottleFilter, setBottleFilter] = useState<string>('すべて');
   const [hornMelodyFilter, setHornMelodyFilter] = useState<string>('すべて');
   const [targetSpecialSkill, setTargetSpecialSkill] = useState<string>('すべて');
   const [targetFounderSkill, setTargetFounderSkill] = useState<string>('すべて');
@@ -793,9 +825,9 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
         if (w.slots !== 3) return false;
       }
 
-      // 砲撃タイプフィルタ (ガンランス専用)
-      if (selectedWeaponType === 'ガンランス' && shellTypeFilter !== 'すべて') {
-        if (!w.shellType || !w.shellType.includes(shellTypeFilter)) return false;
+      // ビン種フィルタ (スラッシュアックスF専用)
+      if (selectedWeaponType === 'スラッシュアックスF' && bottleFilter !== 'すべて') {
+        if (!w.bottleInfo || w.bottleInfo !== bottleFilter) return false;
       }
 
       // 音色フィルタ (狩猟笛専用)
@@ -901,6 +933,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
   const handleWeaponTypeChange = (wType: string) => {
     setSelectedWeaponType(wType);
     setShellTypeFilter('すべて');
+    setBottleFilter('すべて');
     setHornMelodyFilter('すべて');
   };
 
@@ -1072,22 +1105,41 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
             <option value="スロ3">スロ3</option>
           </select>
         </div>
+      {selectedWeaponType === 'ガンランス' && (
+        <div className="flex items-center gap-1.5 text-xs">
+          <span className="text-slate-400">砲撃:</span>
+          <select
+            value={shellTypeFilter}
+            onChange={(e) => setShellTypeFilter(e.target.value)}
+            className="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-400"
+          >
+            <option value="すべて">すべて</option>
+            <option value="通常型">通常型</option>
+            <option value="放射型">放射型</option>
+            <option value="拡散型">拡散型</option>
+          </select>
+        </div>
+      )}
 
-        {selectedWeaponType === 'ガンランス' && (
-          <div className="flex items-center gap-1.5 text-xs">
-            <span className="text-slate-400">砲撃:</span>
-            <select
-              value={shellTypeFilter}
-              onChange={(e) => setShellTypeFilter(e.target.value)}
-              className="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-400"
-            >
-              <option value="すべて">すべて</option>
-              <option value="通常型">通常型</option>
-              <option value="放射型">放射型</option>
-              <option value="拡散型">拡散型</option>
-            </select>
-          </div>
-        )}
+      {selectedWeaponType === 'スラッシュアックスF' && (
+        <div className="flex items-center gap-1.5 text-xs">
+          <span className="text-slate-400">ビン種:</span>
+          <select
+            value={bottleFilter}
+            onChange={(e) => setBottleFilter(e.target.value)}
+            className="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-400"
+          >
+            <option value="すべて">すべて</option>
+            <option value="強撃ビン">強撃ビン</option>
+            <option value="強属性ビン">強属性ビン</option>
+            <option value="スタンビン">スタンビン</option>
+            <option value="強異常ビン">強異常ビン</option>
+            <option value="麻痺ビン">麻痺ビン</option>
+            <option value="毒ビン">毒ビン</option>
+            <option value="滅龍ビン">滅龍ビン</option>
+          </select>
+        </div>
+      )}
 
         {selectedWeaponType === '狩猟笛' && (
           <div className="flex items-center gap-1.5 text-xs">
@@ -1157,7 +1209,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
 
       <div className="bg-amber-950/30 border-b border-amber-500/30 px-4 py-1.5 text-xs text-amber-200/90 flex items-center gap-2 shrink-0">
         <span className="inline-block w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>
-        <span>※ スラッシュアックスFのビン種、ライトボウガン・ヘビィボウガンの装填弾種、弓のビン情報は現在未実装です（順次対応予定）。</span>
+        <span>※ ライトボウガン・ヘビィボウガンの装填弾種、弓のビン情報は現在未実装です（順次対応予定）。</span>
       </div>
 
       <main className="flex-1 flex overflow-hidden">
@@ -1260,6 +1312,14 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                           renderMelodyNotes(weapon.melodyInfo)
                         )}
                       </div>
+                    ) : weapon.weaponType === 'スラッシュアックスF' && weapon.bottleInfo ? (
+                      <span className={`px-1.5 py-0.5 rounded border font-mono text-[10px] ${getBottleBadgeClass(weapon.bottleInfo)}`}>
+                        {weapon.bottleInfo}
+                      </span>
+                    ) : weapon.weaponType === 'ガンランス' && weapon.shellType ? (
+                      <span className={`px-1.5 py-0.5 rounded border font-mono text-[10px] ${getShellBadgeClass(weapon.shellType)}`}>
+                        {weapon.shellType}
+                      </span>
                     ) : (
                       <span className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">
                         {weapon.rank}
@@ -1338,7 +1398,13 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                       {selectedWeapon.weaponType === 'ガンランス' && (
                         <div className="bg-[#0d1117] border border-[#30363d] rounded-[4px] px-3 py-1.5 space-y-0.5 text-xs text-slate-300 shrink-0 max-w-xs">
                           <div className="text-[10px] text-amber-400 font-bold">砲撃タイプ</div>
-                          <div className="text-amber-300 font-bold text-sm truncate">{selectedWeapon.shellType || '---'}</div>
+                          <div className={`font-bold text-sm truncate px-1.5 py-0.5 rounded border inline-block ${getShellBadgeClass(selectedWeapon.shellType)}`}>{selectedWeapon.shellType || '---'}</div>
+                        </div>
+                      )}
+                      {selectedWeapon.weaponType === 'スラッシュアックスF' && (
+                        <div className="bg-[#0d1117] border border-[#30363d] rounded-[4px] px-3 py-1.5 space-y-0.5 text-xs text-slate-300 shrink-0 max-w-xs">
+                          <div className="text-[10px] text-amber-400 font-bold">ビン種</div>
+                          <div className={`font-bold text-sm truncate px-1.5 py-0.5 rounded border inline-block ${getBottleBadgeClass(selectedWeapon.bottleInfo)}`}>{selectedWeapon.bottleInfo || '---'}</div>
                         </div>
                       )}
                       {selectedWeapon.weaponType === '狩猟笛' && (
@@ -1435,15 +1501,15 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                       </div>
                     )}
                     {selectedWeapon.shellType && (
-                      <div className="flex gap-1.5 truncate">
+                      <div className="flex gap-1.5 items-center truncate">
                         <span className="text-slate-400 shrink-0">砲撃タイプ:</span>
-                        <span className="text-slate-200 truncate">{selectedWeapon.shellType}</span>
+                        <span className={`px-1.5 py-0.5 rounded border text-[11px] font-medium truncate inline-block ${getShellBadgeClass(selectedWeapon.shellType)}`}>{selectedWeapon.shellType}</span>
                       </div>
                     )}
                     {selectedWeapon.bottleInfo && (
-                      <div className="flex gap-1.5 truncate">
-                        <span className="text-slate-400 shrink-0">ビン情報:</span>
-                        <span className="text-slate-200 truncate">{selectedWeapon.bottleInfo}</span>
+                      <div className="flex gap-1.5 items-center truncate">
+                        <span className="text-slate-400 shrink-0">ビン種:</span>
+                        <span className={`px-1.5 py-0.5 rounded border text-[11px] font-medium truncate inline-block ${getBottleBadgeClass(selectedWeapon.bottleInfo)}`}>{selectedWeapon.bottleInfo}</span>
                       </div>
                     )}
                     {selectedWeapon.shotType && (

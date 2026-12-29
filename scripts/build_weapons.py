@@ -182,12 +182,14 @@ for cfg in WEAPON_CONFIGS:
         
         m_a = re.search(r"<a[^>]*>(.*?)</a>", content0)
         raw_name = clean(m_a.group(1)) if m_a else clean(content0.split("<div>")[0])
-        name = re.sub(r'\s*(?:準G級|G級技巧|G級進化|辿異進化|辿異|祈歌|遷悠|始種|烈種|覇種|天嵐|剛種|進化|G級|SP|HC)武器$|\s*親方印$', '', raw_name).strip()
+        # 武器名から先頭・末尾の矢印 (→, ←) および各種武器種サフィックスを除去してクリーンにする
+        cleaned_raw_name = re.sub(r'^[→←]+|[→←]+$', '', raw_name).strip()
+        name = re.sub(r'\s*(?:準G級|G級技巧|G級進化|辿異進化|辿異|祈歌|遷悠|始種|烈種|覇種|天嵐|剛種|進化|G級|SP|HC)武器$|\s*親方印$', '', cleaned_raw_name).strip()
         paths = []
         for am in re.finditer(r"href=\"([^\"]+)\"[^>]*>(.*?)</a>", content0):
             p_text = clean(am.group(2))
-            p_text_clean = re.sub(r'\s*(?:準G級|G級技巧|G級進化|辿異進化|辿異|祈歌|遷悠|始種|烈種|覇種|天嵐|剛種|進化|G級|SP|HC)武器$|\s*親方印$', '', p_text).strip()
-            paths.append({"href": am.group(1), "text": p_text_clean})
+            p_text_cleaned = re.sub(r'\s*(?:準G級|G級技巧|G級進化|辿異進化|辿異|祈歌|遷悠|始種|烈種|覇種|天嵐|剛種|進化|G級|SP|HC)武器$|\s*親方印$', '', p_text).strip()
+            paths.append({"href": am.group(1), "text": p_text_cleaned})
 
         rarity_raw = clean(tds[1][1])
         m_rarity = re.search(r"(\d+)", rarity_raw)
@@ -280,6 +282,17 @@ for cfg in WEAPON_CONFIGS:
         m_reach = re.search(r"リーチ[：:]\s*([^\s<]+)", t3_content)
         if m_reach:
             reach = m_reach.group(1)
+
+        # ビン種の抽出 (スラッシュアックスF等)
+        if not bottle_info:
+            m_bottle = re.search(r'<small>(.*?ビン)</small>', t3_content)
+            if m_bottle:
+                bottle_info = clean(m_bottle.group(1))
+            else:
+                for l in lines:
+                    if "ビン" in l:
+                        bottle_info = l
+                        break
         
         special_skill = ""
         m_spec = re.search(r"<q>([^<]+)</q>", t3_content)
