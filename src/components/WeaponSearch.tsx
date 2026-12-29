@@ -856,7 +856,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
     }
 
     return list;
-  }, [weapons, selectedWeaponType, query, rarityFilter, elementFilter, statusFilter, categoryFilter, lvDisplayFilter, weaponStatusFilter, reachFilter, slotsFilter, shellTypeFilter, targetSpecialSkill, targetFounderSkill, sortBy, parentMap, childrenMap]);
+  }, [weapons, selectedWeaponType, query, rarityFilter, elementFilter, statusFilter, categoryFilter, lvDisplayFilter, weaponStatusFilter, reachFilter, slotsFilter, shellTypeFilter, hornMelodyFilter, targetSpecialSkill, targetFounderSkill, sortBy, parentMap, childrenMap]);
 
   // リストの項目（武器 or 境界バー）を構築する配列
   const virtualListItems = useMemo(() => {
