@@ -34,11 +34,8 @@ const NOTE_TEXT_COLORS: Record<string, string> = {
 const BOTTLE_COLOR_CLASSES: Record<string, string> = {
   '強撃ビン': 'text-red-300 bg-red-950/70 border-red-700/60',
   '強属性ビン': 'text-cyan-300 bg-cyan-950/70 border-cyan-700/60',
+  'スタンビン': 'text-yellow-300 bg-yellow-950/70 border-yellow-700/60',
   '強異常ビン': 'text-fuchsia-300 bg-fuchsia-950/70 border-fuchsia-700/60',
-  '麻痺ビン': 'text-yellow-300 bg-yellow-950/70 border-yellow-700/60',
-  '毒ビン': 'text-purple-300 bg-purple-950/70 border-purple-700/60',
-  '滅龍ビン': 'text-rose-300 bg-rose-950/80 border-rose-600/70',
-  '減気ビン': 'text-blue-300 bg-blue-950/70 border-blue-700/60',
 };
 
 const SHELL_COLOR_CLASSES: Record<string, string> = {
@@ -825,9 +822,14 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
         if (w.slots !== 3) return false;
       }
 
+      // 砲撃タイプフィルタ (ガンランス専用)
+      if (selectedWeaponType === 'ガンランス' && shellTypeFilter !== 'すべて') {
+        if (!w.shellType || !w.shellType.includes(shellTypeFilter)) return false;
+      }
+
       // ビン種フィルタ (スラッシュアックスF専用)
       if (selectedWeaponType === 'スラッシュアックスF' && bottleFilter !== 'すべて') {
-        if (!w.bottleInfo || w.bottleInfo !== bottleFilter) return false;
+        if (!w.bottleInfo || !w.bottleInfo.includes(bottleFilter)) return false;
       }
 
       // 音色フィルタ (狩猟笛専用)
@@ -888,7 +890,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
     }
 
     return list;
-  }, [weapons, selectedWeaponType, query, rarityFilter, elementFilter, statusFilter, categoryFilter, lvDisplayFilter, weaponStatusFilter, reachFilter, slotsFilter, shellTypeFilter, hornMelodyFilter, targetSpecialSkill, targetFounderSkill, sortBy, parentMap, childrenMap]);
+  }, [weapons, selectedWeaponType, query, rarityFilter, elementFilter, statusFilter, categoryFilter, lvDisplayFilter, weaponStatusFilter, reachFilter, slotsFilter, shellTypeFilter, bottleFilter, hornMelodyFilter, targetSpecialSkill, targetFounderSkill, sortBy, parentMap, childrenMap]);
 
   // リストの項目（武器 or 境界バー）を構築する配列
   const virtualListItems = useMemo(() => {
@@ -1134,9 +1136,6 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
             <option value="強属性ビン">強属性ビン</option>
             <option value="スタンビン">スタンビン</option>
             <option value="強異常ビン">強異常ビン</option>
-            <option value="麻痺ビン">麻痺ビン</option>
-            <option value="毒ビン">毒ビン</option>
-            <option value="滅龍ビン">滅龍ビン</option>
           </select>
         </div>
       )}
