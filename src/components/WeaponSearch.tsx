@@ -10,13 +10,48 @@ import {
   ExternalLink,
   Hash,
   Loader2,
+  Music,
 } from 'lucide-react';
 import materialsData from '../data/materials.json';
 import materialDetailsData from '../data/materialDetails.json';
 import type { MaterialItem, MaterialDetail } from '../types/material';
+import { getPlayableMelodies } from '../data/hornMelodies';
 
 const ALL_MATERIALS = materialsData as MaterialItem[];
 const DETAILS_MAP = materialDetailsData as Record<string, MaterialDetail>;
+
+const NOTE_TEXT_COLORS: Record<string, string> = {
+  '白': 'text-slate-100',
+  '紫': 'text-purple-400',
+  '赤': 'text-red-400',
+  '青': 'text-blue-400',
+  '緑': 'text-emerald-400',
+  '黄': 'text-yellow-400',
+  '水': 'text-cyan-400',
+  '桃': 'text-pink-400',
+};
+
+// 譜面文字列（例: "紫→赤→青" または "紫・赤・青"）を色付き ♪ 表示するヘルパー
+const renderMelodyNotes = (melodyInfo?: string) => {
+  if (!melodyInfo) return <span className="text-slate-500">-</span>;
+  // 分割文字 (→, ・, , 等)
+  const notes = melodyInfo.split(/[→・,\/\s]+/).filter(n => n.trim().length > 0);
+  if (notes.length === 0) return <span className="text-slate-500">{melodyInfo}</span>;
+
+  return (
+    <span className="inline-flex items-center gap-1 font-mono">
+      {notes.map((note, idx) => {
+        const trimmed = note.trim();
+        const colorClass = NOTE_TEXT_COLORS[trimmed] || 'text-slate-200';
+        return (
+          <span key={idx} className={`${colorClass} font-bold inline-flex items-center`} title={trimmed}>
+            ♪<span className="text-[10px] ml-0.5 opacity-90">{trimmed}</span>
+          </span>
+        );
+      })}
+    </span>
+  );
+};
 
 export interface WeaponItem {
   id: string;
@@ -48,6 +83,7 @@ export interface WeaponItem {
   melodyInfo?: string;
   shellType?: string;
   zenithSkill?: string;
+  notes?: string[];
   isLevelWeapon?: boolean;
   lv?: number;
   isMaxLv?: boolean;
@@ -196,6 +232,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
   const [reachFilter, setReachFilter] = useState<string>('すべて');
   const [slotsFilter, setSlotsFilter] = useState<string>('すべて');
   const [shellTypeFilter, setShellTypeFilter] = useState<string>('すべて');
+  const [hornMelodyFilter, setHornMelodyFilter] = useState<string>('すべて');
   const [targetSpecialSkill, setTargetSpecialSkill] = useState<string>('すべて');
   const [targetFounderSkill, setTargetFounderSkill] = useState<string>('すべて');
   const [sortBy, setSortBy] = useState<string>('default'); // 'default' | 'attackDesc' | 'attackAsc' | 'attackRateDesc'
@@ -761,6 +798,24 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
         if (!w.shellType || !w.shellType.includes(shellTypeFilter)) return false;
       }
 
+      // 音色フィルタ (狩猟笛専用)
+      if (selectedWeaponType === '狩猟笛' && hornMelodyFilter !== 'すべて') {
+        const getNormalizedNotesArray = (weapon: WeaponItem) => {
+          if (weapon.notes && Array.isArray(weapon.notes) && weapon.notes.length > 0) {
+            return weapon.notes.map(n => n.trim()).filter(Boolean);
+          }
+          if (weapon.melodyInfo) {
+            return weapon.melodyInfo.split(/[・,\/\s+]+/).map(n => n.trim()).filter(Boolean);
+          }
+          return [];
+        };
+        const weaponNotesArr = getNormalizedNotesArray(w);
+        const filterNotesArr = hornMelodyFilter.split(/[・,\/\s+]+/).map(n => n.trim()).filter(Boolean);
+        if (weaponNotesArr.length !== filterNotesArr.length || !weaponNotesArr.every((n, i) => n === filterNotesArr[i])) {
+          return false;
+        }
+      }
+
       // 辿異スキルフィルタ
       if (targetSpecialSkill !== 'すべて') {
         if (targetSpecialSkill === '辿異スキルあり') {
@@ -830,9 +885,23 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
     overscan: 15,
   });
 
+  const hornMelodyOptions = useMemo(() => {
+    if (selectedWeaponType !== '狩猟笛') return [];
+    const set = new Set<string>();
+    weapons.forEach(w => {
+      if (w.notes && Array.isArray(w.notes) && w.notes.length > 0) {
+        set.add(w.notes.join('・'));
+      } else if (w.melodyInfo && w.melodyInfo.trim()) {
+        set.add(w.melodyInfo.trim());
+      }
+    });
+    return ['すべて', ...Array.from(set).sort()];
+  }, [weapons, selectedWeaponType]);
+
   const handleWeaponTypeChange = (wType: string) => {
     setSelectedWeaponType(wType);
     setShellTypeFilter('すべて');
+    setHornMelodyFilter('すべて');
   };
 
 
@@ -1020,6 +1089,23 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
           </div>
         )}
 
+        {selectedWeaponType === '狩猟笛' && (
+          <div className="flex items-center gap-1.5 text-xs">
+            <span className="text-slate-400">音色:</span>
+            <select
+              value={hornMelodyFilter}
+              onChange={(e) => setHornMelodyFilter(e.target.value)}
+              className="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-400 max-w-[160px] truncate"
+            >
+              {hornMelodyOptions.map((opt) => (
+                <option key={opt} value={opt}>
+                  {opt === 'すべて' ? 'すべて' : opt}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
+
         <div className="flex items-center gap-1.5 text-xs">
           <span className="text-slate-400">辿異スキル:</span>
           <select
@@ -1151,9 +1237,29 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                     </div>
                   </div>
                   <div className="flex flex-col items-end gap-1 shrink-0 text-[11px]">
-                    <span className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">
-                      {weapon.rank}
-                    </span>
+                    {weapon.weaponType === '狩猟笛' && (weapon.notes || weapon.melodyInfo) ? (
+                      <div className="flex items-center gap-0.5 text-xs bg-slate-900 px-1.5 py-0.5 rounded border border-slate-800">
+                        {weapon.notes && Array.isArray(weapon.notes) && weapon.notes.length > 0 ? (
+                          <span className="inline-flex items-center gap-1 font-mono">
+                            {weapon.notes.map((note, idx) => {
+                              const trimmed = note.trim();
+                              const colorClass = NOTE_TEXT_COLORS[trimmed] || 'text-slate-200';
+                              return (
+                                <span key={idx} className={`${colorClass} font-bold inline-flex items-center`} title={trimmed}>
+                                  ♪<span className="text-[10px] ml-0.5 opacity-90">{trimmed}</span>
+                                </span>
+                              );
+                            })}
+                          </span>
+                        ) : (
+                          renderMelodyNotes(weapon.melodyInfo)
+                        )}
+                      </div>
+                    ) : (
+                      <span className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">
+                        {weapon.rank}
+                      </span>
+                    )}
                     <span className="text-slate-500 font-mono">#{weapon.id}</span>
                   </div>
                 </div>
@@ -1202,7 +1308,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                     </h2>
                   </div>
 
-                  {/* 斬れ味 or 遠距離情報 / ガンランス砲撃 */}
+                  {/* 斬れ味 or 遠距離情報 / ガンランス砲撃 / 狩猟笛音色 */}
                   {selectedWeapon.weaponType === 'ライトボウガン' || selectedWeapon.weaponType === 'ヘビィボウガン' || selectedWeapon.weaponType === '弓' ? (
                     <div className="bg-[#0d1117] border border-[#30363d] rounded-[4px] px-3 py-1.5 space-y-0.5 text-xs text-slate-300 shrink-0 max-w-xs">
                       {selectedWeapon.weaponType === '弓' ? (
@@ -1228,6 +1334,30 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                         <div className="bg-[#0d1117] border border-[#30363d] rounded-[4px] px-3 py-1.5 space-y-0.5 text-xs text-slate-300 shrink-0 max-w-xs">
                           <div className="text-[10px] text-amber-400 font-bold">砲撃タイプ</div>
                           <div className="text-amber-300 font-bold text-sm truncate">{selectedWeapon.shellType || '---'}</div>
+                        </div>
+                      )}
+                      {selectedWeapon.weaponType === '狩猟笛' && (
+                        <div className="bg-[#0d1117] border border-[#30363d] rounded-[4px] px-3 py-1.5 space-y-0.5 text-xs text-slate-300 shrink-0 max-w-xs">
+                          <div className="text-[10px] text-amber-400 font-bold flex items-center gap-1">
+                            <Music className="w-3 h-3 text-amber-400" /> 音色 (♪×3)
+                          </div>
+                          <div className="text-sm truncate py-0.5">
+                            {selectedWeapon.notes && Array.isArray(selectedWeapon.notes) && selectedWeapon.notes.length > 0 ? (
+                              <span className="inline-flex items-center gap-1 font-mono">
+                                {selectedWeapon.notes.map((note, idx) => {
+                                  const trimmed = note.trim();
+                                  const colorClass = NOTE_TEXT_COLORS[trimmed] || 'text-slate-200';
+                                  return (
+                                    <span key={idx} className={`${colorClass} font-bold inline-flex items-center`} title={trimmed}>
+                                      ♪<span className="text-[10px] ml-0.5 opacity-90">{trimmed}</span>
+                                    </span>
+                                  );
+                                })}
+                              </span>
+                            ) : (
+                              renderMelodyNotes(selectedWeapon.melodyInfo)
+                            )}
+                          </div>
                         </div>
                       )}
                       <div className="w-[220px] sm:w-[260px] bg-[#0d1117] border border-[#30363d] rounded-[4px] px-[8px] py-[6px] space-y-1 shrink-0">
@@ -1333,7 +1463,56 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                 )}
               </div>
 
-              {/* 基本ステータス（攻撃力・会心率・属性・4分類スロット） */}
+              {/* 狩猟笛専用「吹ける旋律一覧」カード */}
+              {selectedWeapon.weaponType === '狩猟笛' && (
+                <div className="p-3.5 rounded bg-slate-900 border border-slate-800 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-xs font-bold text-slate-300 flex items-center gap-1.5">
+                      <Music className="w-4 h-4 text-amber-400" /> 吹ける旋律一覧
+                    </h3>
+                    <span className="text-[11px] text-slate-400">
+                      全 <span className="text-amber-400 font-bold">{getPlayableMelodies(selectedWeapon.notes && selectedWeapon.notes.length > 0 ? selectedWeapon.notes : selectedWeapon.melodyInfo).length}</span> 旋律
+                    </span>
+                  </div>
+
+                  {(() => {
+                    const playable = getPlayableMelodies(selectedWeapon.notes && selectedWeapon.notes.length > 0 ? selectedWeapon.notes : selectedWeapon.melodyInfo);
+                    if (playable.length === 0) {
+                      return <div className="text-xs text-slate-500 py-2">吹ける旋律がありません。</div>;
+                    }
+                    return (
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-left text-xs border-collapse">
+                          <thead>
+                            <tr className="border-b border-slate-800 text-slate-400 font-medium">
+                              <th className="py-1.5 px-2">旋律名</th>
+                              <th className="py-1.5 px-2">譜面順（色付き♪）</th>
+                              <th className="py-1.5 px-2 text-right">初回(秒)</th>
+                              <th className="py-1.5 px-2 text-right">延長(秒)</th>
+                              <th className="py-1.5 px-2 text-right">上限(秒)</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-800/60 font-mono">
+                            {playable.map((m, idx) => (
+                              <tr key={idx} className="hover:bg-slate-950/60 transition">
+                                <td className="py-1.5 px-2 font-sans font-medium text-slate-200">{m.name}</td>
+                                <td className="py-1.5 px-2">{renderMelodyNotes(m.sequence)}</td>
+                                <td className="py-1.5 px-2 text-right text-amber-300">{m.initialSec}s</td>
+                                <td className="py-1.5 px-2 text-right text-sky-300">{m.extendSec}s</td>
+                                <td className="py-1.5 px-2 text-right text-emerald-300">{m.maxSec}s</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    );
+                  })()}
+
+                  <div className="text-[11px] text-slate-400 pt-1 border-t border-slate-800/80 leading-relaxed">
+                    ※『桃』は極ノ型・嵐ノ型の音色変換（桜音符）を指します
+                  </div>
+                </div>
+              )}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 <div className="p-2.5 rounded bg-slate-900 border border-slate-800 text-center">
                   <div className="text-slate-400 text-[11px] mb-0.5">攻撃力 / 武器倍率</div>

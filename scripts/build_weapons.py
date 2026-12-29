@@ -103,9 +103,9 @@ WEAPON_CONFIGS = [
     {"path": "buki/hammer_g.htm", "type": "ハンマー", "table_id": "hammer"},
     {"path": "buki/hammer_s.htm", "type": "ハンマー", "table_id": "hammer"},
     # 狩猟笛
-    {"path": "buki/horn.htm", "type": "狩猟笛", "table_id": "fue"},
-    {"path": "buki/horn_g.htm", "type": "狩猟笛", "table_id": "fue"},
-    {"path": "buki/horn_s.htm", "type": "狩猟笛", "table_id": "fue"},
+    {"path": "buki/horn.htm", "type": "狩猟笛", "table_id": "ken"},
+    {"path": "buki/horn_g.htm", "type": "狩猟笛", "table_id": "ken"},
+    {"path": "buki/horn_s.htm", "type": "狩猟笛", "table_id": "ken"},
     # ランス
     {"path": "buki/lance.htm", "type": "ランス", "table_id": "lance"},
     {"path": "buki/lance_g.htm", "type": "ランス", "table_id": "lance"},
@@ -254,6 +254,17 @@ for cfg in WEAPON_CONFIGS:
                         break
 
         t3_content = tds[3][1] if len(tds) > 3 else ""
+        notes = []
+        if w_type == "狩猟笛":
+            color_map = {'fw': '白', 'fs': '紫', 'fr': '赤', 'fb': '青', 'fg': '緑', 'fy': '黄', 'fc': '水', 'fp': '紫', 'fa': '水', 'fsk': '空'}
+            spans = re.findall(r'<span[^>]*class=([a-z]+)[^>]*>(.*?)</span>', t3_content)
+            notes = [color_map.get(s[0], s[0]) for s in spans]
+            notes = ['紫' if n == '桃' else n for n in notes]
+            if not notes:
+                # Fallback if spans are in melodyInfo or elsewhere
+                pass
+        if melody_info:
+            melody_info = melody_info.replace("桃", "紫")
         sharpness, sharpness_plus1 = [0]*8, [0]*8
         uls = re.findall(r"<ul[^>]*>.*?</ul>", t3_content, re.DOTALL)
         if len(uls) >= 1:
@@ -391,7 +402,7 @@ for cfg in WEAPON_CONFIGS:
                 last_rank = rank
 
         if name:
-            all_weapons.append({
+            weapon_obj = {
                 "id": wid,
                 "name": name,
                 "weaponType": w_type,
@@ -421,7 +432,10 @@ for cfg in WEAPON_CONFIGS:
                 "shotType": shot_type,
                 "melodyInfo": melody_info,
                 "shellType": shell_type,
-            })
+            }
+            if w_type == "狩猟笛":
+                weapon_obj["notes"] = notes
+            all_weapons.append(weapon_obj)
             count_type += 1
 
     print(f"  -> {w_type}: {count_type} 件抽出")
@@ -454,6 +468,17 @@ for w in all_weapons:
 
 os.makedirs("src/data", exist_ok=True)
 output_path = "src/data/weapons.json"
+
+# 狩猟笛データ内の "桃" を "紫" に置換
+for w in all_weapons:
+    if w.get("weaponType") == "狩猟笛":
+        if w.get("melodyInfo"):
+            w["melodyInfo"] = w["melodyInfo"].replace("桃", "紫")
+        if w.get("notes"):
+            w["notes"] = ['紫' if n == '桃' else n for n in w["notes"]]
+        if w.get("description"):
+            w["description"] = w["description"].replace("桃", "紫")
+
 with open(output_path, "w", encoding="utf-8") as f:
     json.dump(all_weapons, f, ensure_ascii=False, indent=2)
 
