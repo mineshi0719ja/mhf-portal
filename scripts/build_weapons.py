@@ -180,10 +180,14 @@ for cfg in WEAPON_CONFIGS:
             m_id2 = re.search(r"id=([l0-9A-Fa-f]+)", content0)
             if m_id2: wid = m_id2.group(1)
         
-        name = clean(content0.split("<div>")[0])
+        m_a = re.search(r"<a[^>]*>(.*?)</a>", content0)
+        raw_name = clean(m_a.group(1)) if m_a else clean(content0.split("<div>")[0])
+        name = re.sub(r'\s*(?:準G級|G級技巧|G級進化|辿異進化|辿異|祈歌|遷悠|始種|烈種|覇種|天嵐|剛種|進化|G級|SP|HC)武器$|\s*親方印$', '', raw_name).strip()
         paths = []
         for am in re.finditer(r"href=\"([^\"]+)\"[^>]*>(.*?)</a>", content0):
-            paths.append({"href": am.group(1), "text": clean(am.group(2))})
+            p_text = clean(am.group(2))
+            p_text_clean = re.sub(r'\s*(?:準G級|G級技巧|G級進化|辿異進化|辿異|祈歌|遷悠|始種|烈種|覇種|天嵐|剛種|進化|G級|SP|HC)武器$|\s*親方印$', '', p_text).strip()
+            paths.append({"href": am.group(1), "text": p_text_clean})
 
         rarity_raw = clean(tds[1][1])
         m_rarity = re.search(r"(\d+)", rarity_raw)
@@ -402,6 +406,12 @@ for cfg in WEAPON_CONFIGS:
                 last_rank = rank
 
         if name:
+            name = re.sub(r'\s*(?:準G級|G級技巧|G級進化|辿異進化|辿異|祈歌|遷悠|始種|烈種|覇種|天嵐|剛種|進化|G級|SP|HC)武器$|\s*親方印$', '', name).strip()
+        for p in paths:
+            if "text" in p:
+                p["text"] = re.sub(r'\s*(?:準G級|G級技巧|G級進化|辿異進化|辿異|祈歌|遷悠|始種|烈種|覇種|天嵐|剛種|進化|G級|SP|HC)武器$|\s*親方印$', '', p["text"]).strip()
+
+        if name:
             weapon_obj = {
                 "id": wid,
                 "name": name,
@@ -445,12 +455,6 @@ for cfg in WEAPON_CONFIGS:
 
 
 print(f"\n全14武器種の総抽出件数: {len(all_weapons)} 件")
-
-# デバッグ確認: ゼナ・ヴァッサーLv50 と 棘冠剣ローゼンプリル
-print("\n--- ターゲット武器のデータ確認 ---")
-for w in all_weapons:
-    if "ゼナ・ヴァッサー" in w["name"] or "ローゼンプリル" in w["name"] or "ガラティーン" in w["name"]:
-        print(f"Name: {w['name']}, Rarity: {w['rarity']}, Category: {w['category']}, Rank: {w['rank']}, Sharpness: {w['sharpness']} (idx6={w['sharpness'][6]}, idx7={w['sharpness'][7]})")
 
 # すべてのカテゴリ判定・継承処理が終わった一番最後（json.dumpの直前）でG級技巧武器を最終確定
 g_kikou_bases = set()
