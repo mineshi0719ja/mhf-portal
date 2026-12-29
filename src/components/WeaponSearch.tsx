@@ -1155,6 +1155,11 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
         </div>
       </div>
 
+      <div className="bg-amber-950/30 border-b border-amber-500/30 px-4 py-1.5 text-xs text-amber-200/90 flex items-center gap-2 shrink-0">
+        <span className="inline-block w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>
+        <span>※ スラッシュアックスFのビン種、ライトボウガン・ヘビィボウガンの装填弾種、弓のビン情報は現在未実装です（順次対応予定）。</span>
+      </div>
+
       <main className="flex-1 flex overflow-hidden">
         <div ref={parentRef} className="w-5/12 border-r border-slate-800 overflow-y-auto relative">
           {isLoadingWeapons && (
