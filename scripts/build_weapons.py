@@ -513,7 +513,7 @@ for cfg in WEAPON_CONFIGS:
 
         # rankによる厳密なガード: rank が HR または SR で始まる場合（GRではない場合）、G級武器やG級技巧武器にしない
         if rank.startswith("HR") or rank.startswith("SR"):
-            if category in ["G級武器", "G級技巧武器", "辿異武器", "辿異進化武器", "遷悠武器", "G級進化武器"]:
+            if category in ["G級武器", "G級技巧武器", "辿異武器", "辿異進化武器", "G級進化武器"]:
                 category = "通常武器"
 
         # G級武器ファイル (_g.htm) 由来で特殊カテゴリに該当しないものはG級武器とし、rankがHR等の場合はGRに補正する
