@@ -17,7 +17,7 @@ def fetch_text(rel_path):
 
 def clean(s):
     if not isinstance(s, str): return ""
-    s = re.sub(r"<[^>]+>", "", s)
+    s = re.sub(r'</?[a-zA-Z][^>]*>?|<[^>]*$', '', s)
     return s.replace("&nbsp;", " ").strip()
 
 
@@ -153,6 +153,8 @@ for cfg in WEAPON_CONFIGS:
         continue
 
     table_match = re.search(rf'<table[^>]*id={t_id}[^>]*>(.*?)</table>', html_text, re.DOTALL)
+    if not table_match and t_id in ["lbg", "hbg"]:
+        table_match = re.search(r'<table[^>]*id=gun[^>]*>(.*?)</table>', html_text, re.DOTALL)
     if not table_match:
         table_match = re.search(r'<table[^>]*id=[a-z0-9]+[^>]*>(.*?)</table>', html_text, re.DOTALL)
     
@@ -180,16 +182,89 @@ for cfg in WEAPON_CONFIGS:
             m_id2 = re.search(r"id=([l0-9A-Fa-f]+)", content0)
             if m_id2: wid = m_id2.group(1)
         
-        m_a = re.search(r"<a[^>]*>(.*?)</a>", content0)
-        raw_name = clean(m_a.group(1)) if m_a else clean(content0.split("<div>")[0])
-        # 武器名から先頭・末尾の矢印 (→, ←) および各種武器種サフィックスを除去してクリーンにする
-        cleaned_raw_name = re.sub(r'^[→←]+|[→←]+$', '', raw_name).strip()
-        name = re.sub(r'\s*(?:準G級|G級技巧|G級進化|辿異進化|辿異|祈歌|遷悠|始種|烈種|覇種|天嵐|剛種|進化|G級|SP|HC)武器$|\s*親方印$', '', cleaned_raw_name).strip()
+        # 武器名セル (content0) の行構成およびリンクに基づく汎用パース処理
+        content0_cleaned_br = re.sub(r'<br\s*/?>', '\n', content0)
+        # さらに、全角スペースなどで結合されている ← / → / ├ を含む部分も改行に置換する
+        content0_cleaned_br = re.sub(r'[\u3000\s]+(?=[^\s]*(?:←|→|├))', '\n', content0_cleaned_br)
+        lines_raw = content0_cleaned_br.split('\n')
+        
+        cell_lines = []
+        for lr in lines_raw:
+            cleaned_lr = clean(re.sub(r'</?[a-zA-Z][^>]*>?', '', lr))
+            if cleaned_lr:
+                cell_lines.append(cleaned_lr)
+        
+        raw_name = ""
         paths = []
-        for am in re.finditer(r"href=\"([^\"]+)\"[^>]*>(.*?)</a>", content0):
+        
+        all_links = []
+        for am in re.finditer(r"href=[\"']?([^\"'\s>]+)[\"']?[^>]*>(.*?)</a>", content0):
             p_text = clean(am.group(2))
             p_text_cleaned = re.sub(r'\s*(?:準G級|G級技巧|G級進化|辿異進化|辿異|祈歌|遷悠|始種|烈種|覇種|天嵐|剛種|進化|G級|SP|HC)武器$|\s*親方印$', '', p_text).strip()
-            paths.append({"href": am.group(1), "text": p_text_cleaned})
+            all_links.append({"href": am.group(1), "text": p_text, "cleaned_text": p_text_cleaned})
+
+        # 1. 派生リンクの判定
+        for am in all_links:
+            text = am["text"]
+            if text.startswith('→') or text.endswith('←') or '→' in text or '←' in text or '├' in text:
+                if {"href": am["href"], "text": am["cleaned_text"]} not in paths:
+                    paths.append({"href": am["href"], "text": am["cleaned_text"]})
+
+        # 2. 主武器名の取得とレベル結合
+        base_name = ""
+        lv_str = ""
+
+        for line in cell_lines:
+            # Lv表記が末尾にある場合（例: "真大蛇ノ剣【玲瓏】←Lv1"）
+            m_lv = re.search(r'(Lv\d+)$', line)
+            if m_lv and ('←' in line or '→' in line or '├' in line):
+                # Lv表記を切り出して保持
+                lv_str = m_lv.group(1)
+                line_without_lv = line[:m_lv.start()].strip()
+                if line_without_lv:
+                    paths.append({"href": "", "text": line_without_lv})
+                continue
+
+            if '←' in line or '→' in line or '├' in line:
+                if not any(p["text"] == line for p in paths):
+                    paths.append({"href": "", "text": line})
+                continue
+            
+            if re.match(r'^Lv\d+$', line):
+                lv_str = line
+                continue
+            
+            if not base_name:
+                base_name = line
+            else:
+                if not any(p["text"] == line for p in paths):
+                    paths.append({"href": "", "text": line})
+
+        if not base_name:
+            for am in all_links:
+                text = am["text"]
+                if not ('←' in text or '→' in text or '├' in text):
+                    base_name = am["cleaned_text"]
+                    break
+
+        if not base_name:
+            base_name = clean(re.sub(r'</?[a-zA-Z][^>]*>?', '', content0))
+
+        # レベル表記（Lv1, Lv2〜Lv100など）の結合
+        if lv_str:
+            raw_name = f"{base_name}{lv_str}"
+        else:
+            raw_name = base_name
+
+        # 追加のリンクでpathsに入っていないものを追加
+        for am in all_links:
+            if am["cleaned_text"] != base_name and am["cleaned_text"] != raw_name:
+                if not any(p["href"] == am["href"] and p["text"] == am["cleaned_text"] for p in paths):
+                    paths.append({"href": am["href"], "text": am["cleaned_text"]})
+
+        # 武器名（name）のクリーンアップ（Lv表記は削除せず保持する）
+        cleaned_raw_name = re.sub(r'^[→←]+|[→←]+$', '', raw_name).strip()
+        name = re.sub(r'\s*(?:準G級|G級技巧|G級進化|辿異進化|辿異|祈歌|遷悠|始種|烈種|覇種|天嵐|剛種|進化|G級|SP|HC)武器$|\s*親方印$', '', cleaned_raw_name).strip()
 
         rarity_raw = clean(tds[1][1])
         m_rarity = re.search(r"(\d+)", rarity_raw)
@@ -198,6 +273,43 @@ for cfg in WEAPON_CONFIGS:
             rarity -= 100
 
         t2_content = tds[2][1]
+        reload, recoil, bullet_speed = "", "", ""
+        ammo = {}
+        rapid_fire = []
+
+        if w_type in ["ライトボウガン", "ヘビィボウガン"]:
+            t3_parts = [re.sub(r'<[^>]+>', '', x).strip() for x in tds[3][1].split('<br>')]
+            if len(t3_parts) >= 1: reload = t3_parts[0]
+            if len(t3_parts) >= 2: recoil = t3_parts[1]
+            if len(t3_parts) >= 3: bullet_speed = t3_parts[2]
+
+            t4_content = tds[4][1] if len(tds) > 4 else ""
+            t4_content = re.sub(r'<q>.*?</q>', '', t4_content, flags=re.DOTALL)
+            chunks = re.split(r'(?:<br\s*/?>|</li>\s*<li>|<li>|</li>)', t4_content)
+            for ch in chunks:
+                clean_ch = re.sub(r'<[^>]+>', '', ch).strip()
+                if not clean_ch: continue
+                m = re.search(r'([^：:]+)[：:]\s*(.+)', clean_ch)
+                if m:
+                    k = m.group(1).strip()
+                    v = m.group(2).strip()
+                    v = re.sub(r'速射.*$', '', v).strip()
+                    ammo[k] = v
+
+            # 龍酸弾などが説明文や対応弾にテキストとしてある場合のフォールバック（例：「強酸弾、龍酸弾に対応。」など）
+            desc_text = clean(tds[min(desc_idx, len(tds)-1)][1]) if len(tds) > 0 else ""
+            if "強酸弾" in desc_text or "強酸弾" in full_row_text:
+                ammo["強酸弾"] = "対応"
+            if "龍酸弾" in desc_text or "龍酸弾" in full_row_text:
+                ammo["龍酸弾"] = "対応"
+
+            for m_r in re.finditer(r'<i>(速射|超速射)[：:]\s*([^<]+)</i>', t4_content):
+                mode, val = m_r.groups()
+                for item in val.split('/'):
+                    item = item.strip()
+                    if item:
+                        rapid_fire.append({"type": mode, "ammo": item})
+
         attack, affinity, defense = 0, 0, 0
         element = ""
         ammo_info = ""
@@ -244,20 +356,43 @@ for cfg in WEAPON_CONFIGS:
             if "音色" in l or "旋律" in l:
                 melody_info = l
         shell_type = ""
-        m_shell = re.search(r'(通常型|放射型|拡散型)[^<]*砲撃LV\d+', tr)
+        # 砲撃タイプの取得（通常・放射・拡散）
+        s_type_match = re.search(r'(通常|放射|拡散)(?:型)?砲撃', tr)
+        if not s_type_match:
+            for l in lines:
+                s_type_match = re.search(r'(normal|通常|放射|拡散)(?:型)?砲撃', l, re.IGNORECASE)
+                if s_type_match:
+                    break
+        
+        base_s_type = ""
+        if s_type_match:
+            raw_st = s_type_match.group(1)
+            if raw_st.lower() == 'normal':
+                base_s_type = '通常'
+            else:
+                base_s_type = raw_st
+
+        # LV1〜LV9の厳密な抽出 (LV00, LV1E, LV20などは無視)
+        m_shell = re.search(r'(?:通常|放射|拡散)(?:型)?砲撃[LlＬ][VvＶ]([1-9１-９])(?![0-9０-９A-Fa-f])', tr)
         if m_shell:
-            shell_type = m_shell.group(0)
+            lv_digit_raw = m_shell.group(1)
+            trans_table = str.maketrans('１２３４５６７８９', '123456789')
+            lv_digit = lv_digit_raw.translate(trans_table)
+            if base_s_type:
+                shell_type = f"{base_s_type}型砲撃LV{lv_digit}"
         else:
             for l in lines:
-                m_sh2 = re.search(r'(normal|通常型|放射型|拡散型)[^<]*砲撃LV\d+', l)
+                m_sh2 = re.search(r'(?:normal|通常|放射|拡散)(?:型)?砲撃[LlＬ][VvＶ]([1-9１-９])(?![0-9０-９A-Fa-f])', l, re.IGNORECASE)
                 if m_sh2:
-                    shell_type = m_sh2.group(0)
+                    lv_digit_raw = m_sh2.group(1)
+                    trans_table = str.maketrans('１２３４５６７８９', '123456789')
+                    lv_digit = lv_digit_raw.translate(trans_table)
+                    if base_s_type:
+                        shell_type = f"{base_s_type}型砲撃LV{lv_digit}"
                     break
-            if not shell_type:
-                for l in lines:
-                    if "砲撃" in l:
-                        shell_type = l
-                        break
+            if not shell_type and base_s_type:
+                # 砲撃記述はあるがLV1〜LV9が正確に含まれていない場合（後処理で進化ガンランス等としてフォールバック）
+                shell_type = f"{base_s_type}型砲撃"
 
         t3_content = tds[3][1] if len(tds) > 3 else ""
         notes = []
@@ -295,11 +430,11 @@ for cfg in WEAPON_CONFIGS:
                         break
         
         special_skill = ""
-        m_spec = re.search(r"<q>([^<]+)</q>", t3_content)
+        m_spec = re.search(r"<q>([^<]+)</q>", tr)
         if m_spec:
             special_skill = m_spec.group(1)
         else:
-            m_spec2 = re.search(r"(?:≪辿異[^＞]*≫|≪始種[^＞]*≫)", t3_content + " " + tds[0][1])
+            m_spec2 = re.search(r"(?:≪辿異[^＞]*≫|≪始種[^＞]*≫|辿異：[^\s<]+)", tr)
             if m_spec2:
                 special_skill = m_spec2.group(0)
 
@@ -317,6 +452,13 @@ for cfg in WEAPON_CONFIGS:
             craft_idx = len(tds) - 3
             up_idx = len(tds) - 2
             desc_idx = len(tds) - 1
+        elif len(tds) >= 11 and w_type in ["ライトボウガン", "ヘビィボウガン"]:
+            slots_idx = 5
+            rank_idx = 6
+            price_idx = 7
+            craft_idx = 8
+            up_idx = 9
+            desc_idx = 10
 
         slots = int(re.sub(r"\D", "", tds[min(slots_idx, len(tds)-1)][1]) or 0)
         rank = tds[min(rank_idx, len(tds)-1)][1].replace("\n", "").replace(" ", "").replace("<br>", "")
@@ -335,11 +477,17 @@ for cfg in WEAPON_CONFIGS:
         if "≪G級技巧≫" in description or "G級技巧" in full_row_text or "Ｇ級技巧" in full_row_text:
             category = "G級技巧武器"
         else:
-            is_evolution_system = any(kw in name or kw in full_row_text for kw in ['大蛇ノ', '巨蟹', '獅子王', '闇崩護', '宝冷', '宝焔', '骸ノ怨', '真大蛇', '極大蛇', '真巨蟹', '極巨蟹', '真獅子王', '極獅子王', '真闇崩護', '極闇崩護', '真宝冷', '極宝冷', '真宝焔', '極宝焔', '真骸ノ怨', '極骸ノ怨', '【燦然】', '【絢爛】', '【煌然】', '【玲瓏】']) or "進化武器" in full_row_text or "G級進化" in full_row_text or "Ｇ級進化" in full_row_text or "辿異進化" in full_row_text
+            is_evolution_system = any(kw in name or kw in full_row_text for kw in ['大蛇ノ', '巨蟹', '獅子王', '闇崩護', '宝冷', '宝焔', '骸ノ怨', '真大蛇', '極大蛇', '真巨蟹', '極巨蟹', '真獅子王', '極獅子王', '真闇崩護', '極闇崩護', '真宝冷', '極宝冷', '真宝焔', '極宝焔', '真骸ノ怨', '極骸ノ怨', '【燦然】', '【絢爛】', '【煌然】', '【玲瓏】']) or "進化武器" in full_row_text or "G級進化" in full_row_text or "Ｇ級進化" in full_row_text or "辿異進化" in full_row_text or "_s.htm" in rel_path
 
             category = "通常武器"
-            if "辿異進化" in full_row_text or (is_evolution_system and zenith_skill):
-                category = "辿異進化武器"
+            if is_evolution_system:
+                if is_evolution_system and zenith_skill:
+                    category = "辿異進化武器"
+                elif is_evolution_system:
+                    if rank.startswith("HR") or rank.startswith("SR"):
+                        category = "進化武器"
+                    else:
+                        category = "G級進化武器"
             elif "≪辿異" in full_row_text or ("辿異" in full_row_text and rank.startswith("GR") and rank != "GR" and any(str(n) in rank for n in ["200", "300", "400", "500", "600", "800"])):
                 category = "辿異武器"
             elif "遷悠" in full_row_text:
@@ -356,11 +504,6 @@ for cfg in WEAPON_CONFIGS:
                 category = "剛種武器"
             elif "祈歌" in full_row_text:
                 category = "祈歌武器"
-            elif is_evolution_system:
-                if rank.startswith("HR") or rank.startswith("SR"):
-                    category = "進化武器"
-                else:
-                    category = "G級進化武器"
             elif "G級" in full_row_text or "Ｇ級" in full_row_text or rarity >= 10 or rank.startswith("GR") or rank == "GR":
                 category = "G級武器"
             else:
@@ -424,6 +567,7 @@ for cfg in WEAPON_CONFIGS:
             if "text" in p:
                 p["text"] = re.sub(r'\s*(?:準G級|G級技巧|G級進化|辿異進化|辿異|祈歌|遷悠|始種|烈種|覇種|天嵐|剛種|進化|G級|SP|HC)武器$|\s*親方印$', '', p["text"]).strip()
 
+
         if name:
             weapon_obj = {
                 "id": wid,
@@ -455,6 +599,11 @@ for cfg in WEAPON_CONFIGS:
                 "shotType": shot_type,
                 "melodyInfo": melody_info,
                 "shellType": shell_type,
+                "reload": reload,
+                "recoil": recoil,
+                "bulletSpeed": bullet_speed,
+                "ammo": ammo,
+                "rapidFire": rapid_fire,
             }
             if w_type == "狩猟笛":
                 weapon_obj["notes"] = notes
@@ -482,6 +631,122 @@ for w in all_weapons:
     base_name = re.sub(r'Lv\d+', '', w['name']).strip()
     if "≪G級技巧≫" in desc or "≪Ｇ級技巧≫" in desc or "G級技巧" in desc or "Ｇ級技巧" in desc or (w['weaponType'], base_name) in g_kikou_bases:
         w["category"] = "G級技巧武器"
+
+# 進化武器のLv間における説明文・特殊弾継承処理
+# 進化武器（名前末尾に Lv\d+ が付く武器、または is_evolution_system）について、
+# 末尾の Lv\d+ を除いたベース武器名ごとにグルーピングし、いずれかのレコードに description や ammo["強酸弾"]・ammo["龍酸弾"] がある場合、同グループ内の Lv2〜Lv100 にも引き継ぐ
+evolution_groups = {}
+for w in all_weapons:
+    w_name = w.get('name', '')
+    if re.search(r'Lv\s*\d+', w_name, re.IGNORECASE) or w.get('is_evolution_system') or w.get('category') in ['進化武器', 'G級進化武器', '辿異進化武器']:
+        base_name = re.sub(r'\s*Lv\s*\d+', '', w_name, flags=re.IGNORECASE).strip()
+        key = (w.get('weaponType'), base_name)
+        if key not in evolution_groups:
+            evolution_groups[key] = []
+        evolution_groups[key].append(w)
+
+# 進化ガンランス等の砲撃レベル補完・フォールバック処理
+for key, group in evolution_groups.items():
+    w_type, base_name = key
+    if w_type == "ガンランス":
+        # 1. 同ベース武器名内の別レベル行から砲撃タイプとレベルを補完
+        known_shell_type = ""
+        for w in group:
+            st = w.get("shellType", "")
+            if st and re.search(r'LV[1-9]', st):
+                known_shell_type = st
+                break
+        if not known_shell_type:
+            # shellTypeは無いが砲撃タイプ（通常/放射/拡散）だけでも判明しているものがあれば取得
+            for w in group:
+                st = w.get("shellType", "")
+                m_st = re.search(r'(通常|放射|拡散)', st)
+                if m_st:
+                    known_shell_type = f"{m_st.group(1)}型砲撃LV1" # 暫定
+                    break
+
+        # 砲撃タイプ（通常/放射/拡散）の決定
+        s_type_base = ""
+        for w in group:
+            st = w.get("shellType", "")
+            m_st = re.search(r'(通常|放射|拡散)', st)
+            if m_st:
+                s_type_base = m_st.group(1)
+                break
+        
+        # ランク区分判定
+        is_g_evolution = any("G級" in w.get("category", "") or "G級" in w.get("name", "") or "G級" in w.get("rank", "") for w in group)
+        is_tenei_evolution = any("辿異" in w.get("category", "") or "辿異" in w.get("name", "") or "辿異" in w.get("rank", "") for w in group)
+
+        for w in group:
+            st = w.get("shellType", "")
+            if st and not re.search(r'LV[1-9]$', st):
+                w["shellType"] = ""
+
+        # 再度有効な同グループ内のLVを探す
+        for w in group:
+            w_name = w.get("name", "")
+            m_lv = re.search(r'Lv\s*(\d+)', w_name, re.IGNORECASE)
+            lv_num = int(m_lv.group(1)) if m_lv else 1
+
+            st = w.get("shellType", "")
+            has_valid_lv = bool(st and re.search(r'LV[1-9]', st))
+
+            if not has_valid_lv and s_type_base:
+                fallback_lv = None
+                if True:
+                    if is_tenei_evolution:
+                        if lv_num <= 25:
+                            fallback_lv = "7"
+                        elif lv_num <= 52:
+                            fallback_lv = "8"
+                        else:
+                            fallback_lv = "9"
+                    else:
+                        # G級進化武器・SR派生後進化武器・無印進化武器
+                        if lv_num <= 5:
+                            fallback_lv = "1"
+                        elif lv_num <= 16:
+                            fallback_lv = "2"
+                        elif lv_num <= 35:
+                            fallback_lv = "3"
+                        elif lv_num <= 65:
+                            fallback_lv = "4"
+                        elif lv_num <= 85:
+                            fallback_lv = "5"
+                        else:
+                            fallback_lv = "6"
+
+                w["shellType"] = f"{s_type_base}型砲撃LV{fallback_lv}"
+
+for key, group in evolution_groups.items():
+    ref_desc = ""
+    ref_strong_acid = ""
+    ref_dragon_acid = ""
+    for w in group:
+        desc = w.get("description", "")
+        if desc and desc != "説明文はありません。":
+            ref_desc = desc
+        ammo = w.get("ammo", {})
+        if ammo:
+            sa = ammo.get("強酸弾")
+            if sa and sa != "-":
+                ref_strong_acid = sa
+            da = ammo.get("龍酸弾")
+            if da and da != "-":
+                ref_dragon_acid = da
+
+    for w in group:
+        if ref_desc and (not w.get("description") or w.get("description") == "説明文はありません。"):
+            w["description"] = ref_desc
+        ammo = w.get("ammo")
+        if ammo is None:
+            ammo = {}
+            w["ammo"] = ammo
+        if ref_strong_acid and (not ammo.get("強酸弾") or ammo.get("強酸弾") == "-"):
+            ammo["強酸弾"] = ref_strong_acid
+        if ref_dragon_acid and (not ammo.get("龍酸弾") or ammo.get("龍酸弾") == "-"):
+            ammo["龍酸弾"] = ref_dragon_acid
 
 os.makedirs("src/data", exist_ok=True)
 output_path = "src/data/weapons.json"

@@ -115,6 +115,11 @@ export interface WeaponItem {
   isLevelWeapon?: boolean;
   lv?: number;
   isMaxLv?: boolean;
+  reload?: string;
+  recoil?: string;
+  bulletSpeed?: string;
+  ammo?: Record<string, string>;
+  rapidFire?: Array<{ type: string; ammo: string }>;
 }
 
 const WEAPON_TYPES = [
@@ -262,6 +267,8 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
   const [shellTypeFilter, setShellTypeFilter] = useState<string>('すべて');
   const [bottleFilter, setBottleFilter] = useState<string>('すべて');
   const [hornMelodyFilter, setHornMelodyFilter] = useState<string>('すべて');
+  const [lbgRapidFilter, setLbgRapidFilter] = useState<string>('すべて'); // 'すべて' | '速射あり' | '超速射あり'
+  const [lbgSpecialAmmoFilter, setLbgSpecialAmmoFilter] = useState<string>('すべて'); // 'すべて' | '強酸弾対応' | '龍酸弾対応'
   const [targetSpecialSkill, setTargetSpecialSkill] = useState<string>('すべて');
   const [targetFounderSkill, setTargetFounderSkill] = useState<string>('すべて');
   const [sortBy, setSortBy] = useState<string>('default'); // 'default' | 'attackDesc' | 'attackAsc' | 'attackRateDesc'
@@ -333,7 +340,13 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
     }
     return cat;
   };
+  const getEvolutionWeaponDisplayName = (w: WeaponItem) => {
+    return w.name.replace(/[\s\/]*Lv\s*\d+$/i, '').trim();
+  };
+
   const getEvolutionLvLabel = (w: WeaponItem) => {
+    const nameLvMatch = w.name.match(/\/Lv\s*(\d+)$/i) || w.name.match(/Lv\s*(\d+)$/i);
+    if (nameLvMatch) return 'Lv' + nameLvMatch[1];
     if (w.lv && w.lv > 1) return 'Lv' + w.lv;
     if (w.isLevelWeapon || /Lv\s*1$/i.test(w.name)) return 'Lv1';
     if (/Lv\s*50$/i.test(w.name)) return 'Lv50';
@@ -849,6 +862,25 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
           return false;
         }
       }
+      // ライトボウガン専用速射フィルタ
+      if (selectedWeaponType === 'ライトボウガン' && lbgRapidFilter !== 'すべて') {
+        const rfList = w.rapidFire || [];
+        if (lbgRapidFilter === '速射あり') {
+          const hasRegular = rfList.some(r => r.type === '速射');
+          const hasStringInfo = w.rapidInfo?.includes('速射') && !w.rapidInfo?.includes('超速射');
+          if (!hasRegular && !hasStringInfo && rfList.length === 0) return false;
+        } else if (lbgRapidFilter === '超速射あり') {
+          const hasSuper = rfList.some(r => r.type === '超速射') || w.rapidInfo?.includes('超速射');
+          if (!hasSuper) return false;
+        }
+      }
+
+      // ライトボウガン専用特殊弾フィルタ
+      if (selectedWeaponType === 'ライトボウガン' && lbgSpecialAmmoFilter !== 'すべて') {
+        const ammoMap = w.ammo || {};
+        const val = ammoMap[lbgSpecialAmmoFilter];
+        if (!val || val === '-' || val === '') return false;
+      }
 
       // 辿異スキルフィルタ
       if (targetSpecialSkill !== 'すべて') {
@@ -937,6 +969,8 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
     setShellTypeFilter('すべて');
     setBottleFilter('すべて');
     setHornMelodyFilter('すべて');
+    setLbgRapidFilter('すべて');
+    setLbgSpecialAmmoFilter('すべて');
   };
 
 
@@ -1156,6 +1190,34 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
             </select>
           </div>
         )}
+      {selectedWeaponType === 'ライトボウガン' && (
+        <>
+          <div className="flex items-center gap-1.5 text-xs">
+            <span className="text-slate-400">速射:</span>
+            <select
+              value={lbgRapidFilter}
+              onChange={(e) => setLbgRapidFilter(e.target.value)}
+              className="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-400"
+            >
+              <option value="すべて">すべて</option>
+              <option value="速射あり">速射あり</option>
+              <option value="超速射あり">超速射あり</option>
+            </select>
+          </div>
+          <div className="flex items-center gap-1.5 text-xs">
+            <span className="text-slate-400">特殊弾:</span>
+            <select
+              value={lbgSpecialAmmoFilter}
+              onChange={(e) => setLbgSpecialAmmoFilter(e.target.value)}
+              className="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-400"
+            >
+              <option value="すべて">すべて</option>
+              <option value="強酸弾">強酸弾対応</option>
+              <option value="龍酸弾">龍酸弾対応</option>
+            </select>
+          </div>
+        </>
+      )}
 
         <div className="flex items-center gap-1.5 text-xs">
           <span className="text-slate-400">辿異スキル:</span>
@@ -1208,7 +1270,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
 
       <div className="bg-amber-950/30 border-b border-amber-500/30 px-4 py-1.5 text-xs text-amber-200/90 flex items-center gap-2 shrink-0">
         <span className="inline-block w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>
-        <span>※ ライトボウガン・ヘビィボウガンの装填弾種、弓のビン情報は現在未実装です（順次対応予定）。</span>
+        <span>※ ヘビィボウガンの装填弾種、弓のビン情報は現在未実装です（順次対応予定）。</span>
       </div>
 
       <main className="flex-1 flex overflow-hidden">
@@ -1270,7 +1332,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                     </span>
                     <div className="truncate">
                       <div className="font-medium truncate flex items-center gap-1.5">
-                        <span>{weapon.name.replace(/Lv\s*(1|50)$/i, '')}</span>
+                        <span>{getEvolutionWeaponDisplayName(weapon)}</span>
                         {(() => {
                           const evoLabel = getEvolutionLvLabel(weapon);
                           if (!evoLabel) return null;
@@ -1359,7 +1421,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                       ) : (
                         <Sword className="w-5 h-5 text-amber-400 shrink-0" />
                       )}
-                      <span className="truncate">{selectedWeapon.name.replace(/Lv\s*(1|50)$/i, '')}</span>
+                      <span className="truncate">{getEvolutionWeaponDisplayName(selectedWeapon)}</span>
                       {(() => {
                         const evoLabel = getEvolutionLvLabel(selectedWeapon);
                         if (!evoLabel) return null;
@@ -1380,6 +1442,15 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                           <div className="text-[10px] text-amber-400 font-bold">溜め攻撃・ビン</div>
                           <div className="truncate"><span className="text-slate-400">矢:</span> {selectedWeapon.shotType || '---'}</div>
                           <div className="truncate"><span className="text-slate-400">ビン:</span> {selectedWeapon.bottleInfo || '---'}</div>
+                        </>
+                      ) : selectedWeapon.weaponType === 'ライトボウガン' ? (
+                        <>
+                          <div className="text-[10px] text-amber-400 font-bold">ボウガン詳細</div>
+                          <div className="flex gap-2.5">
+                            <span><span className="text-slate-400">反動:</span> {selectedWeapon.recoil || selectedWeapon.recoilInfo || '---'}</span>
+                            <span><span className="text-slate-400">リロード:</span> {selectedWeapon.reload || selectedWeapon.reloadInfo || '---'}</span>
+                            <span><span className="text-slate-400">弾速:</span> {selectedWeapon.bulletSpeed || '---'}</span>
+                          </div>
                         </>
                       ) : (
                         <>
@@ -1479,7 +1550,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                   })()}
                 </p>
 
-                {(selectedWeapon.specialSkill || selectedWeapon.ammoInfo || selectedWeapon.melodyInfo || selectedWeapon.shellType || selectedWeapon.bottleInfo || selectedWeapon.shotType || selectedWeapon.recoilInfo || selectedWeapon.reloadInfo) && (
+                {(selectedWeapon.specialSkill || selectedWeapon.ammoInfo || selectedWeapon.melodyInfo || selectedWeapon.shotType || selectedWeapon.recoilInfo || selectedWeapon.reloadInfo) && (
                   <div className="pt-2 border-t border-slate-800 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-xs">
                     {selectedWeapon.specialSkill && (
                       <div className="flex gap-1.5 truncate">
@@ -1497,18 +1568,6 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                       <div className="flex gap-1.5 truncate">
                         <span className="text-slate-400 shrink-0">音色効果:</span>
                         <span className="text-slate-200 truncate">{selectedWeapon.melodyInfo}</span>
-                      </div>
-                    )}
-                    {selectedWeapon.shellType && (
-                      <div className="flex gap-1.5 items-center truncate">
-                        <span className="text-slate-400 shrink-0">砲撃タイプ:</span>
-                        <span className={`px-1.5 py-0.5 rounded border text-[11px] font-medium truncate inline-block ${getShellBadgeClass(selectedWeapon.shellType)}`}>{selectedWeapon.shellType}</span>
-                      </div>
-                    )}
-                    {selectedWeapon.bottleInfo && (
-                      <div className="flex gap-1.5 items-center truncate">
-                        <span className="text-slate-400 shrink-0">ビン種:</span>
-                        <span className={`px-1.5 py-0.5 rounded border text-[11px] font-medium truncate inline-block ${getBottleBadgeClass(selectedWeapon.bottleInfo)}`}>{selectedWeapon.bottleInfo}</span>
                       </div>
                     )}
                     {selectedWeapon.shotType && (
@@ -1583,6 +1642,116 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                   </div>
                 </div>
               )}
+              {/* ライトボウガン専用「速射・超速射対応弾」および「装填可能弾種一覧」 */}
+              {selectedWeapon.weaponType === 'ライトボウガン' && (
+                <>
+                  <div className="p-3.5 rounded bg-slate-900 border border-slate-800 space-y-2.5">
+                    <h3 className="text-xs font-bold text-slate-300 flex items-center justify-between">
+                      <span>速射・超速射対応弾</span>
+                      <span className="text-[10px] text-slate-400 font-normal">
+                        {selectedWeapon.rapidFire && selectedWeapon.rapidFire.length > 0
+                          ? `全 ${selectedWeapon.rapidFire.length} 件`
+                          : (selectedWeapon.ammo?.['強酸弾'] && selectedWeapon.ammo['強酸弾'] !== '-' || selectedWeapon.ammo?.['龍酸弾'] && selectedWeapon.ammo['龍酸弾'] !== '-')
+                            ? ''
+                            : '速射対応弾なし'}
+                      </span>
+                    </h3>
+                    <div className="flex flex-wrap gap-1.5 items-center">
+                      {selectedWeapon.ammo?.['強酸弾'] && selectedWeapon.ammo['強酸弾'] !== '-' && (
+                        <span className="px-2 py-1 rounded text-xs font-mono font-bold inline-flex items-center gap-1 bg-gradient-to-r from-rose-600/80 to-red-500/80 text-rose-100 border border-rose-400/50 animate-pulse">
+                          強酸弾対応
+                        </span>
+                      )}
+                      {selectedWeapon.ammo?.['龍酸弾'] && selectedWeapon.ammo['龍酸弾'] !== '-' && (
+                        <span className="px-2 py-1 rounded text-xs font-mono font-bold inline-flex items-center gap-1 bg-gradient-to-r from-purple-600/80 to-indigo-500/80 text-purple-100 border border-purple-400/50 animate-pulse">
+                          龍酸弾対応
+                        </span>
+                      )}
+                      {selectedWeapon.rapidFire && selectedWeapon.rapidFire.length > 0 ? (
+                        selectedWeapon.rapidFire.map((rf, idx) => (
+                          <span
+                            key={idx}
+                            className={`px-2 py-1 rounded border text-xs font-mono font-bold inline-flex items-center gap-1 ${
+                              rf.type.includes('超')
+                                ? 'bg-fuchsia-950/60 text-fuchsia-300 border-fuchsia-700/60'
+                                : 'bg-sky-950/60 text-sky-300 border-sky-700/60'
+                            }`}
+                          >
+                            <span className="text-[10px] opacity-85 font-sans">{rf.type}:</span>
+                            <span>{rf.ammo}</span>
+                          </span>
+                        ))
+                      ) : (!selectedWeapon.ammo?.['強酸弾'] || selectedWeapon.ammo['強酸弾'] === '-') && (!selectedWeapon.ammo?.['龍酸弾'] || selectedWeapon.ammo['龍酸弾'] === '-') && (
+                        <div className="text-xs text-slate-500 py-1 font-mono">速射対応弾なし</div>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="p-3.5 rounded bg-slate-900 border border-slate-800 space-y-3">
+                    <h3 className="text-xs font-bold text-slate-300">装填可能弾種一覧</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                      {/* 左カラム：物理・爆発 */}
+                      <div className="bg-slate-950 p-2.5 rounded border border-slate-800 space-y-1.5">
+                        <div className="text-[11px] text-amber-400 font-bold border-b border-slate-800 pb-1">物理・爆発</div>
+                        <div className="space-y-1 font-mono text-xs">
+                          {['通常', '貫通', '散弾', '徹甲', '拡散'].map((ammoName) => {
+                            const val = selectedWeapon.ammo?.[ammoName];
+                            const isValid = val && val !== '-' && val !== '-/-' && val !== '';
+                            return (
+                              <div key={ammoName} className="flex items-center justify-between text-xs">
+                                <span className="text-slate-400">{ammoName}</span>
+                                <span className={isValid ? 'text-amber-300 font-bold' : 'text-slate-600'}>
+                                  {isValid ? val : '-'}
+                                </span>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      {/* 中カラム：回復・状態異常 */}
+                      <div className="bg-slate-950 p-2.5 rounded border border-slate-800 space-y-1.5">
+                        <div className="text-[11px] text-cyan-400 font-bold border-b border-slate-800 pb-1">回復・状態異常</div>
+                        <div className="space-y-1 font-mono text-xs">
+                          {['回復', '毒弾', '麻痺', '睡眠'].map((ammoName) => {
+                            const val = selectedWeapon.ammo?.[ammoName];
+                            const isValid = val && val !== '-' && val !== '-/-' && val !== '';
+                            return (
+                              <div key={ammoName} className="flex items-center justify-between text-xs">
+                                <span className="text-slate-400">{ammoName}</span>
+                                <span className={isValid ? 'text-cyan-300 font-bold' : 'text-slate-600'}>
+                                  {isValid ? val : '-'}
+                                </span>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      {/* 右カラム：属性・補助 */}
+                      <div className="bg-slate-950 p-2.5 rounded border border-slate-800 space-y-1.5">
+                        <div className="text-[11px] text-emerald-400 font-bold border-b border-slate-800 pb-1">属性・補助</div>
+                        <div className="space-y-1 font-mono text-xs">
+                          {['火炎', '水冷', '電撃', '氷結', '滅龍', '強酸弾', '龍酸弾', '捕獲', 'ペ弾', '鬼人', '硬化'].map((ammoName) => {
+                            const val = selectedWeapon.ammo?.[ammoName];
+                            const isValid = val && val !== '-' && val !== '-/-' && val !== '';
+                            const isSpecialAcid = ammoName === '強酸弾' || ammoName === '龍酸弾';
+                            return (
+                              <div key={ammoName} className="flex items-center justify-between text-xs">
+                                <span className="text-slate-400">{ammoName}</span>
+                                <span className={isValid ? (isSpecialAcid ? 'text-rose-300 bg-rose-950/60 px-1 py-0.2 rounded border border-rose-800 font-bold text-[11px]' : 'text-emerald-300 font-bold') : 'text-slate-600'}>
+                                  {isValid ? (isSpecialAcid ? '対応' : val) : '-'}
+                                </span>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </>
+              )}
+              {/* 3. 4カラム基本ステータス（攻撃力/武器倍率・会心率・属性/状態異常・スロット/防御力） */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 <div className="p-2.5 rounded bg-slate-900 border border-slate-800 text-center">
                   <div className="text-slate-400 text-[11px] mb-0.5">攻撃力 / 武器倍率</div>
