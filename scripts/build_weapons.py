@@ -298,10 +298,14 @@ for cfg in WEAPON_CONFIGS:
 
             # 龍酸弾などが説明文や対応弾にテキストとしてある場合のフォールバック（例：「強酸弾、龍酸弾に対応。」など）
             desc_text = clean(tds[min(desc_idx, len(tds)-1)][1]) if len(tds) > 0 else ""
-            if "強酸弾" in desc_text or "強酸弾" in full_row_text:
-                ammo["強酸弾"] = "対応"
-            if "龍酸弾" in desc_text or "龍酸弾" in full_row_text:
-                ammo["龍酸弾"] = "対応"
+            if w_type == "ライトボウガン":
+                for sp in ("強酸弾", "龍酸弾"):
+                    if sp in desc_text or sp in full_row_text:
+                        ammo[sp] = "対応"
+            elif w_type == "ヘビィボウガン":
+                for sp in ("爆撃弾", "火爆撃弾", "水爆撃弾", "雷爆撃弾", "氷爆撃弾", "龍爆撃弾"):
+                    if re.search(rf'(?<![火水雷氷龍]){sp}', desc_text) or re.search(rf'(?<![火水雷氷龍]){sp}', full_row_text):
+                        ammo[sp] = "対応"
 
             for m_r in re.finditer(r'<i>(速射|超速射)[：:]\s*([^<]+)</i>', t4_content):
                 mode, val = m_r.groups()
@@ -466,6 +470,8 @@ for cfg in WEAPON_CONFIGS:
         craft_mats = parse_mats(tds[min(craft_idx, len(tds)-1)][1])
         upgrade_mats = parse_mats(tds[min(up_idx, len(tds)-1)][1])
         description = clean(tds[min(desc_idx, len(tds)-1)][1])
+        heat_beam = "排熱噴射機構" if (w_type == "ヘビィボウガン" and "排熱噴射機構" in description) else ""
+        heat_beam = "排熱噴射機構" if (w_type == "ヘビィボウガン" and "排熱噴射機構" in description) else ""
 
         zenith_skill = special_skill if ("辿異" in special_skill or "≪辿異" in special_skill) else ""
 
@@ -602,6 +608,8 @@ for cfg in WEAPON_CONFIGS:
                 "reload": reload,
                 "recoil": recoil,
                 "bulletSpeed": bullet_speed,
+            "heatBeam": heat_beam,
+            "heatBeam": heat_beam,
                 "ammo": ammo,
                 "rapidFire": rapid_fire,
             }
@@ -721,20 +729,23 @@ for key, group in evolution_groups.items():
 
 for key, group in evolution_groups.items():
     ref_desc = ""
-    ref_strong_acid = ""
-    ref_dragon_acid = ""
+    ref_special_ammos = {}
+    ref_heat_beam = ""
+    ref_heat_beam = ""
     for w in group:
         desc = w.get("description", "")
         if desc and desc != "説明文はありません。":
             ref_desc = desc
         ammo = w.get("ammo", {})
         if ammo:
-            sa = ammo.get("強酸弾")
-            if sa and sa != "-":
-                ref_strong_acid = sa
-            da = ammo.get("龍酸弾")
-            if da and da != "-":
-                ref_dragon_acid = da
+            for sp in ("強酸弾", "龍酸弾", "爆撃弾", "火爆撃弾", "水爆撃弾", "雷爆撃弾", "氷爆撃弾", "龍爆撃弾"):
+                val = ammo.get(sp)
+                if val and val != "-":
+                    ref_special_ammos[sp] = val
+        if w.get("heatBeam"):
+            ref_heat_beam = w["heatBeam"]
+        if w.get("heatBeam"):
+            ref_heat_beam = w["heatBeam"]
 
     for w in group:
         if ref_desc and (not w.get("description") or w.get("description") == "説明文はありません。"):
@@ -743,10 +754,13 @@ for key, group in evolution_groups.items():
         if ammo is None:
             ammo = {}
             w["ammo"] = ammo
-        if ref_strong_acid and (not ammo.get("強酸弾") or ammo.get("強酸弾") == "-"):
-            ammo["強酸弾"] = ref_strong_acid
-        if ref_dragon_acid and (not ammo.get("龍酸弾") or ammo.get("龍酸弾") == "-"):
-            ammo["龍酸弾"] = ref_dragon_acid
+        for sp, val in ref_special_ammos.items():
+            if not ammo.get(sp) or ammo.get(sp) == "-":
+                ammo[sp] = val
+        if ref_heat_beam and not w.get("heatBeam"):
+            w["heatBeam"] = ref_heat_beam
+        if ref_heat_beam and not w.get("heatBeam"):
+            w["heatBeam"] = ref_heat_beam
 
 os.makedirs("src/data", exist_ok=True)
 output_path = "src/data/weapons.json"

@@ -118,6 +118,7 @@ export interface WeaponItem {
   reload?: string;
   recoil?: string;
   bulletSpeed?: string;
+  heatBeam?: string;
   ammo?: Record<string, string>;
   rapidFire?: Array<{ type: string; ammo: string }>;
 }
@@ -867,8 +868,8 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
           return false;
         }
       }
-      // ライトボウガン専用フィルタ（装填・反動・弾速・弾種1/2・速射・特殊弾）
-      if (selectedWeaponType === 'ライトボウガン') {
+      // ボウガン専用フィルタ（ライト・ヘビィ共通：装填・反動・弾速・弾種1/2・特殊弾、ライト：速射、ヘビィ：排熱）
+      if (selectedWeaponType === 'ライトボウガン' || selectedWeaponType === 'ヘビィボウガン') {
         if (lbgReloadFilter !== 'すべて' && w.reload !== lbgReloadFilter) return false;
         if (lbgRecoilFilter !== 'すべて' && w.recoil !== lbgRecoilFilter) return false;
         if (lbgBulletSpeedFilter !== 'すべて' && w.bulletSpeed !== lbgBulletSpeedFilter) return false;
@@ -891,7 +892,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
         if (!canLoadAmmo(lbgAmmoFilter1)) return false;
         if (!canLoadAmmo(lbgAmmoFilter2)) return false;
 
-        if (lbgRapidFilter !== 'すべて') {
+        if (selectedWeaponType === 'ライトボウガン' && lbgRapidFilter !== 'すべて') {
           const rfList = w.rapidFire || [];
           if (lbgRapidFilter === '速射あり') {
             const hasRegular = rfList.some(r => r.type === '速射');
@@ -1230,7 +1231,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
             </select>
           </div>
         )}
-{selectedWeaponType === 'ライトボウガン' && (<><div className="flex items-center gap-1.5 text-xs"><span className="text-slate-400">装填:</span><select value={lbgReloadFilter} onChange={(e) => setLbgReloadFilter(e.target.value)} className="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-400"><option value="すべて">すべて</option><option value="速い">速い</option><option value="やや速い">やや速い</option><option value="普通">普通</option><option value="やや遅い">やや遅い</option><option value="遅い">遅い</option></select></div><div className="flex items-center gap-1.5 text-xs"><span className="text-slate-400">反動:</span><select value={lbgRecoilFilter} onChange={(e) => setLbgRecoilFilter(e.target.value)} className="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-400"><option value="すべて">すべて</option><option value="最小">最小</option><option value="極小">極小</option><option value="やや小">やや小</option><option value="中">中</option><option value="やや大">やや大</option><option value="大">大</option></select></div><div className="flex items-center gap-1.5 text-xs"><span className="text-slate-400">弾速:</span><select value={lbgBulletSpeedFilter} onChange={(e) => setLbgBulletSpeedFilter(e.target.value)} className="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-400"><option value="すべて">すべて</option><option value="速い">速い</option><option value="やや速い">やや速い</option><option value="普通">普通</option><option value="やや遅い">やや遅い</option><option value="遅い">遅い</option></select></div><div className="flex items-center gap-1.5 text-xs"><span className="text-slate-400">弾1:</span><select value={lbgAmmoFilter1} onChange={(e) => setLbgAmmoFilter1(e.target.value)} className="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-400"><option value="すべて">すべて</option><optgroup label="物理・爆発"><option value="通常1">通常1</option><option value="通常2">通常2</option><option value="通常3">通常3</option><option value="貫通1">貫通1</option><option value="貫通2">貫通2</option><option value="貫通3">貫通3</option><option value="散弾1">散弾1</option><option value="散弾2">散弾2</option><option value="散弾3">散弾3</option><option value="徹甲1">徹甲1</option><option value="徹甲2">徹甲2</option><option value="徹甲3">徹甲3</option><option value="拡散1">拡散1</option><option value="拡散2">拡散2</option><option value="拡散3">拡散3</option></optgroup><optgroup label="回復・状態異常"><option value="回復1">回復1</option><option value="回復2">回復2</option><option value="毒弾1">毒1</option><option value="毒弾2">毒2</option><option value="麻痺1">麻痺1</option><option value="麻痺2">麻痺2</option><option value="睡眠1">睡眠1</option><option value="睡眠2">睡眠2</option></optgroup><optgroup label="属性・補助"><option value="火炎">火炎</option><option value="水冷">水冷</option><option value="電撃">電撃</option><option value="氷結">氷結</option><option value="滅龍">滅龍</option><option value="捕獲">捕獲</option><option value="ペ弾">ペ弾</option><option value="鬼人">鬼人</option><option value="硬化">硬化</option></optgroup></select></div><div className="flex items-center gap-1.5 text-xs"><span className="text-slate-400">弾2:</span><select value={lbgAmmoFilter2} onChange={(e) => setLbgAmmoFilter2(e.target.value)} className="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-400"><option value="すべて">すべて</option><optgroup label="物理・爆発"><option value="通常1">通常1</option><option value="通常2">通常2</option><option value="通常3">通常3</option><option value="貫通1">貫通1</option><option value="貫通2">貫通2</option><option value="貫通3">貫通3</option><option value="散弾1">散弾1</option><option value="散弾2">散弾2</option><option value="散弾3">散弾3</option><option value="徹甲1">徹甲1</option><option value="徹甲2">徹甲2</option><option value="徹甲3">徹甲3</option><option value="拡散1">拡散1</option><option value="拡散2">拡散2</option><option value="拡散3">拡散3</option></optgroup><optgroup label="回復・状態異常"><option value="回復1">回復1</option><option value="回復2">回復2</option><option value="毒弾1">毒1</option><option value="毒弾2">毒2</option><option value="麻痺1">麻痺1</option><option value="麻痺2">麻痺2</option><option value="睡眠1">睡眠1</option><option value="睡眠2">睡眠2</option></optgroup><optgroup label="属性・補助"><option value="火炎">火炎</option><option value="水冷">水冷</option><option value="電撃">電撃</option><option value="氷結">氷結</option><option value="滅龍">滅龍</option><option value="捕獲">捕獲</option><option value="ペ弾">ペ弾</option><option value="鬼人">鬼人</option><option value="硬化">硬化</option></optgroup></select></div><div className="flex items-center gap-1.5 text-xs"><span className="text-slate-400">速射:</span><select value={lbgRapidFilter} onChange={(e) => setLbgRapidFilter(e.target.value)} className="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-400"><option value="すべて">すべて</option><option value="速射あり">速射あり</option><option value="超速射あり">超速射あり</option><optgroup label="速射"><option value="速射: LV1通常弾">速射: LV1通常弾</option><option value="速射: LV2通常弾">速射: LV2通常弾</option><option value="速射: LV1貫通弾">速射: LV1貫通弾</option><option value="速射: LV1散弾">速射: LV1散弾</option><option value="速射: LV1徹甲榴弾">速射: LV1徹甲榴弾</option><option value="速射: 火炎弾">速射: 火炎弾</option><option value="速射: 水冷弾">速射: 水冷弾</option><option value="速射: 電撃弾">速射: 電撃弾</option><option value="速射: 氷結弾">速射: 氷結弾</option></optgroup><optgroup label="超速射"><option value="超速射: LV2通常弾">超速射: LV2通常弾</option><option value="超速射: LV1貫通弾">超速射: LV1貫通弾</option><option value="超速射: LV1散弾">超速射: LV1散弾</option><option value="超速射: LV1徹甲榴弾">超速射: LV1徹甲榴弾</option><option value="超速射: 火炎弾">超速射: 火炎弾</option><option value="超速射: 水冷弾">超速射: 水冷弾</option><option value="超速射: 電撃弾">超速射: 電撃弾</option><option value="超速射: 氷結弾">超速射: 氷結弾</option></optgroup></select></div><div className="flex items-center gap-1.5 text-xs"><span className="text-slate-400">特殊弾:</span><select value={lbgSpecialAmmoFilter} onChange={(e) => setLbgSpecialAmmoFilter(e.target.value)} className="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-400"><option value="すべて">すべて</option><option value="強酸弾">強酸弾対応</option><option value="龍酸弾">龍酸弾対応</option></select></div></>)}
+{(selectedWeaponType === 'ライトボウガン' || selectedWeaponType === 'ヘビィボウガン') && (<><div className="flex items-center gap-1.5 text-xs"><span className="text-slate-400">装填:</span><select value={lbgReloadFilter} onChange={(e) => setLbgReloadFilter(e.target.value)} className="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-400"><option value="すべて">すべて</option><option value="速い">速い</option><option value="やや速い">やや速い</option><option value="普通">普通</option><option value="やや遅い">やや遅い</option><option value="遅い">遅い</option></select></div><div className="flex items-center gap-1.5 text-xs"><span className="text-slate-400">反動:</span><select value={lbgRecoilFilter} onChange={(e) => setLbgRecoilFilter(e.target.value)} className="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-400"><option value="すべて">すべて</option><option value="最小">最小</option><option value="極小">極小</option><option value="やや小">やや小</option><option value="中">中</option><option value="やや大">やや大</option><option value="大">大</option></select></div><div className="flex items-center gap-1.5 text-xs"><span className="text-slate-400">弾速:</span><select value={lbgBulletSpeedFilter} onChange={(e) => setLbgBulletSpeedFilter(e.target.value)} className="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-400"><option value="すべて">すべて</option><option value="速い">速い</option><option value="やや速い">やや速い</option><option value="普通">普通</option><option value="やや遅い">やや遅い</option><option value="遅い">遅い</option></select></div><div className="flex items-center gap-1.5 text-xs"><span className="text-slate-400">弾1:</span><select value={lbgAmmoFilter1} onChange={(e) => setLbgAmmoFilter1(e.target.value)} className="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-400"><option value="すべて">すべて</option><optgroup label="物理・爆発"><option value="通常1">通常1</option><option value="通常2">通常2</option><option value="通常3">通常3</option><option value="貫通1">貫通1</option><option value="貫通2">貫通2</option><option value="貫通3">貫通3</option><option value="散弾1">散弾1</option><option value="散弾2">散弾2</option><option value="散弾3">散弾3</option><option value="徹甲1">徹甲1</option><option value="徹甲2">徹甲2</option><option value="徹甲3">徹甲3</option><option value="拡散1">拡散1</option><option value="拡散2">拡散2</option><option value="拡散3">拡散3</option></optgroup><optgroup label="回復・状態異常"><option value="回復1">回復1</option><option value="回復2">回復2</option><option value="毒弾1">毒1</option><option value="毒弾2">毒2</option><option value="麻痺1">麻痺1</option><option value="麻痺2">麻痺2</option><option value="睡眠1">睡眠1</option><option value="睡眠2">睡眠2</option></optgroup><optgroup label="属性・補助"><option value="火炎">火炎</option><option value="水冷">水冷</option><option value="電撃">電撃</option><option value="氷結">氷結</option><option value="滅龍">滅龍</option><option value="捕獲">捕獲</option><option value="ペ弾">ペ弾</option><option value="鬼人">鬼人</option><option value="硬化">硬化</option></optgroup></select></div><div className="flex items-center gap-1.5 text-xs"><span className="text-slate-400">弾2:</span><select value={lbgAmmoFilter2} onChange={(e) => setLbgAmmoFilter2(e.target.value)} className="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-400"><option value="すべて">すべて</option><optgroup label="物理・爆発"><option value="通常1">通常1</option><option value="通常2">通常2</option><option value="通常3">通常3</option><option value="貫通1">貫通1</option><option value="貫通2">貫通2</option><option value="貫通3">貫通3</option><option value="散弾1">散弾1</option><option value="散弾2">散弾2</option><option value="散弾3">散弾3</option><option value="徹甲1">徹甲1</option><option value="徹甲2">徹甲2</option><option value="徹甲3">徹甲3</option><option value="拡散1">拡散1</option><option value="拡散2">拡散2</option><option value="拡散3">拡散3</option></optgroup><optgroup label="回復・状態異常"><option value="回復1">回復1</option><option value="回復2">回復2</option><option value="毒弾1">毒1</option><option value="毒弾2">毒2</option><option value="麻痺1">麻痺1</option><option value="麻痺2">麻痺2</option><option value="睡眠1">睡眠1</option><option value="睡眠2">睡眠2</option></optgroup><optgroup label="属性・補助"><option value="火炎">火炎</option><option value="水冷">水冷</option><option value="電撃">電撃</option><option value="氷結">氷結</option><option value="滅龍">滅龍</option><option value="捕獲">捕獲</option><option value="ペ弾">ペ弾</option><option value="鬼人">鬼人</option><option value="硬化">硬化</option></optgroup></select></div>{selectedWeaponType === 'ライトボウガン' && (<div className="flex items-center gap-1.5 text-xs"><span className="text-slate-400">速射:</span><select value={lbgRapidFilter} onChange={(e) => setLbgRapidFilter(e.target.value)} className="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-400"><option value="すべて">すべて</option><option value="速射あり">速射あり</option><option value="超速射あり">超速射あり</option><optgroup label="速射"><option value="速射: LV1通常弾">速射: LV1通常弾</option><option value="速射: LV2通常弾">速射: LV2通常弾</option><option value="速射: LV1貫通弾">速射: LV1貫通弾</option><option value="速射: LV1散弾">速射: LV1散弾</option><option value="速射: LV1徹甲榴弾">速射: LV1徹甲榴弾</option><option value="速射: 火炎弾">速射: 火炎弾</option><option value="速射: 水冷弾">速射: 水冷弾</option><option value="速射: 電撃弾">速射: 電撃弾</option><option value="速射: 氷結弾">速射: 氷結弾</option></optgroup><optgroup label="超速射"><option value="超速射: LV2通常弾">超速射: LV2通常弾</option><option value="超速射: LV1貫通弾">超速射: LV1貫通弾</option><option value="超速射: LV1散弾">超速射: LV1散弾</option><option value="超速射: LV1徹甲榴弾">超速射: LV1徹甲榴弾</option><option value="超速射: 火炎弾">超速射: 火炎弾</option><option value="超速射: 水冷弾">超速射: 水冷弾</option><option value="超速射: 電撃弾">超速射: 電撃弾</option><option value="超速射: 氷結弾">超速射: 氷結弾</option></optgroup></select></div>)}<div className="flex items-center gap-1.5 text-xs"><span className="text-slate-400">特殊弾:</span><select value={lbgSpecialAmmoFilter} onChange={(e) => setLbgSpecialAmmoFilter(e.target.value)} className="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-400"><option value="すべて">すべて</option>{selectedWeaponType === 'ライトボウガン' ? (<><option value="強酸弾">強酸弾対応</option><option value="龍酸弾">龍酸弾対応</option></>) : (<><option value="爆撃弾">爆撃弾対応</option><option value="火爆撃弾">火爆撃弾対応</option><option value="水爆撃弾">水爆撃弾対応</option><option value="雷爆撃弾">雷爆撃弾対応</option><option value="氷爆撃弾">氷爆撃弾対応</option><option value="龍爆撃弾">龍爆撃弾対応</option></>)}</select></div></>)}
 
         <div className="flex items-center gap-1.5 text-xs">
           <span className="text-slate-400">辿異スキル:</span>
@@ -1283,7 +1284,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
 
       <div className="bg-amber-950/30 border-b border-amber-500/30 px-4 py-1.5 text-xs text-amber-200/90 flex items-center gap-2 shrink-0">
         <span className="inline-block w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>
-        <span>※ ヘビィボウガンの装填弾種、弓のビン情報は現在未実装です（順次対応予定）。</span>
+        <span>※ 弓のビン情報は現在未実装です（順次対応予定）。</span>
       </div>
 
       <main className="flex-1 flex overflow-hidden">
@@ -1456,7 +1457,7 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                           <div className="truncate"><span className="text-slate-400">矢:</span> {selectedWeapon.shotType || '---'}</div>
                           <div className="truncate"><span className="text-slate-400">ビン:</span> {selectedWeapon.bottleInfo || '---'}</div>
                         </>
-                      ) : selectedWeapon.weaponType === 'ライトボウガン' ? (
+                      ) : (
                         <>
                           <div className="text-[10px] text-amber-400 font-bold">ボウガン詳細</div>
                           <div className="flex gap-2.5">
@@ -1464,15 +1465,6 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                             <span><span className="text-slate-400">リロード:</span> {selectedWeapon.reload || selectedWeapon.reloadInfo || '---'}</span>
                             <span><span className="text-slate-400">弾速:</span> {selectedWeapon.bulletSpeed || '---'}</span>
                           </div>
-                        </>
-                      ) : (
-                        <>
-                          <div className="text-[10px] text-amber-400 font-bold">ボウガン詳細</div>
-                          <div className="flex gap-2">
-                            <span><span className="text-slate-400">反動:</span> {selectedWeapon.recoilInfo || '---'}</span>
-                            <span><span className="text-slate-400">リロード:</span> {selectedWeapon.reloadInfo || '---'}</span>
-                          </div>
-                          {selectedWeapon.rapidInfo && <div className="truncate text-[10px] text-sky-300"><span className="text-slate-400">速射:</span> {selectedWeapon.rapidInfo}</div>}
                         </>
                       )}
                     </div>
@@ -1655,30 +1647,53 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                   </div>
                 </div>
               )}
-              {/* ライトボウガン専用「速射・超速射対応弾」および「装填可能弾種一覧」 */}
-              {selectedWeapon.weaponType === 'ライトボウガン' && (
+              {/* ボウガン専用「速射・固有機能・特殊弾」および「装填可能弾種一覧」 */}
+              {(selectedWeapon.weaponType === 'ライトボウガン' || selectedWeapon.weaponType === 'ヘビィボウガン') && (
                 <>
                   <div className="p-3.5 rounded bg-slate-900 border border-slate-800 space-y-2.5">
                     <h3 className="text-xs font-bold text-slate-300 flex items-center justify-between">
-                      <span>速射・超速射対応弾</span>
+                      <span>{selectedWeapon.weaponType === 'ライトボウガン' ? '速射・超速射対応弾' : '固有機能・特殊弾'}</span>
                       <span className="text-[10px] text-slate-400 font-normal">
-                        {selectedWeapon.rapidFire && selectedWeapon.rapidFire.length > 0
-                          ? `全 ${selectedWeapon.rapidFire.length} 件`
-                          : (selectedWeapon.ammo?.['強酸弾'] && selectedWeapon.ammo['強酸弾'] !== '-' || selectedWeapon.ammo?.['龍酸弾'] && selectedWeapon.ammo['龍酸弾'] !== '-')
+                        {selectedWeapon.weaponType === 'ライトボウガン'
+                          ? (selectedWeapon.rapidFire && selectedWeapon.rapidFire.length > 0
+                            ? `全 ${selectedWeapon.rapidFire.length} 件`
+                            : (selectedWeapon.ammo?.['強酸弾'] && selectedWeapon.ammo['強酸弾'] !== '-' || selectedWeapon.ammo?.['龍酸弾'] && selectedWeapon.ammo['龍酸弾'] !== '-')
+                              ? ''
+                              : '速射対応弾なし')
+                          : (selectedWeapon.heatBeam || ['爆撃弾','火爆撃弾','水爆撃弾','雷爆撃弾','氷爆撃弾','龍爆撃弾'].some(k => selectedWeapon.ammo?.[k] && selectedWeapon.ammo[k] !== '-'))
                             ? ''
-                            : '速射対応弾なし'}
+                            : '固有機能なし'}
                       </span>
                     </h3>
                     <div className="flex flex-wrap gap-1.5 items-center">
-                      {selectedWeapon.ammo?.['強酸弾'] && selectedWeapon.ammo['強酸弾'] !== '-' && (
+                      {selectedWeapon.weaponType === 'ヘビィボウガン' && selectedWeapon.heatBeam && (
+                        <span className="px-2 py-1 rounded text-xs font-mono font-bold inline-flex items-center gap-1 bg-amber-950/80 text-amber-200 border border-amber-500/50">
+                          {selectedWeapon.heatBeam}
+                        </span>
+                      )}
+                      {selectedWeapon.weaponType === 'ライトボウガン' && selectedWeapon.ammo?.['強酸弾'] && selectedWeapon.ammo['強酸弾'] !== '-' && (
                         <span className="px-2 py-1 rounded text-xs font-mono font-bold inline-flex items-center gap-1 bg-gradient-to-r from-rose-600/80 to-red-500/80 text-rose-100 border border-rose-400/50 animate-pulse">
                           強酸弾対応
                         </span>
                       )}
-                      {selectedWeapon.ammo?.['龍酸弾'] && selectedWeapon.ammo['龍酸弾'] !== '-' && (
+                      {selectedWeapon.weaponType === 'ライトボウガン' && selectedWeapon.ammo?.['龍酸弾'] && selectedWeapon.ammo['龍酸弾'] !== '-' && (
                         <span className="px-2 py-1 rounded text-xs font-mono font-bold inline-flex items-center gap-1 bg-gradient-to-r from-purple-600/80 to-indigo-500/80 text-purple-100 border border-purple-400/50 animate-pulse">
                           龍酸弾対応
                         </span>
+                      )}
+                      {selectedWeapon.weaponType === 'ヘビィボウガン' && [
+                        { key: '爆撃弾', cls: 'from-rose-600/80 to-orange-500/80 text-rose-100 border-rose-400/50' },
+                        { key: '火爆撃弾', cls: 'from-red-600/80 to-orange-500/80 text-red-100 border-red-400/50' },
+                        { key: '水爆撃弾', cls: 'from-sky-600/80 to-blue-500/80 text-sky-100 border-sky-400/50' },
+                        { key: '雷爆撃弾', cls: 'from-amber-600/80 to-yellow-500/80 text-amber-100 border-amber-400/50' },
+                        { key: '氷爆撃弾', cls: 'from-cyan-600/80 to-teal-500/80 text-cyan-100 border-cyan-400/50' },
+                        { key: '龍爆撃弾', cls: 'from-purple-600/80 to-indigo-500/80 text-purple-100 border-purple-400/50' },
+                      ].map(({ key, cls }) =>
+                        selectedWeapon.ammo?.[key] && selectedWeapon.ammo[key] !== '-' && (
+                          <span key={key} className={`px-2 py-1 rounded text-xs font-mono font-bold inline-flex items-center gap-1 bg-gradient-to-r border ${cls} animate-pulse`}>
+                            {key}対応
+                          </span>
+                        )
                       )}
                       {selectedWeapon.rapidFire && selectedWeapon.rapidFire.length > 0 ? (
                         selectedWeapon.rapidFire.map((rf, idx) => (
@@ -1745,10 +1760,10 @@ export default function WeaponSearch({ onSelectMaterial, onSelectTab }: WeaponSe
                       <div className="bg-slate-950 p-2.5 rounded border border-slate-800 space-y-1.5">
                         <div className="text-[11px] text-emerald-400 font-bold border-b border-slate-800 pb-1">属性・補助</div>
                         <div className="space-y-1 font-mono text-xs">
-                          {['火炎', '水冷', '電撃', '氷結', '滅龍', '強酸弾', '龍酸弾', '捕獲', 'ペ弾', '鬼人', '硬化'].map((ammoName) => {
+                          {['火炎', '水冷', '電撃', '氷結', '滅龍', ...(selectedWeapon.weaponType === 'ライトボウガン' ? ['強酸弾', '龍酸弾'] : ['爆撃弾', '火爆撃弾', '水爆撃弾', '雷爆撃弾', '氷爆撃弾', '龍爆撃弾']), '捕獲', 'ペ弾', '鬼人', '硬化'].map((ammoName) => {
                             const val = selectedWeapon.ammo?.[ammoName];
                             const isValid = val && val !== '-' && val !== '-/-' && val !== '';
-                            const isSpecialAcid = ammoName === '強酸弾' || ammoName === '龍酸弾';
+                            const isSpecialAcid = ['強酸弾', '龍酸弾', '爆撃弾', '火爆撃弾', '水爆撃弾', '雷爆撃弾', '氷爆撃弾', '龍爆撃弾'].includes(ammoName);
                             return (
                               <div key={ammoName} className="flex items-center justify-between text-xs">
                                 <span className="text-slate-400">{ammoName}</span>
